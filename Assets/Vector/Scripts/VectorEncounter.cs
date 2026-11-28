@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -93,6 +94,7 @@ namespace VectorGame
         {
             public int id;public FighterRig rig;public FighterPhysics physics;
             public float salvoStaggerUntil;
+            public FormationCrossing crossing;
             public float maxHealth,health,stun,cooldown,attack=-1,deathAge=-1,radius,orbit,phase,react;
             public RivetControl rivet;
             public ImpactReaction reaction;public float reactionLeft,reactionPulse;
@@ -151,7 +153,7 @@ namespace VectorGame
         {
             if(tuning==null)tuning=Resources.Load<CombatTuning>("CombatTuning");
             if(tuning==null)tuning=ScriptableObject.CreateInstance<CombatTuning>();
-            var args=Environment.GetCommandLineArgs();ConfigureSimulation(args);qa=simulation||Array.IndexOf(args,"-vectorQA")>=0;
+            var args=Environment.GetCommandLineArgs();originalFormations=Array.IndexOf(args,"-originalFormations")>=0;ConfigureSimulation(args);qa=simulation||Array.IndexOf(args,"-vectorQA")>=0;
             InitializeExpeditionStorage(args);
             if(qa)Application.logMessageReceived+=(message,trace,type)=>{if(type==LogType.Exception)Application.Quit(3);};
             qaHoldCheckpoint=qa&&Array.IndexOf(args,"-qaHoldCheckpoint")>=0;
@@ -201,6 +203,7 @@ namespace VectorGame
             if(Array.IndexOf(args,"-foremanReview")>=0)StartCoroutine(ReviewForeman());
             if(Array.IndexOf(args,"-varietyReview")>=0)StartCoroutine(ReviewExpeditionVariety());
             if(Array.IndexOf(args,"-journeyReview")>=0)StartCoroutine(ReviewJourney());
+            if(Array.IndexOf(args,"-formationReview")>=0)StartCoroutine(ReviewFormations());
             if(Array.IndexOf(args,"-districtReview")>=0)StartCoroutine(ReviewDistrictBosses());
             if(Array.IndexOf(args,"-championReview")>=0)StartCoroutine(ReviewDistrictChampions());
             if(Array.IndexOf(args,"-districtEventReview")>=0)StartCoroutine(ReviewDistrictEvents());
@@ -307,6 +310,7 @@ namespace VectorGame
             BeginFeedbackWave();BeginIntegrityEncounter();State=RunState.Running;RefreshExpeditionRoads();
             if(ForemanWave){StartForeman();return;}
             if(PursuerWave&&!bossSpawned){StartFinaleReveal();return;}
+            if(CurrentFormation!=null)Announce(CurrentFormation.name+" · "+CurrentFormation.cue);
             if(Wave==1){SpawnEntry(0);SpawnEntry(1);SpawnEntry(2);}
         }
         public void ToggleUltimate(){UltimateAutomatic=!UltimateAutomatic;if(!UltimateAutomatic)ultimateRequested=false;}
@@ -394,7 +398,7 @@ namespace VectorGame
             else if(spawnTimer<=0&&(!CleaningUp||ChampionDue||ChampionEscort()!=null)&&enemies.Count<tuning.maximumEnemies)
             {
                 if(finaleActive){for(int n=0;n<3;n++)SpawnEntry(2);}
-                else {SpawnEntry(NextFormationEntry());if((Wave==1||Wave==3||Wave==6)&&entryTurn%4==0)SpawnEntry(NextFormationEntry());}
+                else {SpawnEntry(NextFormationEntry());if(CurrentFormation==null&&(Wave==1||Wave==3||Wave==6)&&entryTurn%4==0)SpawnEntry(NextFormationEntry());}
                 float pressure=((Wave-1)+Mathf.Clamp01(WaveElapsed/ArrivalDuration))/WaveCount;
                 spawnTimer=finaleActive?1.6f:Mathf.Lerp(tuning.firstSpawnInterval,tuning.finalSpawnInterval,pressure)*SpawnRange(.85f,1.1f)*FormationInterval()*JourneyArrivalScale;
             }
@@ -410,24 +414,26 @@ namespace VectorGame
         void SpawnEntry(int kind,Vector3? stagedPosition=null,CrewRole? forcedCrew=null)
         {
             if(enemies.Count>=tuning.maximumEnemies)return;
+            var formationBeat=stagedPosition==null&&forcedCrew==null?CurrentFormation?.Beat(routeSpawn):null;
             if(finaleActive)kind=2;
             if(ActiveRoute==EncounterRoute.ShieldLine&&routeSpawn%4==0)kind=2;
             else if(ActiveRoute==EncounterRoute.VolatileBreach&&routeSpawn%4==0)kind=entryTurn%2;
             bool routed=roads.Forks.Count>0;
             EntryLayout.Door door=kind==3?RearDistrictDoor():kind<2||ForkAwaitingChoice?(routed?roads.Entrance(kind==0?-1:1,HeroPosition,EncounterDirection,cameraRig):EntryLayout.Ahead(kind==0?-1:1,HeroPosition.z,EncounterDirection)):null;
-            Vector3 Horizon()=>routed?roads.Horizon(cameraRig,HeroPosition,SpawnRange(-6,6),EncounterDirection):EntryLayout.Horizon(cameraRig,HeroPosition,SpawnRange(-6,6),EncounterDirection);
+            Vector3 Horizon(){float lane=SpawnRange(-6,6);if(formationBeat!=null)lane=formationBeat.lane;return routed?roads.Horizon(cameraRig,HeroPosition,lane,EncounterDirection):EntryLayout.Horizon(cameraRig,HeroPosition,lane,EncounterDirection);}
             Vector3 p=stagedPosition??(door!=null?door.origin:Horizon());
             Physics.SyncTransforms();
             if(!EntryLayout.Concealed(cameraRig,p)){door=null;p=Horizon();}
             if(!EntryLayout.Concealed(cameraRig,p))throw new InvalidOperationException("No concealed entrance was available.");
             bool boss=PursuerWave&&!bossSpawned&&!finaleActive;bool heavy=boss||(Wave>=3&&spawnRandom.NextDouble()<(Wave%3==0?.28:.16));bool shooter=!heavy&&Wave>=2&&spawnRandom.NextDouble()<CurrentShooterChance;if(boss)bossSpawned=true;
             bool champion=!boss&&ChampionDue;
-            var crew=boss?CrewRole.None:champion?(SpawnChampionKind==0?CrewRole.Freight:CrewRole.None):forcedCrew??ChampionEscort()??NextCrew();if(crew!=CrewRole.None){heavy=crew==CrewRole.Freight;shooter=false;}if(!boss)RegionalArrival(crew,ref heavy,ref shooter);if(champion){heavy=true;shooter=false;}
+            var crew=boss?CrewRole.None:champion?(SpawnChampionKind==0?CrewRole.Freight:CrewRole.None):forcedCrew??ChampionEscort()??(formationBeat!=null?FormationCrew(formationBeat):NextCrew());if(crew!=CrewRole.None){heavy=crew==CrewRole.Freight;shooter=false;}if(!boss)RegionalArrival(crew,ref heavy,ref shooter);if(champion){heavy=true;shooter=false;}
+            if(formationBeat!=null){heavy=formationBeat.role==FormationRole.Heavy||crew==CrewRole.Freight;shooter=formationBeat.role==FormationRole.Gunner&&enemies.Count(e=>e.shooter)<4;}
             var e=new Enemy{id=++nextId,heavy=heavy,boss=boss,shooter=shooter,health=tuning.enemyHealth*(boss?24:EnemyRoleHealth(heavy,crew,champion))*EnemyHealthScale,cooldown=CombatRange(.3f,1.4f),radius=CombatRange(2.4f,3.6f),orbit=combatRandom.NextDouble()<.5?-1:1,phase=CombatRange(0,6.28f),entering=door!=null,doorway=door!=null?door.exit:Vector3.zero};
             if(IsSpecialist(crew))e.radius=crew==CrewRole.Linebreaker?6:7;
             if(shooter)e.radius=6.5f;e.maxHealth=e.health;e.rig=new FighterRig(boss?"Warden":shooter?"Shooter":heavy?"Enforcer":"Raider",actors,false,heavy,e.id^Seed,FastSimulation);e.rig.Root.position=p;if(boss)e.rig.Root.localScale*=1.4f;
             if(shooter)e.rig.RangedEquipment();
-            e.crew=crew;e.crewCooldown=1.5f;if(crew==CrewRole.None&&!champion)ConfigureRouteEnemy(e);else e.rig.CrewEquipment(crew);InitializeDurability(e,champion,champion?SpawnChampionKind:0);e.physics=new FighterPhysics(e.rig,e.id,this,false,heavy);enemies.Add(e);byId.Add(e.id,e);Spawned++;
+            e.crew=crew;e.crewCooldown=1.5f;if(crew==CrewRole.None&&!champion)ConfigureRouteEnemy(e);else e.rig.CrewEquipment(crew);ConfigureFormationActor(e,formationBeat,door);InitializeDurability(e,champion,champion?SpawnChampionKind:0);e.physics=new FighterPhysics(e.rig,e.id,this,false,heavy);enemies.Add(e);byId.Add(e.id,e);Spawned++;if(formationBeat!=null)routeSpawn++;
             if(shooter)RangedSpawned++;
             if(!FastSimulation)foreach(var body in corpses)if(body.rig.Root.gameObject.activeSelf)body.physics.IgnoreWalker(e.physics,body.freightLeft<=0&&!flights.Exists(f=>f.body==body));
             if(door==null)HorizonEntries++;else if(door.side<0)LeftEntries++;else RightEntries++;
@@ -464,6 +470,7 @@ namespace VectorGame
                 else desired=inward*Mathf.Clamp((distance-e.radius-.15f*Mathf.Sin(clock+e.phase))*2,-1.6f,1.6f)+new Vector3(-inward.z,0,inward.x)*e.orbit*.85f;
                 if(e.heavy)desired*=.82f;
                 desired=DistrictChampionVelocity(e,SpecialistVelocity(e,desired));
+                desired=FormationVelocity(e,desired,dt,crewBusy);
                 if(!e.entering&&e.stun<=0&&!DistrictChampionBusy(e)&&roads.Forks.Count>0&&roads.Navigation(p,HeroPosition,out var waypoint))
                 {var toward=waypoint-p;toward.y=0;desired=toward.normalized*(distance>15?9:tuning.enemySpeed);e.engaged=false;e.attack=-1;}
                 if(!e.entering&&e.stun<=0)
