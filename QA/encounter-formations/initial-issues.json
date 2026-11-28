@@ -1,0 +1,12 @@
+{
+  "initialRosterCheck": {
+    "failure": "district roster retained / 1 / 0",
+    "passed": false,
+    "resolution": "The legacy district assertion expected the original roster exactly. Updated it to assert the current approved substitutions, while separate formation checks preserve old itineraries and boss escorts."
+  },
+  "initialVisualReview": {
+    "issue": "Mixed text encoding rendered the district separator incorrectly.",
+    "resolution": "Normalized the affected C# files to UTF-8 and verified subsequent native captures."
+  },
+  "finalEvidence": "See verification.md and summary.json for the final assembly and checks."
+}

@@ -1,6 +1,22 @@
 # Walking Hard — build-variety contract
 
-Revision 37, November 28, 2026. Includes the constellation expansion, control weapons, passive feedback, astral chart, progression goals and v0.9.5 combo reliability. Historical implementation sections remain below. Numerical values are balance hypotheses, not a claim of equal build strength. Current comparison evidence is in QA/combo-reliability/verification.md; earlier measurements remain in their versioned QA reports.
+Revision 38, November 28, 2026. Includes the first three v0.10 encounter formations alongside the constellation, progression and combo systems. Historical implementation sections remain below. Numerical values are balance hypotheses, not a claim of equal build strength. Encounter evidence is in QA/encounter-formations/verification.md; earlier measurements remain in their versioned QA reports.
+
+## Authored district formations (0.10.0)
+
+New journeys replace one duplicate ordinary formation per district with Freight Crossing, Split Procession or Broken Convoy. Each seeded district roster places its new formation after that district's first two fights. An ordinary combat fork may also offer it; selected routes can replace an upcoming planned formation as before. Final forks retain the existing boss-escort options. The journey remains 21 encounters, with the same bosses, nine forks, reward counts, checkpoint-three ultimate and equipment workflow.
+
+| Formation | Arrival pattern | Existing counterplay |
+| --- | --- | --- |
+| Freight Crossing / Cinderworks | Eight-arrival cycle: two escorts cross from each side's covered doorway while a Freight Brute and raiders approach from the horizon. | Stagger/launch releases the crossing approach. Interrupt the brute, spend the available bodies on collisions, or cut down the escort. |
+| Split Procession / Bell Foundry | Left and right horizon groups arrive in pulses, with shield bearers preceding a repair crew. A longer gap separates the groups. | Stagger opens shields; piercing/cuts/gathering hit the formation; control interrupts repair links. |
+| Broken Convoy / Last Dispatch | Shield/heavy screens precede one gunner per eight arrivals, with side-door raiders and explicit reinforcement gaps. | Clear or launch the screen, reach the gunner, or sustain through the front. Existing visibility, repositioning and rear death-line rules still apply. |
+
+Every cycle's interval multipliers average one; ordinary district arrival scaling still applies. The old extra-arrival bursts on fights 3/6 are suppressed for these authored formations so they cannot skip their rests. Roles replace random role selection in these encounters. At most three supporting crews and four gunners are alive; denied specialist roles become ordinary raiders. Stats, attack rules and caps of the existing roles are unchanged. Crossing movement lasts at most six seconds after leaving cover, ends near the player or its destination, and yields to interruption, repositioning and road navigation. Bodies and collisions remain physical.
+
+Combat headings, checkpoint previews and existing route signs identify the formation. Each new fork option has a distinct neutral glyph; rarity colors are not used to encode these encounters. Freight Crossing and Broken Convoy keep an ability reward emphasis; Split Procession keeps equipment emphasis. No reward is added.
+
+Schema 15 saves crossing destinations/timers and the existing arrival cursor. Older checkpoints restore no crossing movement and retain their exact saved itinerary rather than gaining new formations. Invalid crossing state is rejected before replacing the live run. `-originalFormations` generates the previous roster for comparisons; it does not rewrite resumed runs. The other three proposed encounters and suspended-freight interaction remain future work.
 
 ## Combo reliability (0.9.5)
 

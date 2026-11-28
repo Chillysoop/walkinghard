@@ -4,7 +4,7 @@ November 13, 2026. Proposed direction for a full roguelite adventure, a deeper c
 
 ## Current position and next expansion stages — November 28
 
-The game now has a 21-encounter journey through Cinderworks, the Bell Foundry and the Last Dispatch, nine physical forks, three district bosses/champions, district events, salvage services, checkpoint saves, 96 catalog identities and 36 permanent chart unlocks. Goals, discovery labels, item artwork, passive feedback and native combat effects are implemented. The older milestone notes below describe the project's history; their six/eight-wave limitations are no longer the current journey. The next stages in this section are proposals, not approved implementation scope. The v0.9.5 Shroud/Salvo changes are implemented and tested in [QA/combo-reliability/verification.md](QA/combo-reliability/verification.md).
+The game now has a 21-encounter journey through Cinderworks, the Bell Foundry and the Last Dispatch, nine physical forks, three district bosses/champions, district events, salvage services, checkpoint saves, 96 catalog identities and 36 permanent chart unlocks. Goals, discovery labels, item artwork, passive feedback and native combat effects are implemented. The older milestone notes below describe the project's history; their six/eight-wave limitations are no longer the current journey. The first three v0.10 formations below are now authorized and implemented; the remaining stages are proposals. The v0.9.5 Shroud/Salvo changes are implemented and tested in [QA/combo-reliability/verification.md](QA/combo-reliability/verification.md).
 
 The direction is **a physics-driven roguelite journey through a changing industrial city**. Grow the number of interesting situations and viable builds while preserving five movable actions, two weapon mounts, the independent ultimate, existing fusion rules and clear reward categories. Larger groups should arrive through believable entrances and remain readable on the existing camera.
 
@@ -18,7 +18,7 @@ The direction is **a physics-driven roguelite journey through a changing industr
 
 ### Recommended next playable slice: v0.10
 
-Start with three encounters, one per district, then expand to six after they prove distinct in play:
+The first slice implements these three encounters, one per district. Expand to six after they prove distinct in play:
 
 - **Cinderworks / Freight Crossing:** an advertised heavy escort crosses the advance lane while freight crews approach from the horizon. Bodies and launch direction matter; focused damage can remove the crew instead. Reuse the existing freight throw/retrieval rules and physical entries.
 - **Bell Foundry / Split Procession:** two staggered arrivals approach around a protected support group. Piercing, gathering, cutting through a flank, or disrupting protection should all help. Reuse the shield/repair roles before adding another enemy taxonomy.
@@ -42,7 +42,7 @@ Integrate environment art, animation, sound and performance work into each playa
 
 ### Decisions to settle before the larger stages
 
-The next explicit approval should choose the v0.10 encounter slice and whether to include the freight interaction. Capstone acquisition must use an existing reward opportunity unless an extra choice is approved. Contracts need a decision on their unlock condition and rewards. The alternate district needs an agreed theme and route position; **the Floodworks**, with immense lock machinery and dry sluice channels beneath suspended water, is one possible extension of the Stilling lore. None of these proposals changes the current run length, reward count or save contract automatically.
+The first three-encounter slice is approved. The suspended freight interaction still needs a concrete targeting/damage proposal before implementation. Capstone acquisition must use an existing reward opportunity unless an extra choice is approved. Contracts need a decision on their unlock condition and rewards. The alternate district needs an agreed theme and route position; **the Floodworks**, with immense lock machinery and dry sluice channels beneath suspended water, is one possible extension of the Stilling lore. None of these proposals changes the current run length, reward count or save contract automatically.
 
 **A condemned martial artist walks through a city that keeps its dead at work. You rewrite his combat routines, turn the city's machinery against its armies, and decide what deserves to keep running.**
 

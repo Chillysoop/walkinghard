@@ -1,0 +1,300 @@
+{
+  "assemblySha256": "1fe5653805b94db05ae2dc62bed85764607f0baef0201bb3401a35fb43e391f5",
+  "comparisons": [
+    {
+      "formation": "BROKEN CONVOY",
+      "variant": "baseline",
+      "cases": 12,
+      "checkpoints": 12,
+      "health": 288.0011698404948,
+      "survivors": 5.25,
+      "arrivals": 58.083333333333336,
+      "gunners": 8.166666666666666,
+      "peakCrowd": 17,
+      "crossingSteps": 0
+    },
+    {
+      "formation": "BROKEN CONVOY",
+      "variant": "candidate",
+      "cases": 12,
+      "checkpoints": 12,
+      "health": 288.4471435546875,
+      "survivors": 6.583333333333333,
+      "arrivals": 59,
+      "gunners": 7.916666666666667,
+      "peakCrowd": 16,
+      "crossingSteps": 0
+    },
+    {
+      "formation": "FREIGHT CROSSING",
+      "variant": "baseline",
+      "cases": 12,
+      "checkpoints": 12,
+      "health": 290.4426956176758,
+      "survivors": 4.083333333333333,
+      "arrivals": 46,
+      "gunners": 0.4166666666666667,
+      "peakCrowd": 15,
+      "crossingSteps": 0
+    },
+    {
+      "formation": "FREIGHT CROSSING",
+      "variant": "candidate",
+      "cases": 12,
+      "checkpoints": 12,
+      "health": 294.92213439941406,
+      "survivors": 2.25,
+      "arrivals": 36,
+      "gunners": 0,
+      "peakCrowd": 9,
+      "crossingSteps": 27078
+    },
+    {
+      "formation": "SPLIT PROCESSION",
+      "variant": "baseline",
+      "cases": 12,
+      "checkpoints": 12,
+      "health": 292.20457458496094,
+      "survivors": 2.75,
+      "arrivals": 44,
+      "gunners": 3.3333333333333335,
+      "peakCrowd": 9,
+      "crossingSteps": 0
+    },
+    {
+      "formation": "SPLIT PROCESSION",
+      "variant": "candidate",
+      "cases": 12,
+      "checkpoints": 12,
+      "health": 295.871332804362,
+      "survivors": 1.5,
+      "arrivals": 44,
+      "gunners": 0,
+      "peakCrowd": 6,
+      "crossingSteps": 0
+    }
+  ],
+  "journeys": [
+    {
+      "pool": "fresh",
+      "seed": 1741,
+      "result": "Defeated",
+      "wave": 19,
+      "health": 0.0,
+      "valid": true,
+      "loadout": "1: Breaker \u00b7 Uncommon > 2: Breaker \u00b7 Rare > 3: Basic 1 \u00b7 Kinetic Fists \u00b7 Rare > 4: Basic 2 \u00b7 Kinetic Fists \u00b7 Rare > 5: Reaping Cut \u00b7 Rare",
+      "errors": []
+    },
+    {
+      "pool": "legacy",
+      "seed": 1741,
+      "result": "Complete",
+      "wave": 21,
+      "health": 217.13780212402344,
+      "valid": true,
+      "loadout": "1: Breaker \u00b7 Uncommon > 2: Breaker \u00b7 Uncommon > 3: Basic 1 \u00b7 Conductor Wraps \u00b7 Rare > 4: Basic 2 \u00b7 Kinetic Fists \u00b7 Epic > 5: Arc Bolt \u00b7 Common",
+      "errors": []
+    },
+    {
+      "pool": "unlocked",
+      "seed": 1741,
+      "result": "Complete",
+      "wave": 21,
+      "health": 304.0,
+      "valid": true,
+      "loadout": "1: Steel Jab \u00b7 Uncommon > 2: Breaker \u00b7 Rare > 3: Counterguard \u00b7 Epic > 4: Basic 1 \u00b7 Siphon Blade \u00b7 Uncommon > 5: Basic 2 \u00b7 Siphon Blade \u00b7 Epic",
+      "errors": []
+    }
+  ],
+  "validation": [
+    {
+      "name": "loadout-checks",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": null,
+      "wallSeconds": 2.608793399995193
+    },
+    {
+      "name": "formation-mechanics",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 829,
+      "wallSeconds": 3.4835107000544667
+    },
+    {
+      "name": "district-mechanics",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 713,
+      "wallSeconds": 3.6366289999568835
+    },
+    {
+      "name": "progression-checks",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": null,
+      "wallSeconds": 4.420088300015777
+    },
+    {
+      "name": "baseline-1741",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 18,
+      "wallSeconds": 46.72208520001732
+    },
+    {
+      "name": "candidate-1741",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 18,
+      "wallSeconds": 46.42852439999115
+    },
+    {
+      "name": "baseline-4319",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 18,
+      "wallSeconds": 45.99424810009077
+    },
+    {
+      "name": "candidate-4319",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 18,
+      "wallSeconds": 46.82477770000696
+    },
+    {
+      "name": "core-armed-1741",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 962,
+      "wallSeconds": 12.945309199974872
+    },
+    {
+      "name": "journey-fresh",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": null,
+      "wallSeconds": 202.55414320004638
+    },
+    {
+      "name": "core-armor-1741",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 962,
+      "wallSeconds": 12.981628500041552
+    },
+    {
+      "name": "core-fast-1741",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 962,
+      "wallSeconds": 12.177407099981792
+    },
+    {
+      "name": "core-half-1741",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 962,
+      "wallSeconds": 12.239660599967465
+    },
+    {
+      "name": "core-hammer-1741",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 962,
+      "wallSeconds": 12.131002299953252
+    },
+    {
+      "name": "core-manual-1741",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 962,
+      "wallSeconds": 13.027080400031991
+    },
+    {
+      "name": "core-quick-1741",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 962,
+      "wallSeconds": 12.715353299980052
+    },
+    {
+      "name": "journey-legacy",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": null,
+      "wallSeconds": 243.33287639997434
+    },
+    {
+      "name": "core-reroll-1741",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 962,
+      "wallSeconds": 11.687510000076145
+    },
+    {
+      "name": "core-reload-1741",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 962,
+      "wallSeconds": 12.732628799974918
+    },
+    {
+      "name": "journey-unlocked",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": null,
+      "wallSeconds": 252.56105250003748
+    },
+    {
+      "name": "core-rifle-1741",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 962,
+      "wallSeconds": 11.534243699978106
+    },
+    {
+      "name": "core-sequence-1741",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 962,
+      "wallSeconds": 12.162155099911615
+    },
+    {
+      "name": "core-sequence-4319",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 962,
+      "wallSeconds": 11.915873300051317
+    },
+    {
+      "name": "core-sword-1741",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 962,
+      "wallSeconds": 12.12933690007776
+    },
+    {
+      "name": "core-tempest-1741",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 962,
+      "wallSeconds": 11.220726400031708
+    },
+    {
+      "name": "core-twin-1741",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 962,
+      "wallSeconds": 10.816517899977043
+    },
+    {
+      "name": "district-balance",
+      "passed": true,
+      "exitCode": 0,
+      "assertions": 24,
+      "wallSeconds": 58.032640999997966
+    }
+  ]
+}

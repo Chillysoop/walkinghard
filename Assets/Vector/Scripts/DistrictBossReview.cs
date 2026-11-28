@@ -61,7 +61,7 @@ namespace VectorGame
                 for(int seed=1;seed<=128;seed++)
                 {
                     var plan=LongJourney.Plan(seed);Require(plan.Valid(),"valid district itinerary / "+seed);
-                    for(int d=0;d<3;d++)Require(plan.waves.Skip(d*7).Take(6).OrderBy(x=>x).SequenceEqual(DistrictEncounters.Rosters[d].OrderBy(x=>x)),"district roster retained / "+seed+" / "+d);
+                    for(int d=0;d<3;d++)Require(plan.waves.Skip(d*7).Take(6).OrderBy(x=>x).SequenceEqual(AuthoredFormations.Roster(d,false).OrderBy(x=>x)),"current district roster retained / "+seed+" / "+d);
                     Require(plan.waves.Take(2).All(r=>r!=EncounterRoute.EliteShift),"opening excludes champions / "+seed);
                 }
                 for(int d=0;d<3;d++)Require(Mathf.Abs(Enumerable.Range(0,4).Sum(i=>DistrictEncounters.Gap(d,i))-4)<.001f,"district cadence preserves mean arrival interval / "+d);

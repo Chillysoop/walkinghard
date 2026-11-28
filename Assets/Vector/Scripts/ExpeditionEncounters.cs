@@ -33,6 +33,9 @@ namespace VectorGame
     public static class RegionalEncounters
     {
         public static readonly RegionalEncounter[] All={
+            new RegionalEncounter(EncounterRoute.FreightCrossing,"FREIGHT CROSSING","CROSSING","MORE ABILITIES","Escorts cross ahead; freight crews follow from the horizon. Interrupt their body throws.",AuthoredFormations.Freight.Entries,reward:RewardEmphasis.Abilities),
+            new RegionalEncounter(EncounterRoute.SplitProcession,"SPLIT PROCESSION","PROCESSION","MORE GEAR","Two shielded groups protect repair crews. Stagger the shields or interrupt repair links.",AuthoredFormations.Procession.Entries,reward:RewardEmphasis.Equipment),
+            new RegionalEncounter(EncounterRoute.BrokenConvoy,"BROKEN CONVOY","CONVOY","MORE ABILITIES","Gunners follow a moving screen. Use the gaps between groups to clear the front line.",AuthoredFormations.Convoy.Entries,reward:RewardEmphasis.Abilities),
             new RegionalEncounter(EncounterRoute.ShieldLine,"SHIELD LINE","SHIELDS","MORE GEAR","Shield bearers advance from the horizon. Stagger opens their guard; attacks from behind bypass it.",new[]{2,2,2,0,1},CrewRole.None,3,RewardEmphasis.Equipment),
             new RegionalEncounter(EncounterRoute.VolatileBreach,"VOLATILE BREACH","VOLATILES","MORE ABILITIES","Carriers emerge from side doors. Launch their packs into a collision.",new[]{0,0,1,1,2},CrewRole.None,0,RewardEmphasis.Abilities),
             new RegionalEncounter(EncounterRoute.RepairLine,"REPAIR LINE","REPAIR CREW","MORE GEAR","Heavies screen repair workers. Interrupt the green links.",new[]{2,2,0,2,1,2},CrewRole.Repair,3,RewardEmphasis.Equipment),

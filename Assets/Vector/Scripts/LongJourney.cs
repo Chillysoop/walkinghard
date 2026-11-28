@@ -27,24 +27,28 @@ namespace VectorGame
             }
             return encounters;
         }
-        public static ExpeditionPlan Plan(int seed,bool originalEvents=false)
+        public static ExpeditionPlan Plan(int seed,bool originalEvents=false,bool originalFormations=false)
         {
             var random=new System.Random(seed^0x52ac71);
             var events=new[]{EncounterRoute.Auction,EncounterRoute.Rescue,EncounterRoute.PressureWorks,EncounterRoute.Overtime};
             var p=new ExpeditionPlan{waves=new EncounterRoute[Count],left=new EncounterRoute[Forks],right=new EncounterRoute[Forks],chosen=new EncounterRoute[Forks]};
             for(int act=0;act<3;act++)
             {
-                var combats=DistrictEncounters.Rosters[act];
+                var combats=AuthoredFormations.Roster(act,originalFormations);
                 // Weight existing formations by district, then shuffle their order.
                 var roster=combats.OrderBy(_=>random.Next()).ToArray();
                 if(act==0){int elite=Array.IndexOf(roster,EncounterRoute.EliteShift);if(elite<2){roster[elite]=roster[2];roster[2]=EncounterRoute.EliteShift;}}
+                if(!originalFormations){int authored=Array.IndexOf(roster,AuthoredFormations.All[act].id);if(authored<2){int later=Array.FindIndex(roster,2,r=>r!=EncounterRoute.EliteShift);var swap=roster[later];roster[later]=roster[authored];roster[authored]=swap;}}
                 for(int step=0;step<6;step++)p.waves[act*7+step]=roster[step];
                 p.waves[act*7+6]=EncounterRoute.Standard;
                 for(int fork=0;fork<3;fork++)
                 {
                     int index=act*3+fork;
                     p.left[index]=fork==1?(originalEvents?events:DistrictEvents.Pools[act])[random.Next(originalEvents?events.Length:2)]:EncounterRoute.SalvageStop;
-                    p.right[index]=fork==1?EncounterRoute.EliteShift:combats[random.Next(combats.Length)];
+                    // New formations are ordinary fights. The final fork keeps
+                    // existing boss escorts instead of promising a formation there.
+                    var forkCombats=fork==2?DistrictEncounters.Rosters[act]:combats;
+                    p.right[index]=fork==1?EncounterRoute.EliteShift:forkCombats[random.Next(forkCombats.Length)];
                     if(random.Next(2)==0){var swap=p.left[index];p.left[index]=p.right[index];p.right[index]=swap;}
                 }
             }
@@ -68,6 +72,7 @@ namespace VectorGame
             int district=Mathf.Clamp((wave-1)/7,0,2);var encounter=LongJourney.Encounters[Mathf.Clamp(wave-1,0,20)];
             if(encounter.boss)return encounter.name.ToUpperInvariant()+" · "+(wave==21?"committed sweep → exposed recovery":wave==14?"break the rally or clear linked escorts":"pressure opens the furnace · interrupt double presses");
             if(RegionalRoute(wave)==EncounterRoute.EliteShift)return ChampionEncounterPreview(wave);
+            var formation=AuthoredFormations.Find(RegionalRoute(wave));if(formation!=null)return formation.name+" · "+formation.cue;
             return (RegionalEncounters.Find(RegionalRoute(wave))?.name??"GATE PATROL")+" · "+DistrictEncounters.Cue(district);
         }
         void JourneyIntermission()
@@ -84,7 +89,7 @@ namespace VectorGame
         {
             if(!game.JourneyActive||game.ShowForkSigns||game.ForemanPresent||game.FinaleActive)return;
             var r=new Rect(w/2-250,20,500,63);Panel(r);
-            Label(new Rect(r.x+10,r.y+6,480,20),game.JourneyHeading,13,Accent,true,TextAnchor.MiddleCenter);
+            Label(new Rect(r.x+10,r.y+6,480,20),game.CurrentFormation!=null?"DISTRICT "+(game.District+1)+" / 3 \u00b7 "+game.CurrentFormation.name:game.JourneyHeading,13,Accent,true,TextAnchor.MiddleCenter);
             for(int i=0;i<7;i++)
             {
                 int step=(game.Wave-1)%7;var dot=new Vector2(r.x+94+i*52,r.y+41);Color color=i<=step?Accent:muted;

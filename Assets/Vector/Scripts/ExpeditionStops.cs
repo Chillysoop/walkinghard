@@ -32,7 +32,7 @@ namespace VectorGame
         void BeginLegacyExpedition(){chapterRequested=false;ExpeditionActive=true;Begin();}
         void ResetExpeditionRun()
         {
-            ResetChapterRun();eventAudits.Clear();Stop=null;Salvage=ExpeditionActive?8:0;salvageWave=0;eventRandom=new CheckpointRandom(Seed^0x1247a31);expeditionPlan=JourneyActive?LongJourney.Plan(Seed,originalEvents):ExpeditionPlan.Create(Seed,legacyExpeditionReview);
+            ResetChapterRun();eventAudits.Clear();Stop=null;Salvage=ExpeditionActive?8:0;salvageWave=0;eventRandom=new CheckpointRandom(Seed^0x1247a31);expeditionPlan=JourneyActive?LongJourney.Plan(Seed,originalEvents,originalFormations):ExpeditionPlan.Create(Seed,legacyExpeditionReview);
             if(stopProp!=null){stopProp.gameObject.SetActive(false);Destroy(stopProp.gameObject);stopProp=null;}
         }
         void OpenExpeditionStop()

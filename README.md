@@ -1,4 +1,8 @@
-# Walking Hard 0.9.5 - More reliable combo payoffs
+# Walking Hard 0.10.0 - Three new district encounters
+
+Start a new Journey for **Freight Crossing**, **Split Procession** and **Broken Convoy**. Crossing escorts and body-throwing freight crews, pulsed shield/repair groups, and screened gunners give the existing builds different combat problems. These replace ordinary encounters within the current 21-fight journey. Combat headings, checkpoint previews and route glyphs identify them. Existing checkpoints retain their saved routes.
+
+[Encounter comparisons and verification](QA/encounter-formations/verification.md) cover normal-health fixed builds, native presentation/performance, progression and save compatibility. The remaining expansion stages in [EXPANSION_DESIGN.md](EXPANSION_DESIGN.md) remain proposals.
 
 **Static Shroud** now grants an 8-point barrier at Common, scaling with rarity, after a loop successfully marks a nearby foe. It still lasts three seconds, refreshes without stacking and shares the 90-point cap. **Breach Salvo** keeps 28 base damage and its 50% stagger bonus; that bonus now also recognizes a confirmed stagger within the last 1.5 combat seconds. Stun duration and your sequence order are unchanged. Older checkpoints migrate without inventing previous staggers.
 

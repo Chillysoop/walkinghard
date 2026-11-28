@@ -36,6 +36,8 @@ For weapon-offer changes, use `-weaponDiscoveryChecks` for both-pool shadow audi
 
 For district/boss changes, run `Validate Districts.ps1` in Mechanics, Rendered and Balance modes using separate output directories. Inspect the screenshots, including reduced-motion 720p, and use `Validate Progression.ps1` for ordinary-loot journeys. The fixed kits establish weapon access, not human difficulty or pacing. Preserve initial failures and compare manifests before attributing results to code changes.
 
+For authored formation changes, run `Validate Formations.ps1` in Mechanics and Rendered modes, then `QA/encounter-formations/run-comparisons.py --out <fresh directory>` for paired baseline/candidate encounters. Run Rendered alone for its 1x/4x frame samples. Inspect combat, physical route signs and checkpoint previews at all three resolutions. `Validate Progression.ps1 -OriginalFormations` generates the preceding roster for ordinary-loot comparisons; existing saves always retain their itinerary. Compare role counts, carried survivors, waits and actual loadouts in addition to checkpoint completion.
+
 For district champion changes, also run `Validate Champions.ps1` in Mechanics, Rendered and Balance modes. Check physical-junction charges, escort protection, interrupted attacks, old-save identity and accurate champion/reward sign text. `-OriginalChampions` on champion/progression runners isolates the former all-Freight roster.
 
 
