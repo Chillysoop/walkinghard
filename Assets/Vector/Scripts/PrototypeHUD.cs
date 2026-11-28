@@ -195,7 +195,8 @@ namespace VectorGame
             Box(new Rect(0,0,w,h),new Color(.015f,.035f,.045f,.87f));float x=w/2-480,y=h/2-305;Panel(new Rect(x,y,960,610));
             bool win=game.State==VectorEncounter.RunState.Complete;
             Label(new Rect(x+32,y+24,896,22),game.CombatPreviewActive?(win?"PRACTICE COMPLETE":"PRACTICE ENDED"):win?(game.ChapterActive?"JOURNEY COMPLETE · THE FINAL ORDER DELIVERED":game.WaveCount+" WAVES SURVIVED"):"OVERRUN IN WAVE "+game.Wave,15,Accent,true);
-            Label(new Rect(x+32,y+66,896,60),"YOUR ORDER. YOUR FIGHT.",40,white,true);
+            if(game.ChapterActive)DrawGoalRecap(new Rect(x+32,y+57,896,75));
+            else Label(new Rect(x+32,y+66,896,60),"YOUR ORDER. YOUR FIGHT.",40,white,true);
             Label(new Rect(x+32,y+137,896,40),game.Deck.Loadout,17,muted);
             string[] values={game.Score.Banked.ToString("N0"),game.Kills.ToString(),game.Score.Best.ToString("N0"),game.CollisionHits.ToString()};
             string[] labels={"SCORE","KILLS","BEST COMBO","COLLISION HITS"};

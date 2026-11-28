@@ -1,0 +1,162 @@
+[
+  {
+    "id": "storm-new-r1-s0-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "storm-new-r1-s2-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "storm-new-r1-s4-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "storm-new-r1-s6-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "storm-new-r3-s0-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "storm-new-r3-s2-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "storm-new-r3-s4-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "storm-new-r3-s6-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "ballistics-new-r1-s0-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "ballistics-new-r1-s2-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "ballistics-new-r1-s4-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "ballistics-new-r1-s6-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "ballistics-new-r3-s0-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "ballistics-new-r3-s2-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "ballistics-new-r3-s4-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "ballistics-new-r3-s6-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "storm-new-r1-s1-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "storm-new-r1-s3-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "storm-new-r1-s5-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "storm-new-r1-s7-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "storm-new-r3-s1-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "storm-new-r3-s3-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "storm-new-r3-s5-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "storm-new-r3-s7-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "ballistics-new-r1-s1-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "ballistics-new-r1-s3-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "ballistics-new-r1-s5-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "ballistics-new-r1-s7-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "ballistics-new-r3-s1-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "ballistics-new-r3-s3-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "ballistics-new-r3-s5-baseline",
+    "equal": true,
+    "differences": []
+  },
+  {
+    "id": "ballistics-new-r3-s7-baseline",
+    "equal": true,
+    "differences": []
+  }
+]

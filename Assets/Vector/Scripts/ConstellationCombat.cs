@@ -95,7 +95,7 @@ namespace VectorGame
             if(card.id==AbilityId.StormLash||card.id==AbilityId.BreachSalvo)fx.Corridor(origin,aim,card.range,1.25f,color,.5f);
             else if(card.id==AbilityId.RazorFan)fx.Sweep(origin,aim,card.range,focused?15:35,color,.4f);
             else fx.Ring(origin,card.range,color,.45f);
-            var chain=new Cascade();foreach(var e in victims)
+            DiagnosticDelivery(host,victims);var chain=new Cascade();foreach(var e in victims)
             {
                 bool staggered=e.stun>0;float d=damage*(focused?1.4f:1);Vector3 impulse=Vector3.zero;bool marked=drains.TryGetValue(e.id,out var drain)&&drain.until>Elapsed;
                 if(card.id==AbilityId.BreachSalvo&&staggered)d*=1.5f;

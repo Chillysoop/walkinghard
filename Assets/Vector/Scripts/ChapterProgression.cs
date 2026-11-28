@@ -32,6 +32,7 @@ namespace VectorGame
     [Serializable] public sealed class OfficeProfile
     {
         public int schema=1,sparks,rescued,victories;public bool seal;public List<string> unlocks=new List<string>();public List<ChapterReceipt> receipts=new List<ChapterReceipt>();
+        public string pinnedGoal="";public List<string> newPatterns=new List<string>();
     }
     public sealed class ConstellationNode
     {
@@ -67,7 +68,7 @@ namespace VectorGame
                 {
                     var p=JsonUtility.FromJson<OfficeProfile>(File.ReadAllText(path));
                     if(p==null||p.schema!=1||p.sparks<0||p.rescued<0||p.victories<0||p.unlocks==null||p.receipts==null||p.unlocks.Distinct().Count()!=p.unlocks.Count||p.unlocks.Any(x=>!Constellation.Nodes.Any(n=>n.item==x))||p.receipts.Any(r=>!Guid.TryParse(r.id,out _)||r.cleared<0||r.cleared>21||r.rescued<0||r.rescued>27)||p.receipts.Select(r=>r.id).Distinct().Count()!=p.receipts.Count)throw new InvalidOperationException("Invalid Office profile");
-                    office=p;if(path!=OfficePath)OfficeMessage="Recovered Office progress from backup.";return;
+                    NormalizeOfficeGoals(p);office=p;if(path!=OfficePath)OfficeMessage="Recovered Office progress from backup.";return;
                 }
                 catch(Exception){ }
             }
@@ -86,7 +87,7 @@ namespace VectorGame
         {
             var node=Constellation.Nodes.FirstOrDefault(n=>n.item==item);
             if(!OfficeOpen||node==null||HasConstellation(item)||!officeStorageReady||Sparks<node.cost||node.NeedsSeal&&(!CompletionSeal||!HasConstellation(node.parent)))return false;
-            var next=CopyOffice();next.sparks-=node.cost;next.unlocks.Add(item);if(!SaveOffice(next))return false;
+            var next=CopyOffice();next.sparks-=node.cost;next.unlocks.Add(item);next.newPatterns.Add(item);if(!SaveOffice(next))return false;
             OfficeMessage=LoadoutCatalog.Find(item).name+" unlocked for future chapter rewards. Your current saved journey keeps its original pool.";return true;
         }
         void ResetChapterRun()

@@ -32,3 +32,5 @@ __pycache__/
 
 # Working captures and isolated profiles; curated reports live in QA/branch-balance.
 /QA/v093-*
+
+/QA/v094-*

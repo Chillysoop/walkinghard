@@ -119,7 +119,7 @@ namespace VectorGame
             Label(new Rect(20,72,w-40,18),d.RewardClaimed?"Your build is ready. Rearrange items, or continue.":d.WeaponDiscovery?"Third card: a less recently offered weapon. Select a reward, then hover a slot to compare.":"Select an item, then hover a slot to compare. Click the slot or drag to equip.",12,TabletText);
             if(game.ExpeditionActive&&Button(new Rect(w-185,15,165,30),"SAVE & OFFICE"))game.SuspendExpedition();
             if(game.LastWaveFeedback!=null&&Button(new Rect(w-355,15,158,30),"LAST WAVE DETAILS",waveDetails))waveDetails=!waveDetails;
-            if(game.ExpeditionActive)Label(new Rect(w-450,50,430,20),game.Salvage+" SALVAGE / "+game.ChapterSparks+" SPARKS BANKED",11,muted,false,TextAnchor.UpperRight);
+            if(game.ExpeditionActive)Label(new Rect(w-450,50,430,20),game.Salvage+" SALVAGE / "+game.Sparks+" SPARKS BANKED",11,muted,false,TextAnchor.UpperRight);
             for(int i=0;i<3;i++)RewardCard(new Rect(20+i*(cardW+10),94,cardW,144),i,true);
             TabletSection(character,1,"EQUIPPED / YOUR WALKER");
             DrawPortrait(new Rect(character.x+mountW+8,character.y+28,character.width-mountW*2-16,character.height-35));

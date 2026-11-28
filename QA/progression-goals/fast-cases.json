@@ -1,0 +1,3172 @@
+{
+  "cases": [
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s0-baseline",
+      "context": "storm",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92100,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s0-sequence",
+      "context": "storm",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92100,
+      "healthFraction": 1,
+      "sequence": [
+        "VectorTether",
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "grounding",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s0-alternative",
+      "context": "storm",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92100,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s1-baseline",
+      "context": "storm",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92101,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s1-sequence",
+      "context": "storm",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92101,
+      "healthFraction": 1,
+      "sequence": [
+        "VectorTether",
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "grounding",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s1-alternative",
+      "context": "storm",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92101,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s2-baseline",
+      "context": "storm",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92102,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s2-sequence",
+      "context": "storm",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92102,
+      "healthFraction": 1,
+      "sequence": [
+        "VectorTether",
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "grounding",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s2-alternative",
+      "context": "storm",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92102,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s3-baseline",
+      "context": "storm",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92103,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s3-sequence",
+      "context": "storm",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92103,
+      "healthFraction": 1,
+      "sequence": [
+        "VectorTether",
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "grounding",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s3-alternative",
+      "context": "storm",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92103,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s4-baseline",
+      "context": "storm",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92104,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s4-sequence",
+      "context": "storm",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92104,
+      "healthFraction": 1,
+      "sequence": [
+        "VectorTether",
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "grounding",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s4-alternative",
+      "context": "storm",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92104,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s5-baseline",
+      "context": "storm",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92105,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s5-sequence",
+      "context": "storm",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92105,
+      "healthFraction": 1,
+      "sequence": [
+        "VectorTether",
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "grounding",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s5-alternative",
+      "context": "storm",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92105,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s6-baseline",
+      "context": "storm",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92106,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s6-sequence",
+      "context": "storm",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92106,
+      "healthFraction": 1,
+      "sequence": [
+        "VectorTether",
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "grounding",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s6-alternative",
+      "context": "storm",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92106,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s7-baseline",
+      "context": "storm",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92107,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s7-sequence",
+      "context": "storm",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92107,
+      "healthFraction": 1,
+      "sequence": [
+        "VectorTether",
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "grounding",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r1-s7-alternative",
+      "context": "storm",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92107,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s0-baseline",
+      "context": "storm",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92100,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s0-sequence",
+      "context": "storm",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92100,
+      "healthFraction": 1,
+      "sequence": [
+        "VectorTether",
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "grounding",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s0-alternative",
+      "context": "storm",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92100,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s1-baseline",
+      "context": "storm",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92101,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s1-sequence",
+      "context": "storm",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92101,
+      "healthFraction": 1,
+      "sequence": [
+        "VectorTether",
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "grounding",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s1-alternative",
+      "context": "storm",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92101,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s2-baseline",
+      "context": "storm",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92102,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s2-sequence",
+      "context": "storm",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92102,
+      "healthFraction": 1,
+      "sequence": [
+        "VectorTether",
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "grounding",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s2-alternative",
+      "context": "storm",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92102,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s3-baseline",
+      "context": "storm",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92103,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s3-sequence",
+      "context": "storm",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92103,
+      "healthFraction": 1,
+      "sequence": [
+        "VectorTether",
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "grounding",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s3-alternative",
+      "context": "storm",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92103,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s4-baseline",
+      "context": "storm",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92104,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s4-sequence",
+      "context": "storm",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92104,
+      "healthFraction": 1,
+      "sequence": [
+        "VectorTether",
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "grounding",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s4-alternative",
+      "context": "storm",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92104,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s5-baseline",
+      "context": "storm",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92105,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s5-sequence",
+      "context": "storm",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92105,
+      "healthFraction": 1,
+      "sequence": [
+        "VectorTether",
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "grounding",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s5-alternative",
+      "context": "storm",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92105,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s6-baseline",
+      "context": "storm",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92106,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s6-sequence",
+      "context": "storm",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92106,
+      "healthFraction": 1,
+      "sequence": [
+        "VectorTether",
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "grounding",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s6-alternative",
+      "context": "storm",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92106,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s7-baseline",
+      "context": "storm",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92107,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "staticshroud",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s7-sequence",
+      "context": "storm",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92107,
+      "healthFraction": 1,
+      "sequence": [
+        "VectorTether",
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt"
+      ]
+    },
+    {
+      "weapons": [
+        "arccarbine",
+        ""
+      ],
+      "abilities": [
+        "StormLash",
+        "ArcBolt",
+        "VectorTether"
+      ],
+      "helmet": "switchboard",
+      "armor": "grounding",
+      "boots": "arcstep",
+      "rig": "stormcapacitor",
+      "ultimate": "tempest",
+      "id": "storm-new-r3-s7-alternative",
+      "context": "storm",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "arccarbine",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92107,
+      "healthFraction": 1,
+      "sequence": [
+        "StormLash",
+        "basic0",
+        "basic1",
+        "ArcBolt",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s0-baseline",
+      "context": "ballistics",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92300,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "basic0",
+        "basic1",
+        "BreachSalvo",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s0-sequence",
+      "context": "ballistics",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92300,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "Breaker",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s0-alternative",
+      "context": "ballistics",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92300,
+      "healthFraction": 1,
+      "sequence": [
+        "Breaker",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s1-baseline",
+      "context": "ballistics",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92301,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "basic0",
+        "basic1",
+        "BreachSalvo",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s1-sequence",
+      "context": "ballistics",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92301,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "Breaker",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s1-alternative",
+      "context": "ballistics",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92301,
+      "healthFraction": 1,
+      "sequence": [
+        "Breaker",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s2-baseline",
+      "context": "ballistics",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92302,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "basic0",
+        "basic1",
+        "BreachSalvo",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s2-sequence",
+      "context": "ballistics",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92302,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "Breaker",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s2-alternative",
+      "context": "ballistics",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92302,
+      "healthFraction": 1,
+      "sequence": [
+        "Breaker",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s3-baseline",
+      "context": "ballistics",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92303,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "basic0",
+        "basic1",
+        "BreachSalvo",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s3-sequence",
+      "context": "ballistics",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92303,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "Breaker",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s3-alternative",
+      "context": "ballistics",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92303,
+      "healthFraction": 1,
+      "sequence": [
+        "Breaker",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s4-baseline",
+      "context": "ballistics",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92304,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "basic0",
+        "basic1",
+        "BreachSalvo",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s4-sequence",
+      "context": "ballistics",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92304,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "Breaker",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s4-alternative",
+      "context": "ballistics",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92304,
+      "healthFraction": 1,
+      "sequence": [
+        "Breaker",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s5-baseline",
+      "context": "ballistics",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92305,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "basic0",
+        "basic1",
+        "BreachSalvo",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s5-sequence",
+      "context": "ballistics",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92305,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "Breaker",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s5-alternative",
+      "context": "ballistics",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92305,
+      "healthFraction": 1,
+      "sequence": [
+        "Breaker",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s6-baseline",
+      "context": "ballistics",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92306,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "basic0",
+        "basic1",
+        "BreachSalvo",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s6-sequence",
+      "context": "ballistics",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92306,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "Breaker",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s6-alternative",
+      "context": "ballistics",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92306,
+      "healthFraction": 1,
+      "sequence": [
+        "Breaker",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s7-baseline",
+      "context": "ballistics",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92307,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "basic0",
+        "basic1",
+        "BreachSalvo",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s7-sequence",
+      "context": "ballistics",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92307,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "Breaker",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r1-s7-alternative",
+      "context": "ballistics",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 1,
+      "baseRank": 1,
+      "matchedWeapons": true,
+      "seed": 92307,
+      "healthFraction": 1,
+      "sequence": [
+        "Breaker",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s0-baseline",
+      "context": "ballistics",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92300,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "basic0",
+        "basic1",
+        "BreachSalvo",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s0-sequence",
+      "context": "ballistics",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92300,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "Breaker",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s0-alternative",
+      "context": "ballistics",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92300,
+      "healthFraction": 1,
+      "sequence": [
+        "Breaker",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s1-baseline",
+      "context": "ballistics",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92301,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "basic0",
+        "basic1",
+        "BreachSalvo",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s1-sequence",
+      "context": "ballistics",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92301,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "Breaker",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s1-alternative",
+      "context": "ballistics",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92301,
+      "healthFraction": 1,
+      "sequence": [
+        "Breaker",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s2-baseline",
+      "context": "ballistics",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92302,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "basic0",
+        "basic1",
+        "BreachSalvo",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s2-sequence",
+      "context": "ballistics",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92302,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "Breaker",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s2-alternative",
+      "context": "ballistics",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92302,
+      "healthFraction": 1,
+      "sequence": [
+        "Breaker",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s3-baseline",
+      "context": "ballistics",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92303,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "basic0",
+        "basic1",
+        "BreachSalvo",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s3-sequence",
+      "context": "ballistics",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92303,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "Breaker",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s3-alternative",
+      "context": "ballistics",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92303,
+      "healthFraction": 1,
+      "sequence": [
+        "Breaker",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s4-baseline",
+      "context": "ballistics",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92304,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "basic0",
+        "basic1",
+        "BreachSalvo",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s4-sequence",
+      "context": "ballistics",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92304,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "Breaker",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s4-alternative",
+      "context": "ballistics",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92304,
+      "healthFraction": 1,
+      "sequence": [
+        "Breaker",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s5-baseline",
+      "context": "ballistics",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92305,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "basic0",
+        "basic1",
+        "BreachSalvo",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s5-sequence",
+      "context": "ballistics",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92305,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "Breaker",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s5-alternative",
+      "context": "ballistics",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92305,
+      "healthFraction": 1,
+      "sequence": [
+        "Breaker",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s6-baseline",
+      "context": "ballistics",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92306,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "basic0",
+        "basic1",
+        "BreachSalvo",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s6-sequence",
+      "context": "ballistics",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92306,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "Breaker",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s6-alternative",
+      "context": "ballistics",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92306,
+      "healthFraction": 1,
+      "sequence": [
+        "Breaker",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s7-baseline",
+      "context": "ballistics",
+      "variant": "baseline",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92307,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "basic0",
+        "basic1",
+        "BreachSalvo",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s7-sequence",
+      "context": "ballistics",
+      "variant": "sequence",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92307,
+      "healthFraction": 1,
+      "sequence": [
+        "SuppressiveVolley",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    },
+    {
+      "weapons": [
+        "letterpistol",
+        "pistol"
+      ],
+      "abilities": [
+        "Breaker",
+        "BreachSalvo",
+        "VectorTether"
+      ],
+      "helmet": "surveyor",
+      "armor": "ballisticvest",
+      "boots": "ventgreaves",
+      "rig": "rangefinder",
+      "ultimate": "redline",
+      "id": "ballistics-new-r3-s7-alternative",
+      "context": "ballistics",
+      "variant": "alternative",
+      "category": "weapon",
+      "candidate": "letterpistol",
+      "rank": 3,
+      "baseRank": 3,
+      "matchedWeapons": true,
+      "seed": 92307,
+      "healthFraction": 1,
+      "sequence": [
+        "Breaker",
+        "BreachSalvo",
+        "basic0",
+        "basic1",
+        "VectorTether"
+      ]
+    }
+  ]
+}

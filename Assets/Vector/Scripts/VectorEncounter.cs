@@ -205,7 +205,7 @@ namespace VectorGame
             if(Array.IndexOf(args,"-districtEventReview")>=0)StartCoroutine(ReviewDistrictEvents());
             if(Array.IndexOf(args,"-chapterReview")>=0)StartCoroutine(ReviewChapter());
             if(Array.IndexOf(args,"-durabilityReview")>=0)StartCoroutine(ReviewDurability());
-            if(Array.IndexOf(args,"-progressionReview")>=0||Array.IndexOf(args,"-progressionChecks")>=0||Array.IndexOf(args,"-weaponDiscoveryChecks")>=0||Array.IndexOf(args,"-ragdollStress")>=0)StartCoroutine(ReviewProgression());
+            if(Array.IndexOf(args,"-progressionGoalsReview")>=0||Array.IndexOf(args,"-lootPoolAudit")>=0||Array.IndexOf(args,"-progressionReview")>=0||Array.IndexOf(args,"-progressionChecks")>=0||Array.IndexOf(args,"-weaponDiscoveryChecks")>=0||Array.IndexOf(args,"-ragdollStress")>=0)StartCoroutine(ReviewProgression());
         }
         void OnDestroy(){Physics.simulationMode=previousSimulation;}
         void DisposeEnemy(Enemy e){e.rig.Root.gameObject.SetActive(false);Destroy(e.rig.Root.gameObject);byId.Remove(e.id);}
@@ -259,7 +259,7 @@ namespace VectorGame
             if(!Deck.ClaimTo(offer,place,index))return false;
             Health=Mathf.Clamp(Health+MaxHealth-maxBefore,0,MaxHealth);
             if(previous!=Deck.Ultimate){UltimateRemaining=UltimateCooldown;ultimateDue=Elapsed+UltimateCooldown;ultimateRequested=false;}
-            SaveCheckpoint();if(continueImmediately&&!TutorialActive)ConfirmDraft();return true;
+            ClaimNewPattern(Deck.Offers[offer].def);SaveCheckpoint();if(continueImmediately&&!TutorialActive)ConfirmDraft();return true;
         }
         public bool AutoEquip(LoadoutItem item)
         {

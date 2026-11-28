@@ -3,7 +3,7 @@ param(
     [string]$OutputDirectory=(Join-Path $PSScriptRoot ('QA\progression-'+(Get-Date -Format 'yyyyMMdd-HHmmss'))),
     [int[]]$Seeds=@(1741,4319),
     [string[]]$Policies=@('pinball','storm','sever','gun','cutcarry','close','siphon'),
-    [ValidateSet('fresh','legacy','unlocked')][string]$Pool='unlocked',
+    [ValidateSet('fresh','legacy','partial','unlocked')][string]$Pool='unlocked',
     [ValidateRange(1,6)][int]$Workers=4,
     [ValidatePattern('^[a-z0-9-]*$')][string]$RunLabel='',
     [switch]$Legacy,

@@ -1,0 +1,485 @@
+{
+  "assemblySha256": "f6e3285ce0974bf5dfb3074249b37f56fec7c230a7fe5b806cbdb47fb3c23972",
+  "checks": [
+    {
+      "id": "storm-new-r1-s0-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s0-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s1-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s2-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s2-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s3-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s4-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s4-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s5-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s6-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s6-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s7-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s0-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s0-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s1-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s2-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s2-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s3-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s4-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s4-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s5-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s6-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s6-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s7-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s0-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s0-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s1-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s2-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s2-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s3-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s4-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s4-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s5-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s6-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s6-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s7-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s0-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s0-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s1-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s2-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s2-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s3-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s4-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s4-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s5-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s6-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s6-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s7-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s0-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s1-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s1-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s2-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s3-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s3-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s4-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s5-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s5-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s6-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s7-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r1-s7-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s0-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s1-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s1-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s2-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s3-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s3-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s4-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s5-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s5-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s6-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s7-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "storm-new-r3-s7-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s0-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s1-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s1-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s2-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s3-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s3-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s4-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s5-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s5-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s6-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s7-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r1-s7-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s0-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s1-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s1-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s2-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s3-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s3-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s4-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s5-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s5-alternative",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s6-sequence",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s7-baseline",
+      "equal": true,
+      "differences": []
+    },
+    {
+      "id": "ballistics-new-r3-s7-alternative",
+      "equal": true,
+      "differences": []
+    }
+  ]
+}
