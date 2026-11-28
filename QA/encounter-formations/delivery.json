@@ -1,0 +1,11 @@
+{
+  "installed": {
+    "folder": "C:\\Users\\conne\\Games\\WalkingHard\\Current",
+    "installedAt": "2026-11-28T15:45:27",
+    "commit": "6ef14c814d3a0410f983f8173c99e70460089240",
+    "assemblySha256": "1fe5653805b94db05ae2dc62bed85764607f0baef0201bb3401a35fb43e391f5"
+  },
+  "verifiedAssembly": "1fe5653805b94db05ae2dc62bed85764607f0baef0201bb3401a35fb43e391f5",
+  "shortcutTarget": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "shortcutArguments": "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\conne\\Games\\WalkingHard\\Launcher\\Launch Main.ps1\" -CacheRoot \"C:\\Users\\conne\\Games\\WalkingHard\""
+}
