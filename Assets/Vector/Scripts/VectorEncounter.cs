@@ -92,6 +92,7 @@ namespace VectorGame
         sealed class Enemy
         {
             public int id;public FighterRig rig;public FighterPhysics physics;
+            public float salvoStaggerUntil;
             public float maxHealth,health,stun,cooldown,attack=-1,deathAge=-1,radius,orbit,phase,react;
             public RivetControl rivet;
             public ImpactReaction reaction;public float reactionLeft,reactionPulse;

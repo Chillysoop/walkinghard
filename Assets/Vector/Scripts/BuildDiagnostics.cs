@@ -10,7 +10,7 @@ namespace VectorGame
         readonly bool buildDiagnosticsEnabled = Environment.GetCommandLineArgs().Contains("-buildDiagnostics");
         [Serializable] sealed class BuildDiagnostic
         {
-            public string id; public int rarity, marks, refreshes, overwritten, discharges, triggered, deliveries, targets, priorStagger;
+            public string id; public int rarity, marks, refreshes, overwritten, discharges, triggered, deliveries, targets, priorStagger, staggerBonusTargets, recentStaggerTargets;
             public float barrierCreated, barrierAbsorbed;
         }
         readonly Dictionary<LoadoutItem, BuildDiagnostic> diagnosticItems = new Dictionary<LoadoutItem, BuildDiagnostic>();

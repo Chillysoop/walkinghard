@@ -1,0 +1,41 @@
+[
+  {
+    "pool": "fresh",
+    "seed": 1741,
+    "policy": "storm",
+    "assemblySha256": "14730e94810d377a225c8d8afbc3a85a7d7a9661c841f6e4cacff5c812c19846",
+    "result": "Defeated",
+    "wave": 6,
+    "valid": true,
+    "errors": [],
+    "health": 0.0,
+    "loadout": "1: Drain Brand \u00b7 Common > 2: Breaker \u00b7 Rare > 3: Basic 1 \u00b7 Rail Rifle \u00b7 Rare > 4: Basic 2 \u00b7 Rail Rifle \u00b7 Rare > 5: Reaping Cut \u00b7 Rare",
+    "exitCode": 0
+  },
+  {
+    "pool": "legacy",
+    "seed": 1741,
+    "policy": "storm",
+    "assemblySha256": "14730e94810d377a225c8d8afbc3a85a7d7a9661c841f6e4cacff5c812c19846",
+    "result": "Complete",
+    "wave": 21,
+    "valid": true,
+    "errors": [],
+    "health": 320.0,
+    "loadout": "1: Breaker \u00b7 Rare > 2: Breaker \u00b7 Uncommon > 3: Breaker \u00b7 Rare > 4: Basic 1 \u00b7 Kinetic Fists \u00b7 Epic > 5: Basic 2 \u00b7 Kinetic Fists \u00b7 Epic",
+    "exitCode": 0
+  },
+  {
+    "pool": "unlocked",
+    "seed": 1741,
+    "policy": "storm",
+    "assemblySha256": "14730e94810d377a225c8d8afbc3a85a7d7a9661c841f6e4cacff5c812c19846",
+    "result": "Complete",
+    "wave": 21,
+    "valid": true,
+    "errors": [],
+    "health": 304.0,
+    "loadout": "1: Steel Jab \u00b7 Uncommon > 2: Breaker \u00b7 Rare > 3: Counterguard \u00b7 Epic > 4: Basic 1 \u00b7 Siphon Blade \u00b7 Uncommon > 5: Basic 2 \u00b7 Siphon Blade \u00b7 Epic",
+    "exitCode": 0
+  }
+]
