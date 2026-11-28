@@ -38,7 +38,7 @@ namespace VectorGame
         public float BarrierAmount=>barriers.Sum(b=>b.left);
         public string ArmedState=>string.Join(" Ã‚Â· ",new[]{RecoilState,DuelistHitsRemaining>0?"DUELIST "+DuelistHitsRemaining+" HITS":"",predatorReady?"PREDATOR READY":"",guardArmed?"GUARD READY":"",FollowThroughReady,counterBank>0?"COUNTER BANK":"",amplifierBank>0?"AMPLIFIED":"",tempo>0?"TEMPO +"+(tempo*100).ToString("0")+"%":"",redlineTurns>0?"REDLINE "+redlineTurns:"",momentumUntil>Elapsed?"QUICK ABILITY":"",salvagerOwner!=null?"RETRIEVAL READY":""}.Where(s=>s.Length>0));
         public bool BreachArmed(LoadoutItem host)=>host!=null&&breachArmed.Contains(host);
-        void ResetSignatures(){ResetDeadeye();ResetSynergyCues();ResetSiphon();contributions.Clear();InteractionNotes.Clear();RecentPayoff="";payoffUntil=0;turns.Clear();marks.Clear();setups.Clear();barriers.Clear();fields.Clear();anchors.Clear();motes.Clear();breachArmed.Clear();followBank=counterBank=amplifierBank=tempo=momentumUntil=reactiveDue=duelistUntil=0;followOwner=counterOwner=salvagerOwner=null;followMarks=0;guardArmed=false;redlineTurns=0;duelistHits=0;duelistStaggerReady=false;}
+        void ResetSignatures(){diagnosticItems.Clear();ResetDeadeye();ResetSynergyCues();ResetSiphon();contributions.Clear();InteractionNotes.Clear();RecentPayoff="";payoffUntil=0;turns.Clear();marks.Clear();setups.Clear();barriers.Clear();fields.Clear();anchors.Clear();motes.Clear();breachArmed.Clear();followBank=counterBank=amplifierBank=tempo=momentumUntil=reactiveDue=duelistUntil=0;followOwner=counterOwner=salvagerOwner=null;followMarks=0;guardArmed=false;redlineTurns=0;duelistHits=0;duelistStaggerReady=false;}
         float Effect(LoadoutItem item)=>LoadoutCatalog.EffectScale(item);
         float ControlResistance(Enemy e)=>e.journeyBoss?.kind>0?(JourneyBossOpen(e)?1:.22f):e.foreman!=null?(ForemanBraced(e)?.35f:.65f):e.boss?(WaveElapsed%8<2.5f?1:.22f):e.heavy?.65f:1;
         void Control(Enemy e,float seconds,Vector3 impulse)
@@ -53,13 +53,13 @@ namespace VectorGame
         {
             if(e.deathAge>=0)return false;if(!marks.TryGetValue(e.id,out var m))marks[e.id]=m=new Mark();
             if(m.consumed==(currentCredit?.action??actionSerial))return false;
-            ObservePassive(source,"conductive");m.until=Elapsed+4*Effect(source);m.power=10*ItemRarity.Power[source.rank]*potency;m.owner=source;
+            DiagnosticMark(source,m);ObservePassive(source,"conductive");m.until=Elapsed+4*Effect(source);m.power=10*ItemRarity.Power[source.rank]*potency;m.owner=source;
             fx.Symbol(e.physics.Center+Vector3.up*.9f,VisualFactory.Cyan,.3f,true);return true;
         }
         bool ConsumeMark(Enemy e,bool announce=true)
         {
             if(e.deathAge>=0||CurrentTurn.extra<=0||!marks.TryGetValue(e.id,out var m)||m.until<=Elapsed||m.consumed==(currentCredit?.action??actionSerial))return false;
-            ObservePassiveEvent("discharge");if(announce)Note((currentCredit?.hop??0)>0?"Body impact consumed Conductive":"Lightning consumed Conductive");m.until=0;m.consumed=currentCredit?.action??actionSerial;ContributionFor(m.owner).assists++;
+            DiagnosticDischarge(m.owner);ObservePassiveEvent("discharge");if(announce)Note((currentCredit?.hop??0)>0?"Body impact consumed Conductive":"Lightning consumed Conductive");m.until=0;m.consumed=currentCredit?.action??actionSerial;ContributionFor(m.owner).assists++;
             ExpansionDischarge(e);
             fx.Symbol(e.physics.Center,Color.white,.3f,false);DerivedHit(e,m.power,Vector3.zero,.1f,false,false,ImpactKind.Electric);return true;
         }
@@ -72,7 +72,7 @@ namespace VectorGame
         void AddBarrier(LoadoutItem host,float capacity,float duration,bool discharge=false,bool reactive=false)
         {
             capacity=Mathf.Min(capacity,90-BarrierAmount);if(capacity<=0)return;
-            ObservePassive(host,"barrier");barriers.Add(new Barrier{host=host,left=capacity,expires=Elapsed+duration,discharge=discharge,reactive=reactive,credit=currentCredit??new KillCredit{item=host,action=actionSerial}});
+            DiagnosticBarrier(host,capacity);ObservePassive(host,"barrier");barriers.Add(new Barrier{host=host,left=capacity,expires=Elapsed+duration,discharge=discharge,reactive=reactive,credit=currentCredit??new KillCredit{item=host,action=actionSerial}});
             if(host.def.signature==Signature.Grounding)Note("Lightning / impact created a Grounding barrier");
             fx.Shape(HeroPosition,Vector3.forward,1.1f,180,Color.cyan,.4f);
             fx.Shield(HeroPosition,hero.Root.forward,false);

@@ -1,6 +1,16 @@
 # Walking Hard — build-variety contract
 
-Revision 35, November 18, 2026. Includes the 0.9.0 constellation expansion, 0.9.1 control weapons/shared body filters and 0.9.2 passive feedback/item illustrations. Historical implementation sections remain below. Numerical values are balance hypotheses, not a claim of equal build strength. Current comparison evidence is in QA/branch-balance/verification.md; earlier measurements remain in their versioned QA reports.
+Revision 36, November 28, 2026. Includes the constellation expansion, control weapons, passive feedback, astral chart and v0.9.4 progression goals. Historical implementation sections remain below. Numerical values are balance hypotheses, not a claim of equal build strength. Current comparison evidence is in QA/progression-goals/verification.md; earlier measurements remain in their versioned QA reports.
+
+## Progression goals and discoveries (0.9.4)
+
+A player may pin one chart node. The goal's full ancestor path remains highlighted while inspecting other nodes. Remaining cost is the sum of all unowned nodes on that path; Sparks still needed subtract the current wallet once. Completion Seal requirements remain separate. Pinning never buys, changes a reward pool, grants stats or affects random rolls. Buying the target marks the goal reached until it is cleared or replaced.
+
+Run results show Sparks earned in that journey, the current banked wallet and progress toward the pinned goal. View Goal opens the chart with that node selected. Each branch supplies an illustrative producer/payoff combination in its details. These are examples, not promises that all pieces will appear or optimal automated build recommendations.
+
+Newly purchased patterns carry a New pattern reward label until their first successful acquisition, including storage, a shop purchase or an event prize. Hovering, failed equips/purchases, rerolls and saved-run inspection do not acknowledge discovery. Only identities in that journey's frozen pool are eligible for the label. Optional Office fields preserve pins and outstanding discoveries; profiles from older versions keep their existing ownership and have no fabricated new-item history. Marker state does not influence rarity, rewards or combat.
+
+No v0.9.4 numerical tuning is applied. QA/progression-goals/verification.md records matched pool and combat observations and separates recommendations from implemented rules.
 
 ## Astral chart and approved branch balance (0.9.3)
 

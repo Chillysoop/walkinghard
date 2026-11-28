@@ -94,6 +94,7 @@ namespace VectorGame
                 ClampOfficePan(); return true;
             }
             if (type != EventType.MouseDown) return false;
+            if (OfficePinButton(w, h).Contains(point)) { game.PinConstellation(Constellation.Nodes[officeSelection].item); return true; }
             for (int b = 0; b < 7; b++)
                 if (OfficeBranchButton(b, w, h).Contains(point)) { SelectOfficeBranch(b); return true; }
             int hit = OfficeHit(point, w, h);
@@ -179,13 +180,14 @@ namespace VectorGame
                 OfficeLine(OfficePoint(OfficePolar(220 + ring * 190, i * 3.75f), w, h),
                     OfficePoint(OfficePolar(220 + ring * 190, (i + 1) * 3.75f), w, h), map, new Color(.28f, .44f, .52f, .16f));
             var center = OfficePoint(Vector2.zero, w, h);
+            var goalPath = game.GoalPath.Select(n => n.item).ToArray();
             int hovered = officePanning ? -1 : OfficeHit(Pointer, w, h), path = hovered >= 0 ? hovered : officeSelection;
             for (int i = 0; i < Constellation.Nodes.Length; i++)
             {
                 var node = Constellation.Nodes[i]; var end = OfficeStar(i, w, h).center;
                 int parent = node.parent == null ? -1 : Array.FindIndex(Constellation.Nodes, n => n.item == node.parent);
                 Vector2 start = parent < 0 ? center : OfficeStar(parent, w, h).center;
-                bool traced = OfficeAncestor(i, path), owned = game.HasConstellation(node.item);
+                bool traced = OfficeAncestor(i, path), owned = game.HasConstellation(node.item), goal = goalPath.Contains(node.item);
                 Color color = traced ? new Color(.55f, .96f, .98f, .85f) : owned ? new Color(.3f, .75f, .78f, .55f) : new Color(.42f, .51f, .58f, .45f);
                 if (parent < 0)
                 {
@@ -197,6 +199,7 @@ namespace VectorGame
                     if (traced) OfficeLine(start, end, map, new Color(.25f, .9f, 1, .08f), 7);
                     OfficeLine(start, end, map, color, traced || owned ? 2 : 1);
                 }
+                if (goal) OfficeLine(start, end, map, new Color(.9f, .97f, 1, .75f), 2);
             }
             if (map.Contains(center - Vector2.one * 23) && map.Contains(center + Vector2.one * 23))
             {
@@ -225,6 +228,12 @@ namespace VectorGame
                 ActionGlyph(image, def, white); GUI.color = before;
                 OfficeCircle(r.center, r.width / 2, map, edge, selected || owned ? 2 : 1);
                 if (selected) OfficeCircle(r.center, r.width / 2 + 4, map, white);
+                if (node.item == game.PinnedGoal)
+                {
+                    var tip = r.center + Vector2.up * (r.width / 2 + 2);
+                    OfficeLine(tip + new Vector2(-5, -5), tip + new Vector2(0, 0), map, white, 2);
+                    OfficeLine(tip + new Vector2(5, -5), tip + new Vector2(0, 0), map, white, 2);
+                }
                 var badge = new Rect(r.xMax - 11, r.yMax - 13, 20, 20);
                 OfficeTexture(badge, officeDisc, new Color(.025f, .055f, .075f));
                 if (owned) { Stroke(badge.center + new Vector2(-4, 0), badge.center + new Vector2(-1, 3), Accent, 2); Stroke(badge.center + new Vector2(-1, 3), badge.center + new Vector2(5, -4), Accent, 2); }
@@ -252,12 +261,15 @@ namespace VectorGame
             Label(new Rect(detail.x + 90, detail.y + 17, detail.width - 104, 44), item.name, 21, white, true);
             Label(new Rect(detail.x + 90, detail.y + 64, detail.width - 104, 16), Category(item).ToUpperInvariant(), 11, muted, true);
             Label(new Rect(detail.x + 14, detail.y + 94, detail.width - 28, 28), ItemSummary(new LoadoutItem(item)), 13, white);
-            if (Button(new Rect(detail.x + 14, detail.y + 132, detail.width - 28, 27), "PREVIEW: " + ItemRarity.Names[officeRank].ToUpperInvariant() + "  >")) officeRank = officeRank == 5 ? 1 : officeRank + 1;
+            var pin = OfficePinButton(w, h); bool pinned = game.PinnedGoal == item.id;
+            Plate(pin, ink, pinned ? Accent : line, 4);
+            Label(pin, pinned ? "PINNED GOAL · CLICK TO CLEAR" : "PIN AS NEXT GOAL", 11, pinned ? Accent : white, true, TextAnchor.MiddleCenter);
+            if (Button(new Rect(detail.x + 14, detail.y + 165, detail.width - 28, 27), "PREVIEW: " + ItemRarity.Names[officeRank].ToUpperInvariant() + "  >")) officeRank = officeRank == 5 ? 1 : officeRank + 1;
             var shown = new LoadoutItem(item, officeRank);
             string desc = ConstellationContent.IsNew(item.id) ? ConstellationRules(shown) : item.description + "\n\n" + EffectRules(shown) + "\n\n" + item.tradeoff;
             string requirement = selected.parent == null ? "ENTRY NODE · no prerequisite" : "REQUIRES\n" + (game.HasConstellation(selected.parent) ? "✓ " : "○ ") + LoadoutCatalog.Find(selected.parent).name + "\n" + (game.CompletionSeal ? "✓ " : "○ ") + "Completion Seal · defeat the Foreman";
-            string body = ItemStats(item, officeRank) + "\n\n" + desc + "\n\n" + requirement;
-            var viewport = new Rect(detail.x + 14, detail.y + 171, detail.width - 28, detail.height - 241);
+            string body = ItemStats(item, officeRank) + "\n\nEXAMPLE COMBINATION\n" + OfficeCombinations[ConstellationContent.Branch(item.id)] + "\n\n" + desc + "\n\n" + requirement;
+            var viewport = new Rect(detail.x + 14, detail.y + 204, detail.width - 28, detail.height - 274);
             float bodyHeight = Style(13).CalcHeight(new GUIContent(body), viewport.width - 18) + 12;
             officeDetailScroll = GUI.BeginScrollView(viewport, officeDetailScroll, new Rect(0, 0, viewport.width - 18, bodyHeight));
             Label(new Rect(0, 0, viewport.width - 18, bodyHeight), body, 13, white); GUI.EndScrollView();
@@ -271,7 +283,7 @@ namespace VectorGame
             var map = OfficeMap(w, h);
             Box(new Rect(0, 0, w, h), new Color(.008f, .017f, .028f));
             Label(new Rect(28, 23, 780, 32), "THE ASTRAL CHART", 27, white, true);
-            Label(new Rect(29, 59, w - 370, 24), "DEAD LETTER OFFICE  /  " + game.ConstellationOwned + " OF 36 RECOVERED · Unlock patterns for future loot.", 13, muted);
+            Label(new Rect(29, 59, w - 370, 24), game.PinnedGoal.Length > 0 ? "GOAL: " + game.GoalName + " · " + game.GoalProgress : "DEAD LETTER OFFICE  /  " + game.ConstellationOwned + " OF 36 RECOVERED · Pin a node to track your next unlock.", 12, game.PinnedGoal.Length > 0 ? white : muted);
             Label(new Rect(w - 338, 26, 310, 30), game.Sparks + " SPARKS", 25, Accent, true, TextAnchor.MiddleRight);
             Label(new Rect(w - 338, 61, 310, 20), game.CompletionSeal ? "COMPLETION SEAL RECOVERED" : "DEEPER NODES REQUIRE THE FOREMAN'S SEAL", 10, muted, true, TextAnchor.MiddleRight);
             DrawOfficeChart(w, h);

@@ -1,0 +1,18 @@
+{
+  "mode": "Fast",
+  "runs": 96,
+  "workers": 2,
+  "player": "Build/Windows/WalkingHard.exe",
+  "assemblySha256": "f6e3285ce0974bf5dfb3074249b37f56fec7c230a7fe5b806cbdb47fb3c23972",
+  "maxCombatSeconds": 600,
+  "baseHealth": 280,
+  "startedUtc": "2026-11-28T22:49:34Z",
+  "diagnostics": true,
+  "wallSeconds": 32.06358539999928,
+  "valid": 96,
+  "invalid": 0,
+  "missing": 0,
+  "duplicateCases": 0,
+  "wins": 6,
+  "timeouts": 0
+}

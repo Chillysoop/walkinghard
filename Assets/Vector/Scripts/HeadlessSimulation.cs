@@ -118,6 +118,7 @@ namespace VectorGame
         }
         [Serializable] sealed class SimulationResult
         {
+            public BuildDiagnostic[] diagnostics;
             public bool expedition;public ExpeditionPlan itinerary;public int repairs,throws,retrievals,foremanVents;public float salvage;
             public ControlledMetrics controlled;public int rangedSpawned,rangedHits,rearBoundaryKills,environmentalKills;public float rangedDamage;
             public int shieldBearers,volatileCarriers,carrierDetonations;
@@ -134,7 +135,7 @@ namespace VectorGame
             if(Controlled!=null&&(Deck.Loadout!=controlledLoadout||controlledMetrics.ultimateEquipWave!=0&&controlledMetrics.ultimateEquipWave!=4))errors.Add("controlled loadout/gating changed");
             var result=new SimulationResult{controlled=FinishControlled(),version=Application.version,mode=FastSimulation?"Fast":"Full",policy=CurrentPolicy,result=simulationTimedOut?"TimedOut":State.ToString(),loadout=Deck.Loadout,seed=Seed,waves=Waves.Count,waveReached=Wave,kills=Kills,spawned=Spawned,collisions=CollisionHits,launches=Launches,reloads=Reloads,score=Score.Banked,itemChoices=ItemChoices,augmentChoices=AugmentChoices,elapsed=Elapsed,health=Health,wallSeconds=simulationClock.Elapsed.TotalSeconds,valid=errors.Count==0,errors=errors.ToArray(),items=ContributionReports(),waveReports=Waves.ToArray()};
             result.expedition=ExpeditionActive;if(ExpeditionActive){result.itinerary=expeditionPlan;result.salvage=Salvage;result.repairs=CrewUses(CrewRole.Repair);result.throws=CrewUses(CrewRole.Freight);result.retrievals=CrewUses(CrewRole.Reclaimer);result.foremanVents=enemies.Concat(corpses).Where(e=>e.foreman!=null).Sum(e=>e.foreman.vents);if(State==RunState.Complete&&!corpses.Any(e=>e.foreman!=null))errors.Add("regional boss missing");result.valid=errors.Count==0;result.errors=errors.ToArray();}
-            result.rangedSpawned=RangedSpawned;result.rangedHits=RangedHits;result.rangedDamage=RangedDamage;
+            result.diagnostics=BuildDiagnostics();result.rangedSpawned=RangedSpawned;result.rangedHits=RangedHits;result.rangedDamage=RangedDamage;
             result.shieldBearers=ShieldBearersSpawned;result.volatileCarriers=VolatileCarriersSpawned;result.carrierDetonations=CarrierDetonations;
             result.rearBoundaryKills=RearBoundaryKills;result.environmentalKills=EnvironmentalKills;
             File.AppendAllText(simulationOutput,JsonUtility.ToJson(result)+Environment.NewLine);

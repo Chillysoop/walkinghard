@@ -93,7 +93,7 @@ namespace VectorGame
             var offer=Stop.stock[index];int cost=CopyCost(offer.rank);if(Salvage<cost)return false;
             float before=MaxHealth;Salvage-=cost;var acquired=Deck.Acquire(offer.def,offer.rank);Health=Mathf.Clamp(Health+MaxHealth-before,0,MaxHealth);Stop.boughtCopy=true;
             Stop.result+=(Stop.result.Length>0?"\n":"")+(acquired.rank>offer.rank?"FUSED: "+offer.def.name+" · "+ItemRarity.Names[offer.rank]+" → "+ItemRarity.Names[acquired.rank]+(acquired.augment!=null?". Augment retained.":"."):"Recovered a "+ItemRarity.Names[offer.rank]+" "+offer.def.name+" copy.");
-            foreach(var reward in Deck.Offers)reward.owned=Deck.Copies(reward.def,reward.rank);SaveCheckpoint();return true;
+            ClaimNewPattern(offer.def);foreach(var reward in Deck.Offers)reward.owned=Deck.Copies(reward.def,reward.rank);SaveCheckpoint();return true;
         }
         public bool PushOvertime()
         {

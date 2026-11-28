@@ -21,7 +21,7 @@ namespace VectorGame
         void CheckpointHeader(float w,bool expanded)
         {
             Label(new Rect(32,23,270,18),"WALKING HARD  /  COMBAT PAUSED",11,muted,true);
-            if(game.ExpeditionActive){Label(new Rect(320,23,310,18),"SALVAGE "+game.Salvage+"  ·  "+(game.ChapterActive?game.ChapterSparks+" SPARKS BANKED":game.SaveMessage),11,Accent,true);if(Button(new Rect(w-600,27,180,31),game.ChapterActive?"SAVE & OFFICE":"SAVE & MAIN MENU"))game.SuspendExpedition();}
+            if(game.ExpeditionActive){Label(new Rect(320,23,310,18),"SALVAGE "+game.Salvage+"  ·  "+(game.ChapterActive?game.Sparks+" SPARKS BANKED":game.SaveMessage),11,Accent,true);if(Button(new Rect(w-600,27,180,31),game.ChapterActive?"SAVE & OFFICE":"SAVE & MAIN MENU"))game.SuspendExpedition();}
             string phase=game.OpeningDraft?"OPENING PICK "+(game.OpeningPicks+1)+" / 2":"CHECKPOINT "+game.Wave.ToString("00");
             Label(new Rect(32,47,600,30),expanded?phase+" / YOUR BUILD":game.JourneyActive?"DISTRICT "+(game.District+1)+" / "+phase:phase,23,white,true);
             if(expanded&&game.LastWaveFeedback!=null&&Button(new Rect(w-397,30,171,31),"LAST WAVE DETAILS",waveDetails))
@@ -78,7 +78,8 @@ namespace VectorGame
             if(UnifiedCheckpoint)TabletArtWell(new Rect(r.x+12,r.y+top-2,size+4,size+4));
             CategoryArt(new Rect(r.x+14,r.y+top,size,size),def);
             Label(new Rect(left,r.y+top,r.xMax-left-14,compact?36:48),offer.Name,compact?17:22,white,true);
-            Label(new Rect(left,r.y+top+(compact?38:52),r.xMax-left-14,19),ItemRole(def),10,UnifiedCheckpoint?TabletText:muted);
+            bool newPattern=game.NewPattern(def);
+            Label(new Rect(left,r.y+top+(compact?38:52),r.xMax-left-14,19),newPattern?"NEW PATTERN · "+ItemRole(def):ItemRole(def),10,newPattern?Accent:UnifiedCheckpoint?TabletText:muted,newPattern);
             EffectLine(new Rect(r.x+14,r.y+(compact?123:145),r.width-28,compact?18:25),new LoadoutItem(def,offer.rank),compact?11:14);
             bool fusion=def.kind!=ItemKind.Augment&&offer.rank<5&&d.Copies(def,offer.rank)>0;
             var forecast=!d.RewardClaimed&&fusion?d.PreviewChange(offer,null,PlaceKind.Inventory):null;

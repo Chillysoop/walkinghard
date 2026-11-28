@@ -121,7 +121,7 @@ namespace VectorGame
         string ReceiveDistrictPrize(RewardOffer prize)
         {
             var state=Stop.districtEvent;var weapons=Deck.Weapons.ToArray();float max=MaxHealth;var item=Deck.Acquire(prize.def,prize.rank);Health=Mathf.Clamp(Health+MaxHealth-max,0,MaxHealth);
-            state.reward=item;state.awardedRank=item.rank;
+            ClaimNewPattern(prize.def);state.reward=item;state.awardedRank=item.rank;
             foreach(var offer in Deck.Offers)offer.owned=Deck.Copies(offer.def,offer.rank);
             bool stored=Deck.Inventory.Contains(item);state.receipt=(item.rank>prize.rank?"FUSED → "+ItemRarity.Names[item.rank]+" ":ItemRarity.Names[item.rank]+" ")+item.def.name+"\n"+(stored?"Added to storage. Equip after leaving this event.":DistrictPrizeDestination(Deck,item)=="FALLBACK FISTS"?"Updated fallback fists; mounted weapons are unchanged.":"Updated the existing equipped item.")+(item.augment!=null?" Augment retained.":"");foreach(int hand in Enumerable.Range(0,2).Where(i=>weapons[i]!=null&&Deck.Weapons[i]==null))state.receipt+=" Hand "+(hand+1)+" returns to fists.";return state.receipt;
         }

@@ -54,7 +54,7 @@ namespace VectorGame
         string GrantEventItem(RewardOffer offer)
         {
             float before=MaxHealth;var item=Deck.Acquire(offer.def,offer.rank);Health=Mathf.Clamp(Health+MaxHealth-before,0,MaxHealth);
-            foreach(var reward in Deck.Offers)reward.owned=Deck.Copies(reward.def,reward.rank);
+            ClaimNewPattern(offer.def);foreach(var reward in Deck.Offers)reward.owned=Deck.Copies(reward.def,reward.rank);
             return item.rank>offer.rank?"FUSED: "+item.def.name+" → "+ItemRarity.Names[item.rank]+(item.augment!=null?". Installed augment retained.":"."):ItemRarity.Names[item.rank]+" "+item.def.name+" added to storage.";
         }
         public bool ContinueRegionalEvent()

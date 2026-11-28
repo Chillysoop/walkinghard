@@ -1,0 +1,14 @@
+{
+  "mainReleased": false,
+  "shortcutTarget": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "sourceCommit": "9977f49f303c0b27b367607dd2c8ca56ad0fc4da",
+  "shortcutPath": "C:\\Users\\conne\\OneDrive\\Desktop\\Walking Hard.lnk",
+  "balanceChangesApplied": false,
+  "installedPath": "C:\\Users\\conne\\Games\\WalkingHard\\Current",
+  "version": "0.9.4",
+  "assemblySha256": "f6e3285ce0974bf5dfb3074249b37f56fec7c230a7fe5b806cbdb47fb3c23972",
+  "installedAt": "2026-11-28T14:52:05",
+  "shortcutArguments": "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\conne\\Games\\WalkingHard\\Launcher\\Launch Main.ps1\" -CacheRoot \"C:\\Users\\conne\\Games\\WalkingHard\"",
+  "branch": "feature/v094-progression-goals",
+  "stagingPlayerRemoved": true
+}

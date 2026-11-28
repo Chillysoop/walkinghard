@@ -1,4 +1,8 @@
-# Walking Hard 0.9.3 - Astral chart and branch balance
+# Walking Hard 0.9.4 - Progression goals and discovery
+
+Pin any astral-chart node as your next goal. Its prerequisite path stays highlighted, and the chart and run recap show the Sparks still needed for the whole path. **View Goal** returns directly to that node. Branch details include a short example combination. **New pattern** labels identify unlocked equipment and abilities until you claim one, including into storage; old saves retain ownership without fabricated discovery badges. Checkpoints show the actual banked Spark wallet.
+
+Unlock costs, drop odds, rarity, item stats and combat timing are unchanged. [Loot-pool audits, controlled comparisons and recommendations](QA/progression-goals/verification.md) separate guaranteed draft-only opportunities from actual full-physics journey outcomes. Proposed balance changes remain recommendations.
 
 The Dead Letter Office is now a single navigable **astral chart**. All 36 unlocks appear as connected nodes around the Office hub. Drag empty space to pan, scroll to zoom at the pointer, use a branch shortcut to focus, or choose **Fit Chart** / Home to see everything. Click a node for its effect, prerequisites, cost and rarity preview; only the explicit Unlock button spends Sparks. Tab / Shift+Tab cycles nodes. Owned checks, available costs and locked badges distinguish state without reusing rarity colors. Existing ownership, costs, seal gates and saved reward pools are preserved.
 

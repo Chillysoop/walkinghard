@@ -16,6 +16,7 @@ namespace VectorGame
         }
         [Serializable] sealed class ProgressionSample
         {
+            public BuildDiagnostic[] diagnostics;
             public string version,policy,drafter,pool,result,loadout,weaponOffers;public int seed,wave,kills,fusions,orderErrors,visibleSpawns;public bool committed;
             public float seconds,health;public bool valid;public string[] errors;
             public WaveReport[] encounters;public DraftOpportunity[] drafts;public RunHistoryData integrity;public ContributionReport[] items;public WeaponJourneyEncounter[] weaponEncounters;
@@ -54,6 +55,8 @@ namespace VectorGame
             if(string.IsNullOrEmpty(saveDirectoryOverride))throw new InvalidOperationException("Progression review requires an isolated profile");
             string output=Path.GetFullPath(Arg("-reviewOutput","ProgressionReview"));Directory.CreateDirectory(output);
             QualitySettings.vSyncCount=0;Application.targetFrameRate=-1;for(int i=0;i<4;i++)yield return null;
+            if(args.Contains("-progressionGoalsReview")){yield return ReviewProgressionGoals(output,!args.Contains("-nographics"));Application.Quit(0);yield break;}
+            if(args.Contains("-lootPoolAudit")){yield return AuditLootPools(output);Application.Quit(0);yield break;}
             if(args.Contains("-weaponDiscoveryChecks")){yield return CheckWeaponDiscovery(output,!args.Contains("-nographics"));Application.Quit(0);yield break;}
             if(args.Contains("-ragdollStress")){yield return ReviewRagdollStress(output);Application.Quit(0);yield break;}
             if(args.Contains("-progressionChecks")){yield return CheckProgression(output,!args.Contains("-nographics"));Application.Quit(0);yield break;}
@@ -67,7 +70,7 @@ namespace VectorGame
             if(reviewCommittedWeapons&&(legacyDraftPolicy||policies.Any(p=>!new[]{"gun","cutcarry","close"}.Contains(p))))throw new ArgumentException("Committed trials require the projected gun, cutcarry or close policy");
             foreach(int seed in seeds)foreach(string policy in policies)
             {
-                office=new OfficeProfile{seal=unlocked,unlocks=unlocked?Constellation.Nodes.Take(pool=="legacy"?6:Constellation.Nodes.Length).Select(n=>n.item).ToList():new List<string>()};
+                office=new OfficeProfile{seal=unlocked,unlocks=unlocked?ReviewPool(pool).ToList():new List<string>()};
                 tuning.seed=seed;simulationPolicy=policy;policyRandom=null;progressionDrafts=new List<DraftOpportunity>();weaponJourneyEncounters=new List<WeaponJourneyEncounter>();
                 if(args.Contains("-progressionResume")){if(seeds.Length!=1||policies.Length!=1||!ResumeExpedition())throw new InvalidOperationException("Diagnostic replay requires one seed, one policy and a valid checkpoint");}else StartChapter();
                 float seconds=0,start=Time.realtimeSinceStartup;bool timeout=false;int heartbeat=0;
@@ -89,7 +92,7 @@ namespace VectorGame
                 if(State==RunState.Complete&&(Wave!=21||Waves.Count!=21||ItemChoices!=20||AugmentChoices!=5))errors.Add("journey completion contract");
                 if(!float.IsFinite(Health)||!float.IsFinite(HeroPosition.z))errors.Add("non-finite state");
                 var result=new ProgressionSample{version=Application.version,policy=policy,drafter=legacyDraftPolicy?"legacy":"projected",pool=pool,seed=seed,result=timeout?"TimedOut":State.ToString(),wave=Wave,kills=Kills,fusions=Deck.Fusions,health=Health,seconds=seconds,loadout=Deck.Loadout,valid=errors.Count==0,errors=errors.ToArray(),orderErrors=OrderErrors,visibleSpawns=VisibleSpawns,encounters=Waves.ToArray(),drafts=progressionDrafts.ToArray(),integrity=RunHistory,items=ContributionReports()};
-                result.committed=reviewCommittedWeapons;result.weaponOffers=reviewOriginalWeaponOffers?"original":"discovery";result.weaponEncounters=weaponJourneyEncounters.ToArray();result.bosses=ObserveJourneyBosses();result.pacing=JourneyPacing;result.originalBell=originalBellThreshold;result.originalArrivals=originalArrivalPacing;result.originalChampionTypes=originalChampions;result.champions=ObserveChampions();result.originalEventTypes=originalEvents;result.salvage=Salvage;result.events=eventAudits.ToArray();
+                result.diagnostics=BuildDiagnostics();result.committed=reviewCommittedWeapons;result.weaponOffers=reviewOriginalWeaponOffers?"original":"discovery";result.weaponEncounters=weaponJourneyEncounters.ToArray();result.bosses=ObserveJourneyBosses();result.pacing=JourneyPacing;result.originalBell=originalBellThreshold;result.originalArrivals=originalArrivalPacing;result.originalChampionTypes=originalChampions;result.champions=ObserveChampions();result.originalEventTypes=originalEvents;result.salvage=Salvage;result.events=eventAudits.ToArray();
                 File.AppendAllText(samples,JsonUtility.ToJson(result)+Environment.NewLine);Debug.Log("PROGRESSION_RESULT "+policy+" seed="+seed+" "+result.result+" wave="+Wave+" valid="+result.valid);
                 if(!result.valid){Application.Quit(4);yield break;}
             }
