@@ -1,6 +1,14 @@
 # Walking Hard — build-variety contract
 
-Revision 36, November 28, 2026. Includes the constellation expansion, control weapons, passive feedback, astral chart and v0.9.4 progression goals. Historical implementation sections remain below. Numerical values are balance hypotheses, not a claim of equal build strength. Current comparison evidence is in QA/progression-goals/verification.md; earlier measurements remain in their versioned QA reports.
+Revision 37, November 28, 2026. Includes the constellation expansion, control weapons, passive feedback, astral chart, progression goals and v0.9.5 combo reliability. Historical implementation sections remain below. Numerical values are balance hypotheses, not a claim of equal build strength. Current comparison evidence is in QA/combo-reliability/verification.md; earlier measurements remain in their versioned QA reports.
+
+## Combo reliability (0.9.5)
+
+Static Shroud's successful-loop barrier is 8 / 9.2 / 10.4 / 11.6 / 12.8 across the five rarities. Its three-second duration, requirement to actually mark a nearby foe, same-host refresh and shared 90-point cap remain.
+
+Breach Salvo retains 28 base damage, a 0.8s action, three targets and its 50% conditional damage bonus. The bonus applies while the target is staggered or within 1.5 combat seconds of a confirmed stagger application. This eligibility window does not extend movement/attack interruption, alter other stagger consumers or reorder actions. Displacement without stagger and rejected control do not create eligibility. A new stagger refreshes the window rather than adding time. The target is checked before Salvo applies its own hit/control.
+
+Schema 14 checkpoints persist each enemy's recent-stagger deadline on the combat clock. Earlier schemas restore a missing deadline as zero; active saved stun still qualifies under the existing rule. Invalid new timing state is rejected before replacing the live run. Reward pools, progression costs, rarity odds, rifle/Rivet damage, body persistence and 4× behavior are unchanged. Future scope proposals are tracked separately in EXPANSION_DESIGN.md.
 
 ## Progression goals and discoveries (0.9.4)
 

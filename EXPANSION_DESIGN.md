@@ -2,6 +2,48 @@
 
 November 13, 2026. Proposed direction for a full roguelite adventure, a deeper combat sandbox, integrated lore, and an art pipeline that can be produced within this project. Names, content counts and pacing targets are design proposals. The implemented combat contract remains in [DESIGN.md](DESIGN.md).
 
+## Current position and next expansion stages — November 28
+
+The game now has a 21-encounter journey through Cinderworks, the Bell Foundry and the Last Dispatch, nine physical forks, three district bosses/champions, district events, salvage services, checkpoint saves, 96 catalog identities and 36 permanent chart unlocks. Goals, discovery labels, item artwork, passive feedback and native combat effects are implemented. The older milestone notes below describe the project's history; their six/eight-wave limitations are no longer the current journey. The next stages in this section are proposals, not approved implementation scope. The v0.9.5 Shroud/Salvo changes are implemented and tested in [QA/combo-reliability/verification.md](QA/combo-reliability/verification.md).
+
+The direction is **a physics-driven roguelite journey through a changing industrial city**. Grow the number of interesting situations and viable builds while preserving five movable actions, two weapon mounts, the independent ultimate, existing fusion rules and clear reward categories. Larger groups should arrive through believable entrances and remain readable on the existing camera.
+
+| Stage | Concrete delivery | What it adds for the player | Completion gate |
+| --- | --- | --- | --- |
+| **v0.10: Encounter variety** | Six authored encounter formations, two per existing district; one reusable physical world interaction; better district scenery and audio landmarks. These replace eligible ordinary fights within the current 21 encounters. | Runs present different combat problems and memorable set pieces using familiar controls. | Every encounter has at least two viable answers across melee/ranged/control builds. Entry concealment, automatic targeting, threat readability and dense-body performance pass. |
+| **v0.11: Build-defining rewards** | One behavior-changing capstone item per existing archetype, using current gear/rig/augment slots; fill demonstrated gaps in weapon/ability options around them. Prototype two archetypes before producing all six. | A run develops a recognizable identity and supports crossover builds. | Matching-rarity comparisons show actual setup/payoff use, useful alternatives and bounded chains. An unlock does not make the starting pool obsolete. |
+| **v0.12: Optional challenge runs** | Six named contracts with visible enemy/encounter modifiers, separate challenge records, and shareable seed + rules version + unlock-pool information. Reuse the current start screen and chart. | Experienced players have goals beyond another standard clear; friends can attempt comparable runs. | Each contract is understandable in one sentence and changes decisions. Standard journeys remain independently selectable; records distinguish conditions and game versions. |
+| **v0.13: An alternate district** | A fourth district as an alternative middle act: one modular environment kit, six encounter formations, two events, a champion, a boss and a small associated item set. | A substantial new destination changes a run without automatically extending its duration. | The district is complete across combat, art, sound, saves and rewards before expanding the destination pool. Its boss uses the existing automatic movement/targeting contract. |
+| **Later: Campaign consequences** | Persistent rescued characters, visible Office changes, faction decisions and alternative resolutions to the Continuance story. | The world acknowledges completed runs and the player's choices. | Returning characters and endings respect saved outcomes. Progression opens options rather than requiring permanent damage-stat grinding. |
+
+### Recommended next playable slice: v0.10
+
+Start with three encounters, one per district, then expand to six after they prove distinct in play:
+
+- **Cinderworks / Freight Crossing:** an advertised heavy escort crosses the advance lane while freight crews approach from the horizon. Bodies and launch direction matter; focused damage can remove the crew instead. Reuse the existing freight throw/retrieval rules and physical entries.
+- **Bell Foundry / Split Procession:** two staggered arrivals approach around a protected support group. Piercing, gathering, cutting through a flank, or disrupting protection should all help. Reuse the shield/repair roles before adding another enemy taxonomy.
+- **Last Dispatch / Broken Convoy:** layered gunner arrivals advance behind a mobile front screen, with visible reinforcement gaps. Test ranged reach, control and close-range sustain without relying on unseen attackers below the camera.
+
+Prototype a **suspended freight load** as the first world interaction. A visible impact target drops or swings it through a bounded area; direct damage and sufficiently strong body/weapon impacts can trigger it. Use the same preview symbol and impact ownership as combat. Because the player does not aim manually, automatic targeting must make this useful without repeatedly wasting actions on props. That targeting rule and its damage/collision budget require a concrete review before implementation. It is an optional part of the slice, not a prerequisite for the first three formations.
+
+Route signs show the formation's purpose and existing reward emphasis before commitment. Checkpoints keep their current reward count and workbench flow. Preserve the existing final boss reveal; routine encounter previews must not reveal that surprise.
+
+### How to make the content scale
+
+Extend the existing encounter definitions with reusable district eligibility, entrance groups, arrival timing, threat budget, formation, reward emphasis and one short preview. Give each definition an isolated test seed and representative still capture. Separate those authored choices from the simulation, so a new encounter can reuse entry, physics and reward systems. Migrate one district first and compare its old/new output before converting the rest.
+
+Add catalog validation for stable IDs, art, category icons, one-line descriptions, all five rarity tiers, fusion, socket compatibility, setup/payoff labels and save migration. Keep rarity colors reserved for rarity. New items should pass through the existing pick/equip/store interface without adding another required panel.
+
+Measure the **assembled build**, actual effect payoffs, wasted range waits, reload cost, damage prevented/healed, event choices and encounter completion. A drafting preference named Storm is not evidence that a Storm kit was played. Strengthen the automated drafter's effect valuation before using its choices to justify enlarging or biasing the reward pool.
+
+Use Fast batches for broad screening and a small, selected set of Full PhysX confirmations for collision/control-dependent findings. Track the requested 1,000-Fast-games-in-two-minutes goal as a separate benchmark on this machine; do not present that target as a measured Full-physics throughput. Retain exact assemblies, seeds, conditions and failures.
+
+Integrate environment art, animation, sound and performance work into each playable slice. Reuse the current rig, sockets, materials, UI and effect pools. Set a measured budget for visible enemies, bodies, secondary particles and frame time before promising larger crowds; retain approved body persistence and current 4× behavior. A larger-feeling city can come from architecture, background processions, varied entrances and layered arrivals as well as more simultaneously simulated actors.
+
+### Decisions to settle before the larger stages
+
+The next explicit approval should choose the v0.10 encounter slice and whether to include the freight interaction. Capstone acquisition must use an existing reward opportunity unless an extra choice is approved. Contracts need a decision on their unlock condition and rewards. The alternate district needs an agreed theme and route position; **the Floodworks**, with immense lock machinery and dry sluice channels beneath suspended water, is one possible extension of the Stilling lore. None of these proposals changes the current run length, reward count or save contract automatically.
+
 **A condemned martial artist walks through a city that keeps its dead at work. You rewrite his combat routines, turn the city's machinery against its armies, and decide what deserves to keep running.**
 
 The expansion keeps automatic forward movement, the five-position sequence, paired one-handed attacks, locked two-handed groups, a separate ultimate, and physical bodies as useful combat objects. It adds meaningful places to go, enemies that test different builds, and consequences that survive a run. Its visual direction is faceted industrial armor and monumental machinery, built from modular 3D parts on the existing rig.

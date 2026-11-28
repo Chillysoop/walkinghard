@@ -98,7 +98,7 @@ namespace VectorGame
             DiagnosticDelivery(host,victims);var chain=new Cascade();foreach(var e in victims)
             {
                 bool staggered=e.stun>0;float d=damage*(focused?1.4f:1);Vector3 impulse=Vector3.zero;bool marked=drains.TryGetValue(e.id,out var drain)&&drain.until>Elapsed;
-                if(card.id==AbilityId.BreachSalvo&&staggered)d*=1.5f;
+                if(card.id==AbilityId.BreachSalvo&&SalvoEligible(e)){d*=1.5f;ObserveSalvoBonus(host,e);}
                 if(card.id==AbilityId.ReclaimPulse&&marked)d*=1.6f;
                 if(card.id==AbilityId.VectorSling){var point=origin+aim*2.8f;var pull=point-e.rig.Root.position;pull.y=0;impulse=pull.normalized*Mathf.Min(8,pull.magnitude*3)*s;SetSetup(e,host);fx.Arc(e.physics.Center,point+Vector3.up,color);}
                 if(card.id==AbilityId.StormLash)MarkEnemy(e,host,focused?1.4f:1);
@@ -149,7 +149,7 @@ namespace VectorGame
             if(d.id=="RepulsorGuard")rules+="\n"+(18*ItemRarity.Power[item.rank]).ToString("0.#")+" barrier / "+(3*s).ToString("0.#")+"s. Total barriers capped at 90.";
             if(d.id=="StormLash")rules+="\nConductive: "+(10*ItemRarity.Power[item.rank]*(item.HasAugment(AugmentId.Focused)?1.4f:1)).ToString("0.#")+" discharge damage for "+(4*s).ToString("0.#")+"s. Corridor is 2.5m wide.";
             if(d.id=="VectorSling")rules+="\nPrimary launch impulse "+(.75f*s*(item.HasAugment(AugmentId.Focused)?1.4f:1)).ToString("0.00")+"x; gathering alone does not satisfy prior stagger.";
-            if(d.id=="BreachSalvo")rules+="\nCorridor is 2.5m wide; prior stagger multiplies damage by 1.5.";
+            if(d.id=="BreachSalvo")rules+="\nCorridor is 2.5m wide. +50% damage while staggered or within 1.5s of a confirmed stagger. Does not extend stun.";
             if(d.kind==ItemKind.Ability&&item.HasAugment(AugmentId.Focused))rules+="\nFOCUSED: one target, 40% more opening damage; 40% stronger Sling launch or Lash mark where applicable.";
             if(d.id=="lastbastion")rules+="\n"+Mathf.Min(90,45*ItemRarity.Power[item.rank]).ToString("0.#")+" barrier / "+(5*s).ToString("0.#")+"s. Total barriers capped at 90.";
             if(d.id=="pileknuckles")rules+="\nLaunch impulse "+(.6f*s).ToString("0.00")+"x, once per owned host per action.";

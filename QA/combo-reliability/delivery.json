@@ -1,0 +1,12 @@
+{
+  "version": "0.9.5",
+  "installedAt": "2026-11-28T15:12:27",
+  "folder": "C:\\Users\\conne\\Games\\WalkingHard\\Current",
+  "sourceCommit": "46f08c5282dc9c34846d9dcdea1c08be88d9915d",
+  "assemblySha256": "14730e94810d377a225c8d8afbc3a85a7d7a9661c841f6e4cacff5c812c19846",
+  "shortcut": "C:\\Users\\conne\\OneDrive\\Desktop\\Walking Hard.lnk",
+  "shortcutTarget": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "shortcutArguments": "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\conne\\Games\\WalkingHard\\Launcher\\Launch Main.ps1\" -CacheRoot \"C:\\Users\\conne\\Games\\WalkingHard\"",
+  "stagedPlayerRemoved": true,
+  "mainPublished": false
+}

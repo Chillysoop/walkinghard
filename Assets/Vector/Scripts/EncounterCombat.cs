@@ -183,7 +183,7 @@ namespace VectorGame
             RememberDisplacement(body,direction);
             OnLaunch(body);
             energy*=body.foreman==null||body.deathAge>=0?ControlResistance(body):.18f;body.physics.Impulse(direction*(body.heavy?11:15)*energy+Vector3.up*(body.foreman==null?1.5f:.25f)-body.physics.Velocity);
-            body.stun=1.2f*ControlResistance(body);body.engaged=false;if(!ResistsInterrupt(body))body.attack=-1;
+            body.stun=1.2f*ControlResistance(body);RememberStagger(body,body.stun);body.engaged=false;if(!ResistsInterrupt(body))body.attack=-1;
             ExposeShield(body,body.stun);
             if(chain==null)chain=new Cascade();if(chain.credit==null)chain.credit=currentCredit;chain.hit.Add(body.id);
             flights.Add(new Flight{body=body,previous=origin,chain=chain,hop=hop,energy=energy});Launches++;MaxCascadeHop=Mathf.Max(MaxCascadeHop,hop);

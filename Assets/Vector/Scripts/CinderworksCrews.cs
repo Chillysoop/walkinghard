@@ -103,7 +103,7 @@ namespace VectorGame
                     foreach(var target in enemies.ToArray())
                     {
                         if(target.id==body.freightSource||body.freightHits.Count>=2||body.freightHits.Contains(target.id)||target.entering||target.boss||!CrewLine(p,target.physics.Center)||CrewSegmentDistance(target.physics.Center,previous,p)>=1.1f)continue;
-                        body.freightHits.Add(target.id);target.health-=CrewProtection(target,18);target.stun=Mathf.Max(target.stun,.45f);target.engaged=false;target.attack=-1;target.lastPushCredit=null;
+                        body.freightHits.Add(target.id);target.health-=CrewProtection(target,18);RememberStagger(target,.45f);target.stun=Mathf.Max(target.stun,.45f);target.engaged=false;target.attack=-1;target.lastPushCredit=null;
                         var impulse=(p-previous).normalized*4;target.physics.Impulse(impulse);ExposeShield(target,.45f);CancelCrew(target);
                         fx.Ring(target.physics.Center,.7f,CrewColor(CrewRole.Freight),.25f);
                         if(target.health<=0){var credit=currentCredit;currentCredit=null;KillEnemy(target,Vector3.zero,false);currentCredit=credit;}
