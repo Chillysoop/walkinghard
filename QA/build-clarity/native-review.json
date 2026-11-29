@@ -1,0 +1,15 @@
+{
+  "assemblySha256": "432125d9c46e44ddff35ccadb81d5c492715fcf19438317398c60e03a99e34ef",
+  "nativeAssertions": 2493,
+  "modelAssertions": 508,
+  "progressionAssertions": 151,
+  "constellationAssertions": 2547,
+  "profiles": "isolated",
+  "captures": {
+    "captures\\09-blade-blocked-1280.png": "63fd0dcff7df7582fd9eea93b385b438efef846204ea49e4c8602bf6ccfbe832",
+    "captures\\10-blade-preview-1280.png": "f8f130f0a305df3a24908d3710732a9e239ce2c9edebdd953b76e52d823ca047",
+    "captures\\11-blade-ready-1280.png": "bbfe3d2036609f5beb383e5c2422fe4d3ef8bb5d51b963959727104e35d04d52",
+    "captures\\11-blade-ready-1920.png": "c1f376d30d893255cb660798b74e14428c471b5846686418b21625e2819d13d2",
+    "captures\\11-blade-ready-2560.png": "e7645ddfe3231810b231a651e8ce90a88ce16b6606438c3adf11865bceca68c7"
+  }
+}

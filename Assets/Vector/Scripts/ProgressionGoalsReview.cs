@@ -104,6 +104,7 @@ namespace VectorGame
         }
         [Serializable] sealed class LootPoolTrace
         {
+            public int bladeOffers,bladeClaims,bladeRigOffers,bladeRigClaims,firstBladeChainPick=-1;public bool bladeChain;public string[] equipped;public string bladeDraft;
             public string pool, policy, loadout; public int seed, picks, copyOffers, fusionOffers, fusions, linkedPicks, newOffers, newClaims, uniqueNewOffers, uniqueNewClaims, links, firstLinkPick;
             public string[] seen, claimed;
         }
@@ -111,7 +112,8 @@ namespace VectorGame
         {
             string path = Path.Combine(output, "loot-traces.jsonl"); if (File.Exists(path)) throw new IOException("Use fresh audit output");
             var args = Environment.GetCommandLineArgs(); int at = Array.IndexOf(args, "-auditSeeds"); int count = at < 0 ? 24 : int.Parse(args[at + 1]);
-            foreach (string pool in new[] { "fresh", "partial", "unlocked" }) foreach (string style in new[] { "pinball", "storm", "sever", "gun", "close", "siphon" })
+            string[] Filter(string key,string[] all){int pos=Array.IndexOf(args,key);if(pos<0)return all;string value=args[pos+1];if(!all.Contains(value))throw new ArgumentException("Unknown audit filter: "+value);return new[]{value};}
+            foreach (string pool in Filter("-auditPool",new[] { "fresh", "partial", "unlocked" })) foreach (string style in Filter("-auditPolicy",new[] { "pinball", "storm", "sever", "gun", "close", "siphon" }))
             for (int seed = 94000; seed < 94000 + count; seed++)
             {
                 var unlocked = new HashSet<string>(ReviewPool(pool));
@@ -126,16 +128,21 @@ namespace VectorGame
                     var newItems = deck.Offers.Where(o => ConstellationContent.IsNew(o.def.id)).ToArray();
                     row.newOffers += newItems.Length; foreach (var offer in newItems) seen.Add(offer.def.id);
                     var choice = AutomatedLoadoutPolicy.Choose(deck, style); var selected = deck.Offers[choice.offer];
+                    row.bladeOffers+=deck.Offers.Count(o=>BladeDancerContent.Contains(o.def.id));row.bladeRigOffers+=deck.Offers.Count(o=>o.def.id=="bladedancer");
+                    if(BladeDancerContent.Contains(selected.def.id))row.bladeClaims++;if(selected.def.id=="bladedancer")row.bladeRigClaims++;
                     if (BuildSynergies.Find(deck, selected.def).Any(l => !l.text.StartsWith("Needs", StringComparison.Ordinal))) row.linkedPicks++;
                     bool ok = deck.ClaimTo(choice.offer, choice.host == null ? choice.place : PlaceKind.Inventory, choice.index);
                     if (!ok) throw new InvalidOperationException("Audit claim rejected");
                     if (choice.host != null && !deck.Attach(deck.Inventory.Last(i => i.def == selected.def), choice.host)) throw new InvalidOperationException("Audit augment attach rejected");
                     if (ConstellationContent.IsNew(selected.def.id)) { row.newClaims++; claimed.Add(selected.def.id); }
                     AutomatedLoadoutPolicy.EquipStored(deck, style); row.picks++;
+                    row.bladeChain=deck.Rig?.def.id=="bladedancer"&&BladeSequencePlan.Read(deck).Possible;
+                    if(row.bladeChain&&row.firstBladeChainPick<0)row.firstBladeChainPick=row.picks;
                     row.links = BuildSynergies.Equipped(deck).Sum(i => BuildSynergies.Find(deck, i.def, i, i).Count(l => !l.text.StartsWith("Needs", StringComparison.Ordinal)));
                     if (row.links > 0 && row.firstLinkPick < 0) row.firstLinkPick = row.picks;
                 }
                 row.fusions = deck.Fusions; row.uniqueNewOffers = seen.Count; row.uniqueNewClaims = claimed.Count; row.seen = seen.OrderBy(x => x).ToArray(); row.claimed = claimed.OrderBy(x => x).ToArray(); row.loadout = deck.Loadout;
+                row.equipped=BuildSynergies.Equipped(deck).Select(i=>i.def.id).ToArray();row.bladeDraft=AutomatedLoadoutPolicy.OriginalBlades?"v0.11":"sequence-aware";
                 File.AppendAllText(path, JsonUtility.ToJson(row) + Environment.NewLine);
                 if ((seed - 94000) % 4 == 0) yield return null;
             }

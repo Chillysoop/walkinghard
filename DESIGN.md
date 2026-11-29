@@ -2,6 +2,14 @@
 
 Revision 39, November 28, 2026. Includes the first three v0.10 encounter formations alongside the constellation, progression and combo systems. Historical implementation sections remain below. Numerical values are balance hypotheses, not a claim of equal build strength. Encounter evidence is in QA/encounter-formations/verification.md; earlier measurements remain in their versioned QA reports.
 
+## Blade sequence clarity (0.11.1)
+
+Equipping Blade Dancer adds first-pass chain markers directly to the existing checkpoint sequence: 1/3, 2/3, SLASH, PAIRED/LOCKED and RESET. White underlines identify contributing blade actions; item borders still indicate rarity. The header states that hits are required, paired attacks count once, and ultimates are neutral. A chain can carry across the repeat boundary; empty slots do not reset it. This is a conditional forecast, not a promise that targets will remain alive or in range.
+
+Dragging or selecting an item and hovering its exact destination shows the proposed chain in the existing comparison. It uses the detached acquisition/movement/fusion projection and never rearranges the player's sequence. A blocked chain is called out without changing combat rules.
+
+The simulation-only Sever drafter recognizes all sword/blade identities, estimates multi-target cuts using their total damage, and values Blade Dancer only at its attainable sequence cadence. It considers grouping blade actions and separating one-handed swords around a cut; throughput can still favor pairing. Reward odds, unlock gates, combat values and the player's chosen order are unchanged. `-originalBladeDraft` preserves the v0.11 projected drafter for same-binary comparisons; it is distinct from the much older `-legacyDraftPolicy`.
+
 ## Blade Dancer: Sever offshoot (0.11.0)
 
 Five additive unlocks extend Sever. Windcutter Katana costs 4 Sparks after Rivet Sabre; Crescent Draw and Blade Dancer Rig cost 6 each after the katana; Petal Flurry costs 8 after Crescent Draw; Thousand Cuts costs 10 after the rig. Existing costs and gates are unchanged. Total chart: 41 nodes / 262 Sparks. Child nodes retain the Completion Seal gate. Existing profiles and frozen run pools remain compatible.

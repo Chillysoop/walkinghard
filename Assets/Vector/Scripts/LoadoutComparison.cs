@@ -115,6 +115,7 @@ namespace VectorGame
             string body=pair?"NOW  "+ComparisonStats(p.before)+(p.beforeSecond==null?"":"\nOTHER HAND  "+ComparisonStats(p.beforeSecond))+"\nAFTER  "+ComparisonStats(p.after)+"\n\nAFTER EFFECT\n"+ComparisonEffects(p.after)+"\n\nCURRENT EFFECT\n"+ComparisonEffects(p.before)+(p.beforeSecond==null?"":"\n\nOTHER HAND EFFECT\n"+ComparisonEffects(p.beforeSecond)):ComparisonStats(shown)+"\n\n"+ComparisonEffects(shown);
             string previous=p.offer==null&&p.source!=null?game.LastPassiveFeedback(DisplayItem(p.source)):"";if(previous.Length>0)body=previous+"\n\n"+body;
             if(p.Def.kind!=ItemKind.Augment){var fits=BuildSynergies.Find(game.Deck,p.Def,incomingItem:p.after).Take(2);foreach(var fit in fits)body+="\n\nWITH "+fit.partner.def.name.ToUpperInvariant()+"\n"+fit.text;body+="\n\nRARITY SCALING\n"+p.Def.upgrade;}
+            body=BladeDropForecast()+body;
             float bodyHeight=Style(12).CalcHeight(new GUIContent(body),viewport.width-19)+8;
             comparisonScroll=GUI.BeginScrollView(viewport,comparisonScroll,new Rect(0,0,viewport.width-19,bodyHeight));
             Label(new Rect(0,0,viewport.width-19,bodyHeight),body,12,white);GUI.EndScrollView();

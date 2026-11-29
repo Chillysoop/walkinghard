@@ -93,12 +93,23 @@ namespace VectorGame
                     string wanted=qaBuild=="hammer"?"hammer":qaBuild=="rifle"?"rifle":qaBuild=="twin"?"pistol":"sword";
                     for(int i=0;i<3;i++)if(Deck.Offers[i].def.id==wanted)selected=i;
                 }
+                AutomatedLoadoutPolicy.Choice smart=null;
+                if(qaBuild=="reroll")
+                {
+                    if(Environment.GetCommandLineArgs().Contains("-qaSmartReroll")){smart=AutomatedLoadoutPolicy.Choose(Deck,"pinball");selected=smart.offer;}
+                    Debug.Log("REROLL_DRAFT "+JsonUtility.ToJson(new RerollDraftTrace{wave=Wave,opening=OpeningPicks,kind=Deck.Draft.ToString(),health=Health,before=Deck.Loadout,offers=Deck.Offers.Select(o=>o.def.id+":"+o.rank).ToArray(),selected=selected,policy=smart==null?"scripted":"projected-pinball"}));
+                }
                 SelectOffer(selected);
                 if(Deck.Draft==DraftKind.Augment){var host=Deck.CompatibleHosts(Deck.Offers[selected].def).First();ClaimAugmentToHost(selected,host,false);return;}
                 if(Deck.Draft==DraftKind.Ultimate)
                 {
                     qaUltimateDrafts++;qaUltimateProgression&=Wave==3&&Deck.Offers.All(o=>o.def.kind==ItemKind.Ultimate);
                     qaUltimateProgression&=ClaimReward(selected,PlaceKind.Ultimate,0,false)&&UltimateRemaining==UltimateCooldown;
+                    return;
+                }
+                if(smart!=null)
+                {
+                    if(!ClaimReward(selected,smart.place,smart.index,false))throw new InvalidOperationException("Smart reroll diagnostic rejected choice");
                     return;
                 }
                 if(qaBuild=="quick")
@@ -167,6 +178,7 @@ namespace VectorGame
             {
                 var item=Deck.Weapons[0];if(item!=null&&item.rank==1){Deck.Acquire(item.def);Deck.Acquire(item.def);}
             }
+            if(qaBuild=="reroll"&&Environment.GetCommandLineArgs().Contains("-qaSmartReroll"))AutomatedLoadoutPolicy.EquipStored(Deck,"pinball");
             ConfirmDraft();
             if(State==RunState.Running){int wave=Wave;ConfirmDraft();qaDraftChecks&=wave==Wave;}
         }
@@ -185,6 +197,7 @@ namespace VectorGame
             }
             accumulator=savedAccumulator;
         }
+        [Serializable] sealed class RerollDraftTrace {public int wave,opening,selected;public float health;public string kind,before,policy;public string[] offers;}
         void QAManual()
         {
             if(Wave!=2)return;

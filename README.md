@@ -1,4 +1,8 @@
-# Walking Hard 0.11.0 - Blade Dancer
+# Walking Hard 0.11.1 - Blade sequence clarity
+
+With **Blade Dancer Rig** equipped, checkpoints mark the blade chain directly on your five actions. See where it builds, breaks or releases a slash; drag an item over a destination to preview the resulting chain before dropping it. The forecast assumes hits land. Paired swords and locked two-handed attacks count once; ultimates remain separate.
+
+The simulation drafter now recognizes sword builds and attainable rig payoffs. [Matched boss, ordinary-loot and reroll investigations](QA/build-clarity/verification.md) distinguish build assembly from item strength. No combat balance changes are included in this update.
 
 The Sever chart now extends into a samurai-inspired close-combat build: **Windcutter Katana**, **Crescent Draw**, **Petal Flurry**, **Blade Dancer Rig** and **Thousand Cuts**. Chain three landed blade actions for a circular rig slash. Paired swords count as one action; two-handed swords work too. Flurries finish inside their ordered action, with a SLASHING progress bar and total damage labels. The existing rarity, fusion, socket and checkpoint rules apply.
 
@@ -18,7 +22,7 @@ Pin any astral-chart node as your next goal. Its prerequisite path stays highlig
 
 The v0.9.4 goal-tracking update preserved unlock costs, drop odds and combat rules. Its [loot-pool audits and controlled comparisons](QA/progression-goals/verification.md) distinguish guaranteed draft-only opportunities from actual full-physics journey outcomes. The two resulting balance recommendations are now implemented and retested in v0.9.5; reward odds remain unchanged.
 
-The Dead Letter Office is now a single navigable **astral chart**. All 36 unlocks appear as connected nodes around the Office hub. Drag empty space to pan, scroll to zoom at the pointer, use a branch shortcut to focus, or choose **Fit Chart** / Home to see everything. Click a node for its effect, prerequisites, cost and rarity preview; only the explicit Unlock button spends Sparks. Tab / Shift+Tab cycles nodes. Owned checks, available costs and locked badges distinguish state without reusing rarity colors. Existing ownership, costs, seal gates and saved reward pools are preserved.
+The Dead Letter Office is now a single navigable **astral chart**. All 41 unlocks appear as connected nodes around the Office hub. Drag empty space to pan, scroll to zoom at the pointer, use a branch shortcut to focus, or choose **Fit Chart** / Home to see everything. Click a node for its effect, prerequisites, cost and rarity preview; only the explicit Unlock button spends Sparks. Tab / Shift+Tab cycles nodes. Owned checks, available costs and locked badges distinguish state without reusing rarity colors. Existing ownership, costs, seal gates and saved reward pools are preserved.
 
 The earlier v0.9.3 balance pass introduced Static Shroud's barrier at 6 Common and raised Breach Salvo's base damage from 25 to 28. v0.9.5 supersedes that barrier value and adds Salvo's recent-stagger window. Rivet remains 20 and rifle damage 42. [The original matched tests](QA/branch-balance/verification.md) showed better Storm survival but mixed Salvo results; they did not establish equal build strength.
 

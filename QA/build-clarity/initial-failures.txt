@@ -1,0 +1,27 @@
+loadout
+InvalidOperationException: TUTORIAL_REVIEW_FAILED: new drafter arranges attainable rig payoff
+  at VectorGame.PrototypeHUD.ReviewCheck (System.Boolean value, System.String name) [0x0000e] in <6ce572bea72b4e28a37b541965e6325c>:0 
+  at VectorGame.BladeSequenceChecks.Run (System.Action`2[T1,T2] check) [0x000db] in <6ce572bea72b4e28a37b541965e6325c>:0 
+  at VectorGame.PrototypeHUD.CheckLoadoutProjections () [0x00006] in <6ce572bea72b4e28a37b541965e6325c>:0 
+  at VectorGame.PrototypeHUD+<RunLoadoutReview>d__261.MoveNext () [0x001ac] in <6ce572bea72b4e28a37b541965e6325c>:0 
+  at UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) [0x00026] in <407dcea1cedf4a938290e478859357da>:0 
+
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+
+progression
+InvalidOperationException: PROGRESSION_CHECK: new drafter arranges attainable rig payoff
+  at VectorGame.VectorEncounter+<>c__DisplayClass924_0.<CheckProgression>g__Require|0 (System.Boolean ok, System.String name) [0x0000e] in <6ce572bea72b4e28a37b541965e6325c>:0 
+  at VectorGame.BladeSequenceChecks.Run (System.Action`2[T1,T2] check) [0x000db] in <6ce572bea72b4e28a37b541965e6325c>:0 
+  at VectorGame.VectorEncounter+<CheckProgression>d__924.MoveNext () [0x00050] in <6ce572bea72b4e28a37b541965e6325c>:0 
+  at UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) [0x00026] in <407dcea1cedf4a938290e478859357da>:0 
+
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

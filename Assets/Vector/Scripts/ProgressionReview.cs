@@ -11,12 +11,12 @@ namespace VectorGame
     {
         [Serializable] sealed class DraftOpportunity
         {
-            public int wave,pick;public string kind,before,after;public string[] offers;
+            public int wave,pick;public string kind,before,after;public string[] offers;public string[] equippedIds;public bool bladeChainPossible;public float bladePayoffsPerTurn;
             public bool weaponOffered,weaponUpgrade,copyOffered,defenseOffered,discovery;public float gain;public string[] offerIds;
         }
         [Serializable] sealed class ProgressionSample
         {
-            public BuildDiagnostic[] diagnostics;
+            public BuildDiagnostic[] diagnostics;public string bladeDraft;
             public string version,policy,drafter,pool,result,loadout,weaponOffers;public int seed,wave,kills,fusions,orderErrors,visibleSpawns;public bool committed;
             public float seconds,health;public bool valid;public string[] errors;
             public WaveReport[] encounters;public DraftOpportunity[] drafts;public RunHistoryData integrity;public ContributionReport[] items;public WeaponJourneyEncounter[] weaponEncounters;
@@ -40,7 +40,7 @@ namespace VectorGame
             progressionDrafts.Add(row);
         }
         void FinishDraftRecord()
-        {if(progressionDrafts?.Count>0){var row=progressionDrafts.Last();row.pick=Deck.Selected;row.after=Deck.Loadout;}}
+        {if(progressionDrafts?.Count>0){var row=progressionDrafts.Last();row.pick=Deck.Selected;row.after=Deck.Loadout;row.equippedIds=BuildSynergies.Equipped(Deck).Select(i=>i.def.id).ToArray();var plan=BladeSequencePlan.Read(Deck);row.bladeChainPossible=Deck.Rig?.def.id=="bladedancer"&&plan.Possible;row.bladePayoffsPerTurn=row.bladeChainPossible?plan.PayoffsPerTurn:0;}}
         void EquipSimulationStorage()
         {
             float max=MaxHealth;var ultimate=Deck.Ultimate;AutomatedLoadoutPolicy.EquipStored(Deck,ProgressionPolicy);
@@ -93,6 +93,7 @@ namespace VectorGame
                 if(!float.IsFinite(Health)||!float.IsFinite(HeroPosition.z))errors.Add("non-finite state");
                 var result=new ProgressionSample{version=Application.version,policy=policy,drafter=legacyDraftPolicy?"legacy":"projected",pool=pool,seed=seed,result=timeout?"TimedOut":State.ToString(),wave=Wave,kills=Kills,fusions=Deck.Fusions,health=Health,seconds=seconds,loadout=Deck.Loadout,valid=errors.Count==0,errors=errors.ToArray(),orderErrors=OrderErrors,visibleSpawns=VisibleSpawns,encounters=Waves.ToArray(),drafts=progressionDrafts.ToArray(),integrity=RunHistory,items=ContributionReports()};
                 result.diagnostics=BuildDiagnostics();result.committed=reviewCommittedWeapons;result.weaponOffers=reviewOriginalWeaponOffers?"original":"discovery";result.weaponEncounters=weaponJourneyEncounters.ToArray();result.bosses=ObserveJourneyBosses();result.pacing=JourneyPacing;result.originalBell=originalBellThreshold;result.originalArrivals=originalArrivalPacing;result.originalChampionTypes=originalChampions;result.champions=ObserveChampions();result.originalEventTypes=originalEvents;result.salvage=Salvage;result.events=eventAudits.ToArray();
+                result.bladeDraft=AutomatedLoadoutPolicy.OriginalBlades?"v0.11":"sequence-aware";
                 File.AppendAllText(samples,JsonUtility.ToJson(result)+Environment.NewLine);Debug.Log("PROGRESSION_RESULT "+policy+" seed="+seed+" "+result.result+" wave="+Wave+" valid="+result.valid);
                 if(!result.valid){Application.Quit(4);yield break;}
             }
@@ -111,6 +112,7 @@ namespace VectorGame
         IEnumerator CheckProgression(string output,bool render)
         {
             int count=0;var checks=new List<string>();void Require(bool ok,string name){if(!ok)throw new InvalidOperationException("PROGRESSION_CHECK: "+name);count++;checks.Add(name);}
+            BladeSequenceChecks.Run(Require);
             var d=new AbilityDeck(1);var pistol=d.Acquire(LoadoutCatalog.Find("pistol"),3);d.Move(pistol,PlaceKind.Weapon,0);
             var lowRifle=AutomatedLoadoutPolicy.Evaluate(d,new RewardOffer(LoadoutCatalog.Find("rifle")),"gun");
             Require(lowRifle.place==PlaceKind.Inventory,"Rare pistol is retained over a Common two-handed rifle");

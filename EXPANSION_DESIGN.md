@@ -4,7 +4,7 @@ November 13, 2026. Proposed direction for a full roguelite adventure, a deeper c
 
 ## Current position and next expansion stages — November 28
 
-The game now has a 21-encounter journey through Cinderworks, the Bell Foundry and the Last Dispatch, nine physical forks, three district bosses/champions, district events, salvage services, checkpoint saves, 96 catalog identities and 36 permanent chart unlocks. Goals, discovery labels, item artwork, passive feedback and native combat effects are implemented. The older milestone notes below describe the project's history; their six/eight-wave limitations are no longer the current journey. The first three v0.10 formations below are now authorized and implemented; the remaining stages are proposals. The v0.9.5 Shroud/Salvo changes are implemented and tested in [QA/combo-reliability/verification.md](QA/combo-reliability/verification.md).
+The game now has a 21-encounter journey through Cinderworks, the Bell Foundry and the Last Dispatch, nine physical forks, three district bosses/champions, district events, salvage services, checkpoint saves, 101 catalog identities and 41 permanent chart unlocks. Goals, discovery labels, item artwork, passive feedback and native combat effects are implemented. The older milestone notes below describe the project's history; their six/eight-wave limitations are no longer the current journey. The first three v0.10 formations below are now authorized and implemented; the remaining stages are proposals. The v0.9.5 Shroud/Salvo changes are implemented and tested in [QA/combo-reliability/verification.md](QA/combo-reliability/verification.md).
 
 The direction is **a physics-driven roguelite journey through a changing industrial city**. Grow the number of interesting situations and viable builds while preserving five movable actions, two weapon mounts, the independent ultimate, existing fusion rules and clear reward categories. Larger groups should arrive through believable entrances and remain readable on the existing camera.
 
@@ -16,9 +16,9 @@ The direction is **a physics-driven roguelite journey through a changing industr
 | **v0.13: An alternate district** | A fourth district as an alternative middle act: one modular environment kit, six encounter formations, two events, a champion, a boss and a small associated item set. | A substantial new destination changes a run without automatically extending its duration. | The district is complete across combat, art, sound, saves and rewards before expanding the destination pool. Its boss uses the existing automatic movement/targeting contract. |
 | **Later: Campaign consequences** | Persistent rescued characters, visible Office changes, faction decisions and alternative resolutions to the Continuance story. | The world acknowledges completed runs and the player's choices. | Returning characters and endings respect saved outcomes. Progression opens options rather than requiring permanent damage-stat grinding. |
 
-### Recommended next playable slice: v0.10
+### First encounter slice: v0.10 (implemented)
 
-The first slice implements these three encounters, one per district. Expand to six after they prove distinct in play:
+The first slice implemented these three encounters, one per district. Expand to six after they prove distinct in play:
 
 - **Cinderworks / Freight Crossing:** an advertised heavy escort crosses the advance lane while freight crews approach from the horizon. Bodies and launch direction matter; focused damage can remove the crew instead. Reuse the existing freight throw/retrieval rules and physical entries.
 - **Bell Foundry / Split Procession:** two staggered arrivals approach around a protected support group. Piercing, gathering, cutting through a flank, or disrupting protection should all help. Reuse the shield/repair roles before adding another enemy taxonomy.
