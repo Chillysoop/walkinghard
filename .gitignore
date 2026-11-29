@@ -74,3 +74,6 @@ __pycache__/
 
 # Sluicekeeper isolated profiles; curated evidence is tracked.
 /QA/sluicekeeper/work-*/
+
+# Floodworks variety isolated profiles; curated evidence is tracked.
+/QA/floodworks-variety/work-*/

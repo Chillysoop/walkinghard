@@ -1,0 +1,14 @@
+{
+  "beforeSha256": "BC83D0511FF4AA9E75CD6407A9C4987AC7E6E212F0D52E44BAF8C1E0139973F2",
+  "afterSha256": "5D00835231ACA48167FA42C14642FCDB257D528E8E5DC302FB7D9DF0A929CF44",
+  "methodCount": 4177,
+  "changedMethods": [
+    "System.String VectorGame.PrototypeHUD::FloodRewardStats(VectorGame.RewardOffer,System.Boolean)",
+    "System.String VectorGame.PrototypeHUD::FloodRewardText(VectorGame.RewardOffer,System.Boolean)",
+    "System.Void VectorGame.PrototypeHUD::FloodRewardCard(UnityEngine.Rect,VectorGame.EventLot,System.Int32)"
+  ],
+  "removedMethods": [],
+  "addedMethods": [],
+  "onlyEventPresentationChanged": true,
+  "scope": "Normalized method bodies, locals, exception regions and method attributes. Only event-card result labels and their presentation helpers may differ."
+}

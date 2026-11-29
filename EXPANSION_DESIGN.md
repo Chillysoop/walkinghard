@@ -16,6 +16,12 @@ The direction is **a physics-driven roguelite journey through a changing industr
 | **v0.13: An alternate district** | A fourth district as an alternative middle act: one modular environment kit, six encounter formations, two events, a champion, a boss and a small associated item set. | A substantial new destination changes a run without automatically extending its duration. | The district is complete across combat, art, sound, saves and rewards before expanding the destination pool. Its boss uses the existing automatic movement/targeting contract. |
 | **Later: Campaign consequences** | Persistent rescued characters, visible Office changes, faction decisions and alternative resolutions to the Continuance story. | The world acknowledges completed runs and the player's choices. | Returning characters and endings respect saved outcomes. Progression opens options rather than requiring permanent damage-stat grinding. |
 
+### Floodworks preview progress — v0.13.2
+
+The three-fight course and separate Sluicekeeper preview now have a companion long-lane Drainage Run and two isolated event prototypes: Recovered Cargo and Pressure Tap. A separate Event Previews path allows purchases/risks, then workbench editing and a Drainage Run test. Costs and loot are temporary practice state. Controlled baseline/candidate encounter tests and shadow trials using naturally drafted journey loadouts guide the next tuning decision; candidate values are not production defaults.
+
+Before adding Floodworks as a Bell Foundry alternative, finish the six-formation roster and champion, evaluate event value at real middle-act budgets, author route reward emphasis, and integrate saves and district selection. Keep 21 encounters and the final reveal. The preview does not silently expand the journey or its reward count.
+
 ### First encounter slice: v0.10 (implemented)
 
 The first slice implemented these three encounters, one per district. Expand to six after they prove distinct in play:

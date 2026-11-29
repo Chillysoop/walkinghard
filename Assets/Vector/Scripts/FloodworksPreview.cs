@@ -10,6 +10,10 @@ namespace VectorGame
         public static readonly string[] BuildHints={"Chain blade actions into a circular slash.","Gather a crowd. Turn bodies into projectiles.","Line up targets and exploit stagger with gunfire.","Mark foes and recover health through damage."};
         static FormationBeat B(int entry,float lane,FormationRole role,float gap)=>new FormationBeat(entry,lane,role,gap);
         static AuthoredFormation F(string name,string cue,params FormationBeat[] beats)=>new AuthoredFormation(EncounterRoute.Standard,EncounterRoute.Standard,1,name,cue,beats);
+        public static readonly AuthoredFormation Drainage=F("DRAINAGE RUN","Long approach / pierce the lanes or gather at the merge",
+            B(2,-4,FormationRole.Raider,.6f),B(2,-4,FormationRole.Heavy,.6f),B(2,-4,FormationRole.Raider,1.8f),
+            B(2,4,FormationRole.Raider,.6f),B(2,4,FormationRole.Shield,.6f),B(2,4,FormationRole.Raider,1.8f),
+            B(2,0,FormationRole.Raider,.6f),B(2,0,FormationRole.Gunner,1.4f));
         public static readonly AuthoredFormation[] Fights={
             F("LOCK GATES","Alternating packs / stagger the front line",
                 B(0,0,FormationRole.Heavy,.3f),B(0,0,FormationRole.Raider,.3f),B(0,0,FormationRole.Raider,.4f),B(2,0,FormationRole.Raider,3),
@@ -26,12 +30,23 @@ namespace VectorGame
         public bool FloodworksActive {get;private set;}
         public bool FloodworksMenuOpen {get;private set;}
         public int FloodworksBuild {get;private set;}
-        public string FloodworksNext=>SluicekeeperActive?"THE SLUICEKEEPER":Floodworks.Fights[Mathf.Clamp(floodStarted?Wave:0,0,2)].name;
+        public int FloodworksMode {get;private set;}
+        public bool DrainageActive {get;private set;}
+        public string FloodworksNext=>SluicekeeperActive?"THE SLUICEKEEPER":DrainageActive?Floodworks.Drainage.name:Floodworks.Fights[Mathf.Clamp(floodStarted?Wave:0,0,2)].name;
+        internal AuthoredFormation FloodFormation=>DrainageActive?Floodworks.Drainage:Floodworks.Fights[Mathf.Clamp(Wave-1,0,2)];
+        internal AuthoredFormation FloodNextFormation=>DrainageActive?Floodworks.Drainage:Floodworks.Fights[Mathf.Clamp(floodStarted?Wave:0,0,2)];
+        // Review-only candidates. No menu, saved preference or default tuning enables these.
+        bool reviewLockGap,reviewSurgeDamage;
         bool floodStarted;
         internal bool floodBaseline;
         FloodworksWorld floodWorld;
         public void OpenFloodworksMenu(){if(State==RunState.Ready&&!OfficeOpen){ContractsOpen=false;FloodworksMenuOpen=true;}}
         public void CloseFloodworksMenu()=>FloodworksMenuOpen=false;
+        public void SelectFloodworksMode(int mode){if(FloodworksMenuOpen&&mode>=0&&mode<4){FloodworksMode=mode;SluicekeeperSelected=mode==1;}}
+        public void BeginSelectedFloodworks(int build)
+        {if(FloodworksMode==1)BeginSluicekeeper(build);else if(FloodworksMode==2)BeginDrainage(build);else if(FloodworksMode==3)BeginFloodEvents(build);else BeginFloodworks(build);}
+        public void BeginDrainage(int build=0,int rank=3,int seed=1741)
+        {BeginFloodworks(build,rank,seed);DrainageActive=true;FloodworksMode=2;}
         public void BeginFloodworks(int build=0,int rank=3,int seed=1741)
         {
             if(build<0||build>=4||rank<1||rank>5)throw new ArgumentOutOfRangeException();
@@ -39,7 +54,7 @@ namespace VectorGame
             if(ExpeditionActive&&State==RunState.Drafting&&!SaveCheckpoint())return;
             EndCombatPreview();ExpeditionActive=false;chapterRequested=false;requestedContract=null;
             savedPreviewStyle=VisualFactory.ArmoredStyle;savedPreviewSpeed=CombatSpeed;savedPreviewSeed=Seed;
-            CombatPreviewActive=FloodworksActive=true;FloodworksMenuOpen=false;FloodworksBuild=build;floodStarted=false;
+            CombatPreviewActive=FloodworksActive=true;FloodworksMenuOpen=false;FloodworksBuild=build;FloodworksMode=0;SluicekeeperSelected=false;floodStarted=false;
             VisualFactory.ArmoredStyle=true;VisualFactory.CinderworksStyle=false;regionalWorld.SetVisible(false);
             Seed=seed;startingCombatPreview=true;Begin(true);startingCombatPreview=false;
             EquipDistrictComparison(FloodworksKit(build,rank));
@@ -59,13 +74,14 @@ namespace VectorGame
         }
         public void ContinueFloodworks()
         {
-            if(!FloodworksActive||State!=RunState.Drafting)return;
+            if(!FloodworksActive||State!=RunState.Drafting||FloodEventOpen)return;
             if(floodStarted)Wave++;else floodStarted=true;
             BeginWave();Announce(WaveFormation);
         }
         void FloodworksCheckpoint(){State=RunState.Drafting;Deck.OpenWorkbench();hud?.PrepareFloodworksWorkbench();}
         void StepFloodworks(float dt)
         {
+            if(FloodEventOpen){if(Input.GetKeyDown(KeyCode.Escape))LeaveFloodEvent();return;}
             if(hud?.HandleOverlayInput()!=true)
             {
                 if(Input.GetKeyDown(KeyCode.Return)&&State==RunState.Drafting)ContinueFloodworks();
@@ -78,7 +94,7 @@ namespace VectorGame
         }
         void EndFloodworks()
         {
-            FloodworksActive=FloodworksMenuOpen=SluicekeeperActive=false;floodBaseline=false;floodWorld?.SetVisible(false);fx.Floodworks=false;floodVisuals.Clear();
+            FloodworksActive=FloodworksMenuOpen=SluicekeeperActive=DrainageActive=false;FloodEvent=null;reviewLockGap=reviewSurgeDamage=false;floodBaseline=false;floodWorld?.SetVisible(false);fx.Floodworks=false;floodVisuals.Clear();
         }
     }
 }

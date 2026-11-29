@@ -1,4 +1,8 @@
-# Walking Hard 0.13.1 - The Sluicekeeper
+# Walking Hard 0.13.2 - Floodworks Variety
+
+Choose **Floodworks Preview → Drainage Run** for a single long-approach encounter, or **Event Previews** to try Recovered Cargo and Pressure Tap before editing your build and fighting it. Cargo offers a guaranteed purchase of a matching copy or unfamiliar gear; the tap shows a single item, 75% success and the exact integrity risk. Both have a free exit. Cards show category, rarity, effect, stats and fusion consequences. Event practice starts with 30 temporary salvage; its rewards never leave the preview.
+
+The original three-fight course and Sluicekeeper remain separate choices. [Validation and balance recommendations](QA/floodworks-variety/verification.md) distinguish complete presets from actual journey drafts. Proposed Lock Gates and surge retunes remain review-only; item stats, rifle damage and Deadeye ordering are unchanged.
 
 Choose **Floodworks Preview → Sluicekeeper / Boss Preview**, select a build, edit its sequence, then click **Let's Fight**. Hold your ground as the pumping guardian approaches with escorts from the horizon. Stagger and body impacts interrupt its surge; its valves open for four seconds of bonus damage. The warning marks the surge lane before it shoves enemies and ragdolls aside. Live Stats sits on the left in this preview so it does not cover the boss panel.
 
