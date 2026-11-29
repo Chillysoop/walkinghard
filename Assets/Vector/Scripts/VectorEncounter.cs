@@ -196,6 +196,7 @@ namespace VectorGame
             if(Array.IndexOf(args,"-coreBalance")>=0)StartCoroutine(ReviewCoreBalance());
             if(Array.IndexOf(args,"-floodDistrictReview")>=0)StartCoroutine(ReviewFloodDistrict());
             if(Array.IndexOf(args,"-floodBalanceReview")>=0)StartCoroutine(ReviewFloodBalance());
+            if(Array.IndexOf(args,"-floodApprovedReview")>=0)StartCoroutine(ReviewFloodApproved());
             if(Array.IndexOf(args,"-sluicekeeperReview")>=0)StartCoroutine(ReviewSluicekeeper());
             if(Array.IndexOf(args,"-floodExpansionReview")>=0)StartCoroutine(ReviewFloodExpansion());
             if(Array.IndexOf(args,"-floodworksReview")>=0)StartCoroutine(ReviewFloodworks());

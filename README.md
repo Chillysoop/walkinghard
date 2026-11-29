@@ -1,6 +1,6 @@
-# Walking Hard 0.14.1 - Floodworks Counterplay Review
+# Walking Hard 0.14.2 - Affordable Cargo and Deadeye Control
 
-v0.14.1 fixes the automated Cargo buyer overlooking affordable offers and makes the reroll survival check use its existing build-aware chooser. [Controlled comparisons](QA/floodworks-balance/verification.md) recommend affordable matching-copy offers and Force Push in the Deadeye practice kit. Those player-facing candidates remain unapplied; rifle damage stays 42 and Pressure Tap stays 8%.
+Recovered Cargo now substitutes an affordable matching owned copy when its original copy is too expensive and an eligible alternative exists. Prices, the unfamiliar gear offer and already-open saved offers keep their terms. New **Deadeye** practice loadouts start with **Force Push → rifle hand group → Suppressive Volley → Breach Salvo**. Your saved sequences remain yours. Rifle damage stays **42** and Pressure Tap stays **8%**. [Integration checks](QA/floodworks-approved/verification.md) follow the approved [controlled comparisons](QA/floodworks-balance/verification.md).
 
 After clearing **Cinderworks (fight 7)**, choose the **Bell Foundry** or **Floodworks**. Each card previews the district's threats and possible event rewards. Your build carries forward, the existing checkpoint picks follow your choice, and both roads reach the Last Dispatch. The journey remains **21 fights**, with the ultimate draft after fight 3 and the final reveal unchanged.
 

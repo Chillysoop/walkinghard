@@ -26,16 +26,11 @@ namespace VectorGame
             public string mode,failure;public bool passed;public int assertions;
             public List<string> checks=new List<string>();public List<FloodBalanceCase> cases=new List<FloodBalanceCase>();public List<CargoSample> samples=new List<CargoSample>();
         }
-        // Candidate-only fallback: preserve an affordable original offer and the
-        // unfamiliar lot. A separate seeded stream avoids changing future loot RNG.
+        // Retain the historical comparison against the original offers.
         void ReviewAffordableCargo(int seed)
         {
             if(!IsolatedProfile)throw new InvalidOperationException("Cargo candidate requires an isolated profile");
-            var lot=Stop.districtEvent.lots[0];if(lot.price<=Salvage)return;
-            var eligible=Deck.Items.Where(i=>i!=Deck.Fists&&i.rank<5&&Deck.EventRewardAllowed(i.def)).GroupBy(i=>i.def.id)
-                .Select(g=>g.OrderByDescending(i=>i.rank).First()).Where(i=>CopyCost(i.rank)<=Salvage).OrderBy(i=>i.def.id,StringComparer.Ordinal).ToArray();
-            if(eligible.Length==0)return;var copy=eligible[new System.Random(seed^0x14ca690).Next(eligible.Length)];
-            lot.first=new RewardOffer(copy.def,1,copy.rank);lot.price=CopyCost(copy.rank);
+            ApplyAffordableCargo(Stop.districtEvent.lots[0],seed);
         }
         IEnumerator ReviewFloodBalance()
         {
@@ -89,7 +84,7 @@ namespace VectorGame
             }
             void Cargo(bool candidate,int offerSeed,bool overrideRandom)
             {
-                Stop=new ExpeditionStop{kind=EncounterRoute.RecoveredCargo};if(overrideRandom)eventRandom=new CheckpointRandom(offerSeed);PrepareDistrictEvent();
+                Stop=new ExpeditionStop{kind=EncounterRoute.RecoveredCargo};if(overrideRandom)eventRandom=new CheckpointRandom(offerSeed);PrepareDistrictEvent(true);
                 string other=JsonUtility.ToJson(Stop.districtEvent.lots[1]);if(candidate)ReviewAffordableCargo(offerSeed);
                 Check(JsonUtility.ToJson(Stop.districtEvent.lots[1])==other,"candidate preserves unfamiliar gear");
             }
@@ -107,7 +102,7 @@ namespace VectorGame
                 string[] variants=args.Contains("-pilot")?new[]{"baseline"}:new[]{"baseline","gravity","push","counterguard","duelist"};
                 foreach(var variant in variants)foreach(var route in new[]{EncounterRoute.FloodConvoy,EncounterRoute.EliteShift})
                 {
-                    New();var kit=FloodworksKit(2,rank);
+                    New();var kit=FloodworksKit(2,rank,true);
                     if(variant=="gravity"||variant=="push"){kit.abilities[0]=variant=="gravity"?"GravityWell":"ForcePush";kit.sequence[0]=kit.abilities[0];}
                     if(variant=="counterguard"){kit.abilities[2]="Counterguard";kit.sequence[4]="Counterguard";}
                     if(variant=="duelist")kit.armor="duelist";
