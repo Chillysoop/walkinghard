@@ -60,3 +60,8 @@ __pycache__/
 
 # Isolated v0.11.2 workers and native profiles; curated evidence stays tracked.
 /QA/defensive-choices/work-*/
+
+# Human Pinball isolated runs; selected evidence is archived separately.
+/QA/human-pinball/work-*/
+/QA/human-pinball/initial-mechanics/
+/QA/human-pinball/regression/

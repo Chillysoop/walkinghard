@@ -137,6 +137,7 @@ namespace VectorGame
             string power=d.effect.Power(item.rank).ToString("0.##"),reach=d.effect.Radius(item.rank).ToString("0.##"),seconds=d.effect.Seconds(item.rank).ToString("0.##");
             switch(d.signature)
             {
+                case Signature.RicochetCore:rules+="\nAt this rarity: +"+power+" next-impact damage; redirect toward an unhit enemy within "+reach+"m. One rebound per action; shared six-hit / two-hop limit.";break;
                 case Signature.BladeDancer:rules+="\nAt this rarity: "+power+" cutting damage to five targets within "+reach+"m. Chain: "+game.BladeChain+"/3 (equipped rig).";break;
                 case Signature.ImpactLens:case Signature.ExecutionHood:case Signature.Rangefinder:rules+="\nAt this rarity: +"+power+" damage, once per action.";break;
                 case Signature.Counterweight:case Signature.BallisticVest:rules+="\nAt this rarity: "+power+" barrier for "+seconds+"s; refreshes this item's barrier.";break;

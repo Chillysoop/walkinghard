@@ -632,3 +632,26 @@ Two new one-handed weapons extend existing loadout rules. These are initial auth
 Hooked Edge adds 25% to Hookblade's one pull; it does not add a second pull. Rivet with Bore Rounds slows each directly pierced target. The strongest active Rivet slow wins; a weaker shot cannot extend a stronger slow. Each hand retains its own ammo, identity and attribution. Matching adjacent weapon families continue to fire together. Three identical copies at the same rarity fuse under the existing rules.
 
 Shared body filters express the existing physical policy: resting corpses ignore walking capsules, active body projectiles can strike enemies, and corpses never block the hero. Walking shoves, world/body contacts, self-ragdoll exclusions, CCD, solver quality, body persistence and cascade budgets remain unchanged. `-originalBodyFilters` provides the previous per-collider exclusions for same-player comparisons. Schema 13 adds the saved Rivet state and accepts prior checkpoints.
+
+
+## Human Pinball capstone (0.11.3)
+
+Ricochet Core is an Impact rig unlocked after Impact Lens for 6 Sparks and the existing Completion Seal. It enters future journey pools, uses the normal five rarity tiers and same-rarity fusion, and replaces the equipped rig. It is an alternative to Fault Line, Relay Coil and Salvage Magnet.
+
+A qualifying launched body's collision redirects that same body toward the nearest visible, living, unhit enemy with a clear world-space path. One successful rebound is allowed per originating action, shared across its bodies. Bosses/champions cannot be redirected. No eligible target means no rebound or bonus. Direction changes use a physics impulse; there is no teleport or second OnLaunch trigger.
+
+The existing cascade retains its six-contact budget, hit identities, original action credit and 1.3-second flight lifetime. Redirect consumes one hop, scales retained energy by 0.75, and never exceeds two hops. It arms bonus damage for a later physical contact, not another contact already queued in the same physics step. A missed/expired flight yields no bonus. Base collision credit remains with its launcher; the rig owns only its bonus damage/kills, which also spend the existing derived-hit budget.
+
+Initial authored values (not follow-up tuning):
+
+| Rarity | Next-contact bonus | Target search radius |
+| --- | ---: | ---: |
+| Common | 8 | 5m |
+| Uncommon | 9.2 | 5.15m |
+| Rare | 10.4 | 5.3m |
+| Epic | 11.6 | 5.45m |
+| Legendary | 12.8 | 5.6m |
+
+The white directional streak and REBOUND cue explain the trigger. The Impact chart, pick cards, equipment and tooltips share its etched rebound glyph. Combat Preview's HUMAN PINBALL preset equips Gravity Well, Impact Hammer, Mass Driver, Breaker, Ricochet Core, Impact Lens, Counterweight Boots, Bulwark Plate and Freight Train at Rare. Preview is isolated from purchases and saves.
+
+Checkpoint schema 16 retains pending rebound ownership, amount and eligibility time. Schema 15 and earlier migrate with no invented rebound bonus. Existing journey unlock snapshots, rarity odds, reward counts, enemy balance and player sequence order remain intact.

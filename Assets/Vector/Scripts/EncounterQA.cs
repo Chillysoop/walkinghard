@@ -32,6 +32,7 @@ namespace VectorGame
                 if(delay.label=="RELOADING")qaReloadFrames++;
                 else if(delay.label=="READYING")qaReadyFrames++;
                 else if(delay.label=="WAITING FOR PAIR")qaPairWaitFrames++;
+                else if(delay.label=="SLASHING")qaDelayChecks&=bladePulseHost!=null&&Preparation<=0&&actionAge<nativeDuration;
                 else qaDelayChecks&=new[]{"FOCUSING","ECHO","FLURRY","RETURN CUT","BACKWASH"}.Contains(delay.label);
             }
             // Check the actual rendered objects through preparation, attacks, casts and recovery.

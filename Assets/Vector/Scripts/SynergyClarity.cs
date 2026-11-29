@@ -15,10 +15,10 @@ namespace VectorGame
         public string PayoffDetail {get;private set;}="";
         public bool PayoffVisible=>Time.unscaledTime<synergyCueUntil;
         void ResetSynergyCues(){payoffOwner=null;synergyCueTimes.Clear();synergyCueUntil=synergyCueNext=0;PayoffKey=PayoffTitle=PayoffDetail="";}
-        void SynergyCue(string key,string title,string detail)
+        void SynergyCue(string key,string title,string detail,bool priority=false)
         {
             if(simulation)return;float now=Time.unscaledTime;
-            if(now<synergyCueNext||synergyCueTimes.TryGetValue(title,out float next)&&now<next)return;
+            if((!priority&&now<synergyCueNext)||synergyCueTimes.TryGetValue(title,out float next)&&now<next)return;
             synergyCueTimes[title]=now+5;synergyCueNext=now+1.9f;synergyCueUntil=now+1.6f;
             payoffOwner=KillOwner(Owner);PayoffKey=key;PayoffTitle=title;PayoffDetail=detail;
         }

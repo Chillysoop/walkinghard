@@ -4,7 +4,7 @@ November 13, 2026. Proposed direction for a full roguelite adventure, a deeper c
 
 ## Current position and next expansion stages — November 28
 
-The game now has a 21-encounter journey through Cinderworks, the Bell Foundry and the Last Dispatch, nine physical forks, three district bosses/champions, district events, salvage services, checkpoint saves, 101 catalog identities and 41 permanent chart unlocks. Goals, discovery labels, item artwork, passive feedback and native combat effects are implemented. The older milestone notes below describe the project's history; their six/eight-wave limitations are no longer the current journey. The first three v0.10 formations below are now authorized and implemented; the remaining stages are proposals. The v0.9.5 Shroud/Salvo changes are implemented and tested in [QA/combo-reliability/verification.md](QA/combo-reliability/verification.md).
+The game now has a 21-encounter journey through Cinderworks, the Bell Foundry and the Last Dispatch, nine physical forks, three district bosses/champions, district events, salvage services, checkpoint saves, 102 catalog identities and 42 permanent chart unlocks. Goals, discovery labels, item artwork, passive feedback and native combat effects are implemented. The older milestone notes below describe the project's history; their six/eight-wave limitations are no longer the current journey. The first three v0.10 formations and the Sever/Human Pinball capstones are now implemented; the remaining stages are proposals. The v0.9.5 Shroud/Salvo changes are implemented and tested in [QA/combo-reliability/verification.md](QA/combo-reliability/verification.md).
 
 The direction is **a physics-driven roguelite journey through a changing industrial city**. Grow the number of interesting situations and viable builds while preserving five movable actions, two weapon mounts, the independent ultimate, existing fusion rules and clear reward categories. Larger groups should arrive through believable entrances and remain readable on the existing camera.
 
@@ -256,3 +256,8 @@ The main engineering foundation is replacing hardcoded wave-eight and checkpoint
 ## Implemented Sever offshoot — November 28, 2026
 
 The user selected an extension of Sever for the samurai-inspired archetype. v0.11 adds Windcutter Katana, Crescent Draw, Petal Flurry, Blade Dancer Rig and Thousand Cuts. The offshoot rewards three consecutive landed blade actions, supports paired one-handed and locked two-handed swords, and reuses the existing rarity/fusion/ultimate rules. See DESIGN.md and QA/blade-dancer/verification.md. This authorizes no additional class, chart branch, currency, encounter count or boss change.
+
+
+## Implemented Human Pinball capstone � November 28, 2026
+
+v0.11.3 adds Ricochet Core to the existing Impact branch, with the bounded rebound rules in DESIGN.md and an immediate Human Pinball Combat Preview. Alongside Blade Dancer this supplies the roadmap's two initial archetype prototypes. Comparison evidence and proposed follow-up tuning are in QA/human-pinball/verification.md; further capstones and contracts remain proposals.

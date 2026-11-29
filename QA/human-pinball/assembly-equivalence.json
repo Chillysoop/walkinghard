@@ -1,0 +1,9 @@
+{
+  "afterSha256": "629A9365B841B1CC479B99721F3D28ADDEC8F839595DED0942C3A3BFCCA72F5A",
+  "changedMethods": [
+    "System.Void VectorGame.VectorEncounter::QACheckWeapons()"
+  ],
+  "onlyQaAssertionChanged": true,
+  "methodCount": 3808,
+  "beforeSha256": "F6B52832B752B5CE4846F080F2F68C010DBAAF29195577757947465F0D25EEF3"
+}

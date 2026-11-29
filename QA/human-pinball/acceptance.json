@@ -1,0 +1,24 @@
+{
+  "finalAssemblySha256": "629a9365b841b1cc479b99721f3d28addec8f839595ded0942c3a3bfcca72f5a",
+  "corePassed": 14,
+  "coreTotal": 15,
+  "knownFailures": [
+    "core-reroll-1741"
+  ],
+  "fullVariety": {
+    "passed": true,
+    "result": "Complete",
+    "waves": 8,
+    "mechanicAssertions": 973,
+    "delayChecks": true,
+    "orderErrors": 0,
+    "visibleSpawns": 0
+  },
+  "varietyPassed": 50,
+  "constellationAssertions": 2705,
+  "renderedConstellationAssertions": 2787,
+  "nativeMechanicFixtures": 68,
+  "controlledEncounters": 270,
+  "ordinaryJourneysCompleted": 3,
+  "balanceAdjustmentsApplied": false
+}

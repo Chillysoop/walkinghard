@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace VectorGame
 {
-    public enum Signature { None,Tactician,Surveyor,Salvager,Capacitor,Bulwark,Reactive,Grounding,Duelist,Recovery,Momentum,Loader,Arcstep,FaultLine,Overclock,Amplifier,Relay,Salvage,Reclaimer,Predator,Recoil,ImpactLens,Counterweight,Switchboard,StaticShroud,StormCapacitor,ExecutionHood,SpurTreads,BallisticVest,VentGreaves,Rangefinder,MercyLens,Reservoir,WardenVisor,ReturnSpring,BladeDancer }
+    public enum Signature { None,Tactician,Surveyor,Salvager,Capacitor,Bulwark,Reactive,Grounding,Duelist,Recovery,Momentum,Loader,Arcstep,FaultLine,Overclock,Amplifier,Relay,Salvage,Reclaimer,Predator,Recoil,ImpactLens,Counterweight,Switchboard,StaticShroud,StormCapacitor,ExecutionHood,SpurTreads,BallisticVest,VentGreaves,Rangefinder,MercyLens,Reservoir,WardenVisor,ReturnSpring,BladeDancer,RicochetCore }
     public enum WeaponStyle { Kinetic,Conductor,Edge,Greatsword,Breach,Impact,Pistol,Rifle,Scatter,Siphon,Hook,Rivet }
     public readonly struct GearStats
     {
