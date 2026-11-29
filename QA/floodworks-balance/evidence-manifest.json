@@ -1,0 +1,1122 @@
+[
+  {
+    "file": "work-cargo-01/gun-4319-district2/player.log",
+    "bytes": 1731,
+    "sha256": "26be0475f92e90a6e591689b7080491851b664b5cd9f7f7a72272f2b8e896cb1"
+  },
+  {
+    "file": "work-cargo-01/gun-4319-district2/report.json",
+    "bytes": 1140947,
+    "sha256": "8a7dda5bea1fa1865d5ced96f86d646390b185965ebbbb2ecd6b5acc3d206490"
+  },
+  {
+    "file": "work-cargo-01/pinball-1741-district2/player.log",
+    "bytes": 1739,
+    "sha256": "6b992d8ca71d4cce1ca7452ccc758fc74c65b476a58eea4e974ef4168fcb2265"
+  },
+  {
+    "file": "work-cargo-01/pinball-1741-district2/report.json",
+    "bytes": 1157526,
+    "sha256": "03df0563f0de4760050c11759da0a3caf0e65c3325a2af885f0b05c3e08d11a2"
+  },
+  {
+    "file": "work-cargo-01/pinball-4319-district2/player.log",
+    "bytes": 1444,
+    "sha256": "4b9379af0f416ff9a0e8a58cc85ba3ebe293c26da106504e1e7ee48fb73b8d20"
+  },
+  {
+    "file": "work-cargo-01/pinball-4319-district2/report.json",
+    "bytes": 1117129,
+    "sha256": "1fa870afe95be28191a53e24e67edb4627bce88697b199e9902d4970ce41d035"
+  },
+  {
+    "file": "work-cargo-01/results.json",
+    "bytes": 1328,
+    "sha256": "1fd5b9f9d030b2e4ad27b523062a1b956cb98dc56344561e2cf335b4193c6015"
+  },
+  {
+    "file": "work-cargo-01/sever-4319-district2/player.log",
+    "bytes": 1402,
+    "sha256": "80b679491b0ecdbc0d9817f3ac2aa1edb7a2f46f9a0275a630fbbd3f1527cd08"
+  },
+  {
+    "file": "work-cargo-01/sever-4319-district2/report.json",
+    "bytes": 1125548,
+    "sha256": "bce3ac1e69db2db624bf6dc5957a0c3505c51409c5f161ffb5576326409aaf1b"
+  },
+  {
+    "file": "work-cargo-02/gun-4319-district2/player.log",
+    "bytes": 1731,
+    "sha256": "e6d4dae915e7dfb0fa4c779f7b117d20a8af6e627b90a222c7a3e170db461788"
+  },
+  {
+    "file": "work-cargo-02/gun-4319-district2/report.json",
+    "bytes": 1275081,
+    "sha256": "3a23ed07e0b609b5c525cb27be27fc8d35ca4ef3da4b689e46d06955d793a657"
+  },
+  {
+    "file": "work-cargo-02/pinball-1741-district2/player.log",
+    "bytes": 1739,
+    "sha256": "5a05d7ddbc9dedd4f732969d05b4bcb1063247b43a5acea0a0d1bbbb21a345b6"
+  },
+  {
+    "file": "work-cargo-02/pinball-1741-district2/report.json",
+    "bytes": 1296792,
+    "sha256": "8c4e6eff632f7bf0e804b54d12b2c5fe4e6f54177f20bfa38488a7fff55d3a2d"
+  },
+  {
+    "file": "work-cargo-02/pinball-4319-district2/player.log",
+    "bytes": 1739,
+    "sha256": "321ff6488447823afb3433a9c42bd2c8ed37f3ba209c0050ff256bf0470b787d"
+  },
+  {
+    "file": "work-cargo-02/pinball-4319-district2/report.json",
+    "bytes": 1286759,
+    "sha256": "243c6fc38af015013a08450421c158d8fb1ea72b08344ef893ed7112cde4bd38"
+  },
+  {
+    "file": "work-cargo-02/results.json",
+    "bytes": 3449,
+    "sha256": "39812811216b371c38618248b9fa36c4cf3e7bda6e955c0b459f2c8eb4350766"
+  },
+  {
+    "file": "work-cargo-02/sever-4319-district2/player.log",
+    "bytes": 1735,
+    "sha256": "15a7ba3ef4326c75783026eecd09751ba30bf193268b1e9340e4aceb22487b54"
+  },
+  {
+    "file": "work-cargo-02/sever-4319-district2/report.json",
+    "bytes": 1298713,
+    "sha256": "d28a5ee86616909ccc50e15ba528fdaea8e65107ec6c49f6375748b7e0dc9f23"
+  },
+  {
+    "file": "work-cargo-02/siphon-1741-district2/player.log",
+    "bytes": 1737,
+    "sha256": "f8e9da0cad8b271dab93a8cb5f5b153e599742b95bb279ea58049c9f0e1e2000"
+  },
+  {
+    "file": "work-cargo-02/siphon-1741-district2/report.json",
+    "bytes": 1291697,
+    "sha256": "3068d1c3f440798ccc22c44a37f999c93df6a84d573724c880bdce8646f744ad"
+  },
+  {
+    "file": "work-cargo-02/siphon-4319-district2/player.log",
+    "bytes": 1737,
+    "sha256": "36dcac9bf91cc8e18aa86e4672a40c23675ae4f55527e767271aab092fcef3a3"
+  },
+  {
+    "file": "work-cargo-02/siphon-4319-district2/report.json",
+    "bytes": 1286542,
+    "sha256": "1d4c60e12076a26726574b8296f172058aa8c2eb3e1d1f161753f9d4142abd92"
+  },
+  {
+    "file": "work-checks-01/district/player.log",
+    "bytes": 1630,
+    "sha256": "fbc6042a41d9469a4a9289c99498c750e99808a34fe1601de4026bd6d6b5bf2c"
+  },
+  {
+    "file": "work-checks-01/district/report.json",
+    "bytes": 5673,
+    "sha256": "7180389458392e2e336ca524b523d940ef2a3b47640a65cb8e258797961d3997"
+  },
+  {
+    "file": "work-checks-01/event-economy/player.log",
+    "bytes": 1578,
+    "sha256": "480714d1d1854ccc5ac8fe3b4fda5d3a0cdc36ffaa7aedda17db2965cd55fc9d"
+  },
+  {
+    "file": "work-checks-01/event-economy/report.json",
+    "bytes": 435514,
+    "sha256": "5b0c65038a89134dbc139113e03685634a434d1b8211198490f8e936ef801edd"
+  },
+  {
+    "file": "work-checks-01/events/player.log",
+    "bytes": 1619,
+    "sha256": "3f6b6c0119d47412418c448ace49e72d5bccf4cb8d712eea4cd096a6db3a338a"
+  },
+  {
+    "file": "work-checks-01/events/report.json",
+    "bytes": 97119,
+    "sha256": "40bd3a1b2d1a45feb5147b78495b4575986c4808e4784dc5b8a8d8c916d96939"
+  },
+  {
+    "file": "work-checks-01/results.json",
+    "bytes": 1007,
+    "sha256": "835e936ab2fa03014e4b52e930abf9927e48f9e44660f70e14d3c89201723db7"
+  },
+  {
+    "file": "work-confirm-01/confirm-1741/player.log",
+    "bytes": 2051,
+    "sha256": "8b4f58a6c0c3367481c54c3df4a0e81b1ac6d7ab8cb62dcae99ef1f3ec73e1f8"
+  },
+  {
+    "file": "work-confirm-01/confirm-1741/report.json",
+    "bytes": 136559,
+    "sha256": "c698ce9cb72d2a6be2e0db2979f1f62080f5cb8ebedc847060aa668ac972fd8a"
+  },
+  {
+    "file": "work-confirm-01/confirm-4319/player.log",
+    "bytes": 2049,
+    "sha256": "63776784525426e4459842266bd58d7e3cd35779e9a17d6307e6ebec60ad5ce2"
+  },
+  {
+    "file": "work-confirm-01/confirm-4319/report.json",
+    "bytes": 136863,
+    "sha256": "1f2830eb03d20680e19f6f7f504e6b00a2c2f7e89b866afda6fb14c2ca929f38"
+  },
+  {
+    "file": "work-confirm-01/results.json",
+    "bytes": 987,
+    "sha256": "a538ce29089566452d28f0e5f77815ffb2fc54f876a411eb68d00f809598f358"
+  },
+  {
+    "file": "work-deadeye-01/deadeye-1741-r1/player.log",
+    "bytes": 2052,
+    "sha256": "7797f9dd5c770392963c2384bfd6411fe3fa9fe46e12f891283bbf971ef692d4"
+  },
+  {
+    "file": "work-deadeye-01/deadeye-1741-r1/report.json",
+    "bytes": 137743,
+    "sha256": "8838bd9557ddcdaabb9fcba84726e9d1d6c16178ab948f2340ae7a4b45f75d00"
+  },
+  {
+    "file": "work-deadeye-01/deadeye-1741-r3/player.log",
+    "bytes": 2042,
+    "sha256": "31e12a75dc2f340ecfc719534c02400786fc5c20ce1ec1b43229d3541fe43137"
+  },
+  {
+    "file": "work-deadeye-01/deadeye-1741-r3/report.json",
+    "bytes": 123796,
+    "sha256": "7e9fd20ab5153c87c4a3c2c05d8bb691708efd73f87137656026f353f1d79f75"
+  },
+  {
+    "file": "work-deadeye-01/deadeye-4319-r1/player.log",
+    "bytes": 2049,
+    "sha256": "aaba0665cd846cf7cfb896d6a195298cac0f3bd167b79df3a5f475b14c0abf93"
+  },
+  {
+    "file": "work-deadeye-01/deadeye-4319-r1/report.json",
+    "bytes": 137120,
+    "sha256": "18f72d8f929922930f7b69c7123504bb2dbc0e843286c464a1b33ed509ee84a8"
+  },
+  {
+    "file": "work-deadeye-01/deadeye-4319-r3/player.log",
+    "bytes": 2051,
+    "sha256": "ee4fbf860a7224a412973aa26562161bc841370f481ccc1e909fb53cec89f63a"
+  },
+  {
+    "file": "work-deadeye-01/deadeye-4319-r3/report.json",
+    "bytes": 126551,
+    "sha256": "3975891f06fef63f2e240a378f86f5898526111739d3dc06b767915b22df2642"
+  },
+  {
+    "file": "work-deadeye-01/deadeye-7013-r1/player.log",
+    "bytes": 2054,
+    "sha256": "c55a6a05a6f85b44a42b175a264925748166b37fbc235f87ae71a2bc64b6374b"
+  },
+  {
+    "file": "work-deadeye-01/deadeye-7013-r1/report.json",
+    "bytes": 138029,
+    "sha256": "012a544c3897a8babaf61848b72f78ab167afcbc954e409270fd656a2c9a9282"
+  },
+  {
+    "file": "work-deadeye-01/deadeye-7013-r3/player.log",
+    "bytes": 2053,
+    "sha256": "f23997e839d9b7f3769d0f7c46b2c08c3fadee69a0dd844c8d87040fb9a1077e"
+  },
+  {
+    "file": "work-deadeye-01/deadeye-7013-r3/report.json",
+    "bytes": 128026,
+    "sha256": "c124f361c3a3c33798c37422822e51181cbbcdd387994877af9bb1acdf93fa7a"
+  },
+  {
+    "file": "work-deadeye-01/deadeye-9091-r1/player.log",
+    "bytes": 2054,
+    "sha256": "f2005e202108d56ecb5bd9c1b6dd8160c819c8662fd6f3e110e6e35dd37ff044"
+  },
+  {
+    "file": "work-deadeye-01/deadeye-9091-r1/report.json",
+    "bytes": 136899,
+    "sha256": "ebb55e6527b10d0dacd473e52f11618cdf593419a04fcab8b59cc13ffb284932"
+  },
+  {
+    "file": "work-deadeye-01/deadeye-9091-r3/player.log",
+    "bytes": 2037,
+    "sha256": "9efb4e00c93445fbc23fea1839de47c6c2d7fede82cba7f2797d3a61fcf27a16"
+  },
+  {
+    "file": "work-deadeye-01/deadeye-9091-r3/report.json",
+    "bytes": 123563,
+    "sha256": "735b2542fe397ae234b261953bf68cc32bc9afe95a38cc58f670a689d5ce9686"
+  },
+  {
+    "file": "work-deadeye-01/results.json",
+    "bytes": 3159,
+    "sha256": "344408c544c8a8f25ded1212df9d47eb692e9023319c04313ff1d54d217f39b2"
+  },
+  {
+    "file": "work-pilot-01/pilot/player.log",
+    "bytes": 1660,
+    "sha256": "a20bf212b630ed8f6d74b566cdfdcdfd155eaaa00c22f9bb52ce1829e97400c2"
+  },
+  {
+    "file": "work-pilot-01/pilot/report.json",
+    "bytes": 28686,
+    "sha256": "1f76a6863d08bc91bcb0f4ee9ffac4ecaa022a4504f3f0e83667de798ff43bbe"
+  },
+  {
+    "file": "work-pilot-01/results.json",
+    "bytes": 634,
+    "sha256": "5f43631751934d768d74740d40239d1fff6bb4adffe8f5b7fc5898d70f49e667"
+  },
+  {
+    "file": "work-pilot-final/pilot/player.log",
+    "bytes": 1660,
+    "sha256": "9d0cc41062e799b5f811f742fffe66038d987eea6a7c6b32439f3a26036675d2"
+  },
+  {
+    "file": "work-pilot-final/pilot/report.json",
+    "bytes": 28711,
+    "sha256": "98c36285b2de3be1368fb6da192f4d09eafd6b525d011eed2795520d9604af45"
+  },
+  {
+    "file": "work-pilot-final/results.json",
+    "bytes": 636,
+    "sha256": "e3826f75aab4df531c11c3c6eda714e857441943534d85159c6974deb914d71c"
+  },
+  {
+    "file": "work-regression-01/core-armed-1741/player.log",
+    "bytes": 9281,
+    "sha256": "7e0a3849dbd9e1d3d1580ddfdfca940e457ca2499848a42d4e9ec6f93d39491d"
+  },
+  {
+    "file": "work-regression-01/core-armed-1741/report.json",
+    "bytes": 14648,
+    "sha256": "2fd66a1ec1ba93eb89fbfc187dbc0ff63990ff0851d747d2e9438354cb113355"
+  },
+  {
+    "file": "work-regression-01/core-armor-1741/player.log",
+    "bytes": 8128,
+    "sha256": "5ec687efdbf3031986d81f84d95ae5ec612c6029f1c56980f9941886d2708d2b"
+  },
+  {
+    "file": "work-regression-01/core-armor-1741/report.json",
+    "bytes": 12464,
+    "sha256": "4fd76d3287f70e18b79fe3df6d8336201e7843ee2e699e6194a8588d4e7964f8"
+  },
+  {
+    "file": "work-regression-01/core-fast-1741/player.log",
+    "bytes": 7136,
+    "sha256": "c27c109977277b3d58b7d2a88321fd8ccd322620a77fece74b1a0a373bd62b11"
+  },
+  {
+    "file": "work-regression-01/core-fast-1741/report.json",
+    "bytes": 10392,
+    "sha256": "988024c7bf4d2b6febbb0c9f98ba9a0aaed7b2d0b6229a114c5c75c987cbf1ce"
+  },
+  {
+    "file": "work-regression-01/core-half-1741/player.log",
+    "bytes": 7136,
+    "sha256": "f9a438c4590648bd4a5d34ee637c23e99bdee82f53e4741f8ddddbc3a6cdc381"
+  },
+  {
+    "file": "work-regression-01/core-half-1741/report.json",
+    "bytes": 10392,
+    "sha256": "4d96246216fecd48369394b883f9bb1c5efaeaf46daf7391983c9e2a6c083a79"
+  },
+  {
+    "file": "work-regression-01/core-hammer-1741/player.log",
+    "bytes": 7455,
+    "sha256": "01a060d33afa330222df05e746ec1a7bc2a4f4fde0612dfbd865036a89a1edfd"
+  },
+  {
+    "file": "work-regression-01/core-hammer-1741/report.json",
+    "bytes": 11110,
+    "sha256": "78d1626cd8f502668466078847e1f7a34319a8cf23b9139a640f0d2fef9c94ac"
+  },
+  {
+    "file": "work-regression-01/core-manual-1741/player.log",
+    "bytes": 7658,
+    "sha256": "02749c046d8b3ea517ec817c7e2ae980b03728c7a8977f03a29ade819687d36e"
+  },
+  {
+    "file": "work-regression-01/core-manual-1741/report.json",
+    "bytes": 11246,
+    "sha256": "d797f016aaa6eb62fd9e95cb9b6d58a383d4d696d447caf5d1bc2e1b827e9e0d"
+  },
+  {
+    "file": "work-regression-01/core-quick-1741/player.log",
+    "bytes": 7134,
+    "sha256": "afafaefddce01dca085f6f2243e122eaf9c5615da87b3382472777aa1f439ca8"
+  },
+  {
+    "file": "work-regression-01/core-quick-1741/report.json",
+    "bytes": 10399,
+    "sha256": "3934ac460ba0cb4bbf8f1ab340f812a5dc1ee8f2daa979f4017e34e80265214b"
+  },
+  {
+    "file": "work-regression-01/core-reload-1741/player.log",
+    "bytes": 7815,
+    "sha256": "d7884f788ef151617d0100a51259839644f0cd9667575507031ec70c1edaf060"
+  },
+  {
+    "file": "work-regression-01/core-reload-1741/report.json",
+    "bytes": 11941,
+    "sha256": "a75c09a227da6a6a866db20e4ca242dc21ab8654c3254a217ad2d11d7f266ace"
+  },
+  {
+    "file": "work-regression-01/core-reroll-1741/player.log",
+    "bytes": 9739,
+    "sha256": "24d0761faf01b8400aeb3a98cc7bac44a9b133343919759e9e1cf10948f7828f"
+  },
+  {
+    "file": "work-regression-01/core-reroll-1741/report.json",
+    "bytes": 12071,
+    "sha256": "cdc00648d4ffb8d5bf60b45ced1f671a0919515da8f4a24a9abc6a11c3f675f9"
+  },
+  {
+    "file": "work-regression-01/core-rifle-1741/player.log",
+    "bytes": 7443,
+    "sha256": "2b9cfcade833a030a2957db0b3a835896db681f4ab6d47a35d07b8a298269fab"
+  },
+  {
+    "file": "work-regression-01/core-rifle-1741/report.json",
+    "bytes": 11188,
+    "sha256": "aaa36241419882cd23edefa0263ccc93c9cfe8fe2b2cc0526d2b493426e71662"
+  },
+  {
+    "file": "work-regression-01/core-sequence-1741/player.log",
+    "bytes": 7140,
+    "sha256": "77093a31ba81b1a733c5b2e328e8fe6ec1fac8497cf687e827c4fe28a8a8367d"
+  },
+  {
+    "file": "work-regression-01/core-sequence-1741/report.json",
+    "bytes": 10396,
+    "sha256": "8e116c01cb496351a4e03fa3ef56a4ef04f1f1d332a491b2b21326a879ef1249"
+  },
+  {
+    "file": "work-regression-01/core-sequence-4319/player.log",
+    "bytes": 7704,
+    "sha256": "df566558d5db94b9fb63bc2f6b8b0313ec5426f161476f9bcfd5e34926e00e2a"
+  },
+  {
+    "file": "work-regression-01/core-sequence-4319/report.json",
+    "bytes": 11740,
+    "sha256": "cf5b90e1ecd02804921edb8d42c368398c4c153f9fd91abf18a26351adc36a0f"
+  },
+  {
+    "file": "work-regression-01/core-sword-1741/player.log",
+    "bytes": 7391,
+    "sha256": "dc620977484a9f67a96f3bd44b29d236f774f14af160140dd19e5113f6b97c0e"
+  },
+  {
+    "file": "work-regression-01/core-sword-1741/report.json",
+    "bytes": 11019,
+    "sha256": "c95c61848f7dc536972cb3830b6bedafb71703b9ac6fbc89cd66d7a0759b4ead"
+  },
+  {
+    "file": "work-regression-01/core-tempest-1741/player.log",
+    "bytes": 10094,
+    "sha256": "c18c49c2a4ebab73c742db7c2f181a100e8fd1fb4077c960f5d452c0a4273a13"
+  },
+  {
+    "file": "work-regression-01/core-tempest-1741/report.json",
+    "bytes": 16810,
+    "sha256": "dcfce5d99d85ca6e83d50f69f7803f17ec9dc232144d9d73f481c3b45bd1f196"
+  },
+  {
+    "file": "work-regression-01/core-twin-1741/player.log",
+    "bytes": 7553,
+    "sha256": "c37bc1d03dffdc7548dec855f78140b2c87e311d07b16b2cb1b8536127481e06"
+  },
+  {
+    "file": "work-regression-01/core-twin-1741/report.json",
+    "bytes": 11361,
+    "sha256": "9ca596b042d6827e80098683dd54d63dcfdca6d00efbff63cb8b10b65b906dcd"
+  },
+  {
+    "file": "work-regression-01/full/player.log",
+    "bytes": 17220,
+    "sha256": "e921aef0953f9fbf31d96a63174c792985bd093164b419c26592879da89981be"
+  },
+  {
+    "file": "work-regression-01/full/report.json",
+    "bytes": 32008,
+    "sha256": "4e57b2ae8485644d59b5ec224cf714e39117483c91add2eb23efc2b041aab952"
+  },
+  {
+    "file": "work-regression-01/results.json",
+    "bytes": 22022,
+    "sha256": "f81cc0390ba9a960e7418696ae3791b98cca2e66211576a1c7944a0f2ee6695c"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Afterfield/player.log",
+    "bytes": 9044,
+    "sha256": "b9fc70ed3fcf2455f8b770d9b91c9a8e25975d8e80dc27854a2dc52746b61fb5"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Afterfield/report.json",
+    "bytes": 14730,
+    "sha256": "47a1ba30dd27a6c1958938ee6d05a691bbfbaa670dcf9dcbb1d6c64452aa6cdd"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Anchor/player.log",
+    "bytes": 9053,
+    "sha256": "c53bf325ae16c063528386db998fd458df0fd4ba5dcd12fdd1735f0b2ae87a5f"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Anchor/report.json",
+    "bytes": 14694,
+    "sha256": "af7be388d9bffcedc794ad6ead26c49ff2e9afeeecd9e9fdcd830daab3dbf5d9"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Backwash/player.log",
+    "bytes": 8992,
+    "sha256": "9b2d0502805b42f36690bd12e3df295f3895bbd87e350d488a7141cb074cbbb2"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Backwash/report.json",
+    "bytes": 14507,
+    "sha256": "66f16bb67b15c4be0fd722512d4f34facb1802fae21a25317a0c636d8750feaf"
+  },
+  {
+    "file": "work-regression-01/variety-aug-BoreRounds/player.log",
+    "bytes": 9041,
+    "sha256": "67ec7fe2cbc2ef54344ad25ccc6cc5da5e1a11d052bbcefdd7600c654055e927"
+  },
+  {
+    "file": "work-regression-01/variety-aug-BoreRounds/report.json",
+    "bytes": 14529,
+    "sha256": "6447b1f646d1d5a350f09a51eb85548becb7d75d4d5f8eefd597ec1a744b437f"
+  },
+  {
+    "file": "work-regression-01/variety-aug-BreachLoad/player.log",
+    "bytes": 9011,
+    "sha256": "3e5dfaa282764059352ff7b152c160e3c65f92e62d719f223920c9e33504ff19"
+  },
+  {
+    "file": "work-regression-01/variety-aug-BreachLoad/report.json",
+    "bytes": 14508,
+    "sha256": "893373abde48f5460d7fe97ec914a77e8f2bc1aa570e9276ec26b9f0e9f54270"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Crosscut/player.log",
+    "bytes": 9047,
+    "sha256": "7945a117d424ef3f88631b7b1a680a8791aa1946ddf31fd4ac3a13bd613b375b"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Crosscut/report.json",
+    "bytes": 14481,
+    "sha256": "b331525987a1db780cf4ea3e00cf37b2cdef63116210a210792f708e40083f89"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Discharge/player.log",
+    "bytes": 9043,
+    "sha256": "aa85d0c74372b8f6f409246b0c873158264c79e1f73746f325851d2c176c6fd2"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Discharge/report.json",
+    "bytes": 14819,
+    "sha256": "e7ce3fbf1c94ff3d0b3917f21fec342bebb60da16d5a0c220effed3ea0e19e68"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Echo/player.log",
+    "bytes": 9058,
+    "sha256": "1ea600b9fae0c5967d8cc6fbdc883578a74512cf9974ff38be52ecce6c847f10"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Echo/report.json",
+    "bytes": 14789,
+    "sha256": "7ac612a8fbdf4521ab0f34b9d720b6ad9b24c6c4bd4e34f5c741d454b9f7f575"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Flurry/player.log",
+    "bytes": 9019,
+    "sha256": "a6ba23c528c2d15556bfc1969530692a09046c3583f7c465627f839840b4622f"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Flurry/report.json",
+    "bytes": 14606,
+    "sha256": "bc3b76d82640e8201a93b7b7a85fd1ce762a6128ec66b39744e888a3388edc83"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Focused/player.log",
+    "bytes": 9033,
+    "sha256": "1f75301491dd291a9b128ede9e4929eddd85c90ab82bbd2ee5c5341d13654cae"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Focused/report.json",
+    "bytes": 14746,
+    "sha256": "f7fb992ac140db9278bc511c143556c393bec3adbf61fe4384abe8feac83b9ff"
+  },
+  {
+    "file": "work-regression-01/variety-aug-FollowThrough/player.log",
+    "bytes": 9060,
+    "sha256": "3b5b29e1a76621bf4e94e390fda55fddee2cee103f9b477f41a7c423f132b1b2"
+  },
+  {
+    "file": "work-regression-01/variety-aug-FollowThrough/report.json",
+    "bytes": 14773,
+    "sha256": "74ef9f0ea3b3677c39716c890e832edb3821aa33dd22e88faac2e7d6105df09a"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Groundbreaker/player.log",
+    "bytes": 9052,
+    "sha256": "dd672e2042007032d5dca259949c6c4160dda1069db0cea069c19ee07ac4d91b"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Groundbreaker/report.json",
+    "bytes": 14549,
+    "sha256": "d7856e49ea17acab61147cfe9f250a5b0171ef587ef80fb32498546f2c9d7829"
+  },
+  {
+    "file": "work-regression-01/variety-aug-HookedEdge/player.log",
+    "bytes": 9057,
+    "sha256": "0d6a9e64c0e8ee357c43e59d8308581df9deb82b25284d8086e22d0c25aa4adb"
+  },
+  {
+    "file": "work-regression-01/variety-aug-HookedEdge/report.json",
+    "bytes": 14482,
+    "sha256": "88396605bb67282aaced96d74d8ee84c0919426d8e5608dd517b0a086677fd12"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Livewire/player.log",
+    "bytes": 9391,
+    "sha256": "94a5b439ae61ec4bacd94208e1856aa880a785b94841bbe80a52111860ff1cad"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Livewire/report.json",
+    "bytes": 15269,
+    "sha256": "be999fa20b82897f94d6be5c37ccceb439a3a427350d3554c9f6558812b6e2ff"
+  },
+  {
+    "file": "work-regression-01/variety-aug-PalmDrive/player.log",
+    "bytes": 9008,
+    "sha256": "01ff4dee554ba52f3102fdd66a911624dcb155805fdc008aed3ff1d95e3abff3"
+  },
+  {
+    "file": "work-regression-01/variety-aug-PalmDrive/report.json",
+    "bytes": 14622,
+    "sha256": "8caafaf753a1653d4274a6ac43583e3e603b9a1b8e94c8b23c4373fcf597a209"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Piledriver/player.log",
+    "bytes": 9067,
+    "sha256": "d5c4070e4d4aad9bcdcacfcca7667de0b9180696359ea7a6898709b243a00859"
+  },
+  {
+    "file": "work-regression-01/variety-aug-Piledriver/report.json",
+    "bytes": 14528,
+    "sha256": "96bbcebb0d5c99fc276977a202de3c4e5837f5fef01bd0ce7ae09fd15185d308"
+  },
+  {
+    "file": "work-regression-01/variety-aug-SplitPayload/player.log",
+    "bytes": 9012,
+    "sha256": "c47b29a0768b44c39b6ff1a10ec720f5aa0b23d7765ce82f53834389688524c3"
+  },
+  {
+    "file": "work-regression-01/variety-aug-SplitPayload/report.json",
+    "bytes": 14617,
+    "sha256": "ccde43c9d3578291dcaa710d4ea7456c3812349c6621fcb21732f9033daed25e"
+  },
+  {
+    "file": "work-regression-01/variety-ballet/player.log",
+    "bytes": 11315,
+    "sha256": "3229459845e8926463d3d1ef5cdad3c02c526c8a37c182cef82bc1ba428f4501"
+  },
+  {
+    "file": "work-regression-01/variety-ballet/report.json",
+    "bytes": 19168,
+    "sha256": "4a692f71d2b5ff00f040f374966046f642b4cd61beb1cffc5e5dcebba202064b"
+  },
+  {
+    "file": "work-regression-01/variety-close/player.log",
+    "bytes": 10563,
+    "sha256": "e33bad9fcc87d28bd1b60410e2587ecdc4a6c62da7cddaef0f612a2d057df9b4"
+  },
+  {
+    "file": "work-regression-01/variety-close/report.json",
+    "bytes": 17713,
+    "sha256": "a0cad5bef946a38e264b51640bdfb7effa9b4bbd531c6a637bf497c0f29e265f"
+  },
+  {
+    "file": "work-regression-01/variety-compare-fists-paired/player.log",
+    "bytes": 9328,
+    "sha256": "f69d89d1de88b66e99eff37db9308ea09a574e64f31b3a67ad1a17afdd2de306"
+  },
+  {
+    "file": "work-regression-01/variety-compare-fists-paired/report.json",
+    "bytes": 15224,
+    "sha256": "38e5409d0791ce0d387de1e64149aee095054450b19e760ec285f5a4b98059de"
+  },
+  {
+    "file": "work-regression-01/variety-compare-fists-same/player.log",
+    "bytes": 9342,
+    "sha256": "bd48b1267b12a8c5804523a184b3c5cc9e2a9b1af2eeef40ae6c9aa528494484"
+  },
+  {
+    "file": "work-regression-01/variety-compare-fists-same/report.json",
+    "bytes": 15247,
+    "sha256": "bd7e1cd2ff1cfbddb7434e6c583128a185736dc8ca7b66f60ea6684ff70616e3"
+  },
+  {
+    "file": "work-regression-01/variety-compare-fists-separate/player.log",
+    "bytes": 9383,
+    "sha256": "608c1dccab8101d00de83da786fa32a3dc9f537b5721a7d5b1b1e5216ae5fb81"
+  },
+  {
+    "file": "work-regression-01/variety-compare-fists-separate/report.json",
+    "bytes": 15234,
+    "sha256": "054d2c9eb4029806cc55173116068bebf3b19ec4a7d668f488a23272d3d1126a"
+  },
+  {
+    "file": "work-regression-01/variety-compare-fists-shared/player.log",
+    "bytes": 8618,
+    "sha256": "e01fbe0b6fa56cfd0fb16228e193b9df7c30f99da93117c8f4391c0a41c5c3ae"
+  },
+  {
+    "file": "work-regression-01/variety-compare-fists-shared/report.json",
+    "bytes": 13752,
+    "sha256": "3fbd182dccf301d74c603d9f1c1e5e53fac89e380baa872dbb88c3d4cd273183"
+  },
+  {
+    "file": "work-regression-01/variety-compare-fists-single/player.log",
+    "bytes": 9320,
+    "sha256": "8c41727644d938601ddc6ffbcacf95e94806b20000399f86baf2e77d83601b1d"
+  },
+  {
+    "file": "work-regression-01/variety-compare-fists-single/report.json",
+    "bytes": 15225,
+    "sha256": "0b6e1f7ccaf0007b9e6733a639ebb83e1ccceda8ad63ad2704b585148de83e5d"
+  },
+  {
+    "file": "work-regression-01/variety-compare-guns-2h/player.log",
+    "bytes": 8996,
+    "sha256": "36b00224395f6f4ba29ebc50c7dba51cd41bc03436d918e748cd0aa592d64689"
+  },
+  {
+    "file": "work-regression-01/variety-compare-guns-2h/report.json",
+    "bytes": 14430,
+    "sha256": "0f078af60f767530fcae54487746681d70b7c838fb03842c91224d67950e57db"
+  },
+  {
+    "file": "work-regression-01/variety-compare-guns-paired/player.log",
+    "bytes": 9355,
+    "sha256": "d6c769cd4665308cb840afceb46a14f839d9b63ea489f5b282910ab54b3d706c"
+  },
+  {
+    "file": "work-regression-01/variety-compare-guns-paired/report.json",
+    "bytes": 15161,
+    "sha256": "7993aa17499cac3464dc7c0e6cec94fc9eac10e2aee872a2a0d31c33a2d6a816"
+  },
+  {
+    "file": "work-regression-01/variety-compare-guns-same/player.log",
+    "bytes": 9365,
+    "sha256": "2deaf662d4edc4baf950ff19505b9a61777a2732a2e65d4cc007de306f90b214"
+  },
+  {
+    "file": "work-regression-01/variety-compare-guns-same/report.json",
+    "bytes": 15171,
+    "sha256": "6bff72bed8684b6d7474e7ab5d81d843ba1b2d6bde48ff652fc89135c46acfeb"
+  },
+  {
+    "file": "work-regression-01/variety-compare-guns-separate/player.log",
+    "bytes": 9374,
+    "sha256": "ba3d9c14d5adfcf4b975f95cd9b20c9b52c22c818233ba592878721b2b4a9593"
+  },
+  {
+    "file": "work-regression-01/variety-compare-guns-separate/report.json",
+    "bytes": 15171,
+    "sha256": "bed56a880d97381e9d9b2189c5e545859ba4860428538e60d0c0a51704b55187"
+  },
+  {
+    "file": "work-regression-01/variety-compare-guns-single/player.log",
+    "bytes": 9347,
+    "sha256": "40d245cf6b041b94e25f519a03b11728961d1d5eeb0f59e2719c98b32463d4fc"
+  },
+  {
+    "file": "work-regression-01/variety-compare-guns-single/report.json",
+    "bytes": 15153,
+    "sha256": "f8b7ed9a1d791d9d347c4fe9da0c7ebb75aca87fc05efb07ac369495d1dacf1a"
+  },
+  {
+    "file": "work-regression-01/variety-compare-hammer-2h/player.log",
+    "bytes": 9014,
+    "sha256": "cb9f8b9bf00175d9901a1bdecde89e1d8a8d9674f8ce9d820729a57b76018848"
+  },
+  {
+    "file": "work-regression-01/variety-compare-hammer-2h/report.json",
+    "bytes": 14385,
+    "sha256": "4481d61bd788050afb07209024f701a59f9e3534dae7a7d05b8bdf628494fd75"
+  },
+  {
+    "file": "work-regression-01/variety-compare-hammer-paired/player.log",
+    "bytes": 9386,
+    "sha256": "ad3213ad5a9ff1951917ed4882c994af2decb501cf598a29a97f7aea4195d26b"
+  },
+  {
+    "file": "work-regression-01/variety-compare-hammer-paired/report.json",
+    "bytes": 15183,
+    "sha256": "791852c1edca542eca10f529e5a7b82a3d86b709fb6feec9725b0012a4068b6e"
+  },
+  {
+    "file": "work-regression-01/variety-compare-hammer-same/player.log",
+    "bytes": 9383,
+    "sha256": "0455d53fa436d92df64e52b26fdf32dccaf6c27f9ae1692edbbab84a687004f9"
+  },
+  {
+    "file": "work-regression-01/variety-compare-hammer-same/report.json",
+    "bytes": 15198,
+    "sha256": "f59fe0e88bbab1cb916dbd2d0564f298cbbf41da54b81a8a7ee5e6d926364602"
+  },
+  {
+    "file": "work-regression-01/variety-compare-hammer-separate/player.log",
+    "bytes": 9411,
+    "sha256": "06af15ffe7dc2d4c52b21ba12f07af055bce7ccd7e575f75eba6eacd9b18a38a"
+  },
+  {
+    "file": "work-regression-01/variety-compare-hammer-separate/report.json",
+    "bytes": 15172,
+    "sha256": "8edc9d0e9762da581a25273f2350f49a200d287170a3fc20ae8a42f69e927bc4"
+  },
+  {
+    "file": "work-regression-01/variety-compare-hammer-single/player.log",
+    "bytes": 9366,
+    "sha256": "1167474112e789a663388dabce3556b1417f04a0b1146add6ac140c2411ae29b"
+  },
+  {
+    "file": "work-regression-01/variety-compare-hammer-single/report.json",
+    "bytes": 15181,
+    "sha256": "ae9a3976b4c1a6f201ad97a63ead43254b122dc336ecdebf80e8941d3f280df8"
+  },
+  {
+    "file": "work-regression-01/variety-compare-sword-2h/player.log",
+    "bytes": 9023,
+    "sha256": "ebdec73d8fe5ade17bf5e4f846fbe3b314542f7285b7c10108e17f624ebcbd7f"
+  },
+  {
+    "file": "work-regression-01/variety-compare-sword-2h/report.json",
+    "bytes": 14421,
+    "sha256": "991de5f64dcfc76719d789787ec51fac5011f28c957447c2586a7703e134bb3b"
+  },
+  {
+    "file": "work-regression-01/variety-compare-sword-paired/player.log",
+    "bytes": 9357,
+    "sha256": "5edca77ff2d31cf0b4eb0895dbcd83256cb7430fcbb7531689e4d6cdb3e18745"
+  },
+  {
+    "file": "work-regression-01/variety-compare-sword-paired/report.json",
+    "bytes": 15154,
+    "sha256": "465ac2d724f3e9b009668251224a908ed74321dec7af6640f21c014ddb296267"
+  },
+  {
+    "file": "work-regression-01/variety-compare-sword-same/player.log",
+    "bytes": 9368,
+    "sha256": "21cae3bf5052fdc60100e16a570f7dc72f10e4e87e28394c4a0928403a711450"
+  },
+  {
+    "file": "work-regression-01/variety-compare-sword-same/report.json",
+    "bytes": 15165,
+    "sha256": "c008e3c319b7b836d662c5807bda555d5342d095325e1e10ec2a6407fe569efe"
+  },
+  {
+    "file": "work-regression-01/variety-compare-sword-separate/player.log",
+    "bytes": 9428,
+    "sha256": "3b26858bb614c6abbd3e765836b92db3650df17ed4096f18679caa5cb41d977c"
+  },
+  {
+    "file": "work-regression-01/variety-compare-sword-separate/report.json",
+    "bytes": 15234,
+    "sha256": "7b859974f3e527876ccf24436e8f1bf57dafed5c2e2a707bdc81bf29cf813f73"
+  },
+  {
+    "file": "work-regression-01/variety-compare-sword-single/player.log",
+    "bytes": 9343,
+    "sha256": "f8e51a9aa8430de8e97af792baf21ddb82112cdd4e184be043b90117dd05fdb2"
+  },
+  {
+    "file": "work-regression-01/variety-compare-sword-single/report.json",
+    "bytes": 15140,
+    "sha256": "3718a6c13cf749896f999ffe818a65a0b06af581fca770e8c6ae9ac0875f498e"
+  },
+  {
+    "file": "work-regression-01/variety-cutcarry/player.log",
+    "bytes": 10572,
+    "sha256": "427876b0233fa76afcc1d2ea5867af5a073d2515a26261de2fd9ce35eff50e69"
+  },
+  {
+    "file": "work-regression-01/variety-cutcarry/report.json",
+    "bytes": 17713,
+    "sha256": "abfa0666667ba273b55dcf1a5f5e636cff9cafc90c26d74af8f397f17ed578b9"
+  },
+  {
+    "file": "work-regression-01/variety-freight/player.log",
+    "bytes": 11579,
+    "sha256": "e7212edb4f9dc7b4090de47e21c919ef82dc31bb76abc917a27f129097b1be02"
+  },
+  {
+    "file": "work-regression-01/variety-freight/report.json",
+    "bytes": 19908,
+    "sha256": "1dd5890d8d2b195e1ebb3a529ab89bb8e2b7b05424d4f6520d27017f6087bedd"
+  },
+  {
+    "file": "work-regression-01/variety-freight-piledriver/player.log",
+    "bytes": 11564,
+    "sha256": "1cd76aabc1c1e0f3af17018ef234398d8dfcbb0889fa4a8b05d5d6cc3ff6e62f"
+  },
+  {
+    "file": "work-regression-01/variety-freight-piledriver/report.json",
+    "bytes": 19875,
+    "sha256": "88559d83261d2e9cd2cd97171aaca378fdd06e257bddad0d09003b6169a7a41d"
+  },
+  {
+    "file": "work-regression-01/variety-funnel/player.log",
+    "bytes": 11347,
+    "sha256": "34572b3fdc64a97ab55b0a1fe771c28782cf41630b80f568e6aa10791bd6015a"
+  },
+  {
+    "file": "work-regression-01/variety-funnel/report.json",
+    "bytes": 19650,
+    "sha256": "c471e9f203259282964951ab7f876dc34c81b952b07770f998c991b6bb969671"
+  },
+  {
+    "file": "work-regression-01/variety-funnel-breach/player.log",
+    "bytes": 11349,
+    "sha256": "26388642f6b9ee07b938a146eca46eda8e6d747eaa9aac2153e33d6fb2884c1d"
+  },
+  {
+    "file": "work-regression-01/variety-funnel-breach/report.json",
+    "bytes": 19652,
+    "sha256": "dd2ae02e6fefdb7ac768ad36385ebf5937d7f165b23f80de55338250cb4f5c36"
+  },
+  {
+    "file": "work-regression-01/variety-pinball/player.log",
+    "bytes": 9859,
+    "sha256": "5f26d0a8eb39d3b5ba1fac80fedebd126b6a635fed5e63c2f3401515c77d957a"
+  },
+  {
+    "file": "work-regression-01/variety-pinball/report.json",
+    "bytes": 16535,
+    "sha256": "650b314d1d7bff741cc85e3ef3305aee5fe79d2827fd72523f5a18e7c77f5f43"
+  },
+  {
+    "file": "work-regression-01/variety-pinball-separated/player.log",
+    "bytes": 9834,
+    "sha256": "48e666fcd3b4caa9f6f864d3bf252f57aa57148c88942794893cd5b9096c9f9f"
+  },
+  {
+    "file": "work-regression-01/variety-pinball-separated/report.json",
+    "bytes": 16492,
+    "sha256": "63f3cee1d6a8ed7cff182927a78eb77896dd0f52566f1f6a81529c35fa512151"
+  },
+  {
+    "file": "work-regression-01/variety-shared-conductor/player.log",
+    "bytes": 11409,
+    "sha256": "8c68faa97d8b6f06e5e65fb7c7069860676db155a557985415e9c34df803a83c"
+  },
+  {
+    "file": "work-regression-01/variety-shared-conductor/report.json",
+    "bytes": 19775,
+    "sha256": "19d843fdca95f4bf95c8466faea54cff8ac62458c19751d0149f94e8f3fd77d2"
+  },
+  {
+    "file": "work-regression-01/variety-shared-freight/player.log",
+    "bytes": 11021,
+    "sha256": "9c13739cafe1cb0befd42c03a5dc1e00354b9156196dd6cf582ed69110765a06"
+  },
+  {
+    "file": "work-regression-01/variety-shared-freight/report.json",
+    "bytes": 18817,
+    "sha256": "891753bbf240fb1b38c4d46fae6cc3765e21088d37f3bbdcca4ec07ce4062492"
+  },
+  {
+    "file": "work-regression-01/variety-shared-pressure/player.log",
+    "bytes": 10877,
+    "sha256": "75bfb51baed8e09d2f63b1c88996dbaba9ac588b3de7faa57d982979cd940bbb"
+  },
+  {
+    "file": "work-regression-01/variety-shared-pressure/report.json",
+    "bytes": 18750,
+    "sha256": "9beefbf5a749e4502062a0d695f2f4297d0eec791e6dbd550a764a0da6e36105"
+  },
+  {
+    "file": "work-regression-01/variety-shared-sustain/player.log",
+    "bytes": 11750,
+    "sha256": "e561d50c81fc9b7349e3839034332d1f748abf832417e0a29a3305b0a9c166e9"
+  },
+  {
+    "file": "work-regression-01/variety-shared-sustain/report.json",
+    "bytes": 20254,
+    "sha256": "f2c39714c76cf408a9d8970d6320626905cb3c89ae347278271a8eb2cb1458fa"
+  },
+  {
+    "file": "work-reroll-baseline/projected-1741-0/player.log",
+    "bytes": 9688,
+    "sha256": "792ef360631ffc29c795f6f96d4976ac9a349ab9bc94da3ef6b6ae141df18195"
+  },
+  {
+    "file": "work-reroll-baseline/projected-1741-0/report.json",
+    "bytes": 12071,
+    "sha256": "cdc00648d4ffb8d5bf60b45ced1f671a0919515da8f4a24a9abc6a11c3f675f9"
+  },
+  {
+    "file": "work-reroll-baseline/projected-1741-1/player.log",
+    "bytes": 9688,
+    "sha256": "570b450ec86a05890e22e24b506846093151d13c06ec5676d49199f3ae9143b3"
+  },
+  {
+    "file": "work-reroll-baseline/projected-1741-1/report.json",
+    "bytes": 12071,
+    "sha256": "cdc00648d4ffb8d5bf60b45ced1f671a0919515da8f4a24a9abc6a11c3f675f9"
+  },
+  {
+    "file": "work-reroll-baseline/projected-4319-0/player.log",
+    "bytes": 9318,
+    "sha256": "f4c04a7fea0d5ec0b636cb11deb079d7ec05dad50652400539f72486eec0b23c"
+  },
+  {
+    "file": "work-reroll-baseline/projected-4319-0/report.json",
+    "bytes": 11003,
+    "sha256": "f1fd970300cb124170f640f8f406e1b28fc6702eade8a8e0e6d1c70f927db861"
+  },
+  {
+    "file": "work-reroll-baseline/projected-4319-1/player.log",
+    "bytes": 9318,
+    "sha256": "942987707c02d8494935938a41b298cda7631aea88eec3827ff34b00c52ce5fc"
+  },
+  {
+    "file": "work-reroll-baseline/projected-4319-1/report.json",
+    "bytes": 11003,
+    "sha256": "f1fd970300cb124170f640f8f406e1b28fc6702eade8a8e0e6d1c70f927db861"
+  },
+  {
+    "file": "work-reroll-baseline/results.json",
+    "bytes": 2892,
+    "sha256": "c122249837dde8ea9a77af22086ec4066f67aca392e16015007340b360582c99"
+  },
+  {
+    "file": "work-reroll-baseline/scripted-1741-0/player.log",
+    "bytes": 9319,
+    "sha256": "3cf3ab32c56d7c630c290e05384e1abb80be79bfc52847416ffe2866842ab670"
+  },
+  {
+    "file": "work-reroll-baseline/scripted-1741-0/report.json",
+    "bytes": 11595,
+    "sha256": "3ff2a0e4df056949945176f5f92e6d6b1a1fe4c2778acf8085d62ba6dcda14d9"
+  },
+  {
+    "file": "work-reroll-baseline/scripted-1741-1/player.log",
+    "bytes": 9319,
+    "sha256": "c8704f2fd5fcb67526cb5cc5fd66abbd3bcd585b86ff75a8832b6c2cdfdc3c17"
+  },
+  {
+    "file": "work-reroll-baseline/scripted-1741-1/report.json",
+    "bytes": 11595,
+    "sha256": "3ff2a0e4df056949945176f5f92e6d6b1a1fe4c2778acf8085d62ba6dcda14d9"
+  },
+  {
+    "file": "work-reroll-baseline/scripted-4319-0/player.log",
+    "bytes": 9592,
+    "sha256": "d62055b1e8dbf0c86d6da761131eec9b9e251fed7e1f11f7a56f7d747fff15ed"
+  },
+  {
+    "file": "work-reroll-baseline/scripted-4319-0/report.json",
+    "bytes": 11761,
+    "sha256": "b6128419d3e82879140c3df6c5ae08341e158b423d9dedf4b04a059aebe339a2"
+  },
+  {
+    "file": "work-reroll-baseline/scripted-4319-1/player.log",
+    "bytes": 9592,
+    "sha256": "d124aa4a7cf9e43205e930292286e01718deff5c50a5f7d13e544ef89d6fc4e2"
+  },
+  {
+    "file": "work-reroll-baseline/scripted-4319-1/report.json",
+    "bytes": 11761,
+    "sha256": "b6128419d3e82879140c3df6c5ae08341e158b423d9dedf4b04a059aebe339a2"
+  },
+  {
+    "file": "work-tap-01/gun-4319-district2/player.log",
+    "bytes": 1597,
+    "sha256": "ac60467a23192efdbd42c95c6bedd2436dca3a238a713fcb1491f71888373da4"
+  },
+  {
+    "file": "work-tap-01/gun-4319-district2/report.json",
+    "bytes": 88109,
+    "sha256": "ac9f811fc7cec4dcf724ddee07f919fe586546a1f3e8e4da674749dd07d66057"
+  },
+  {
+    "file": "work-tap-01/pinball-1741-district2/player.log",
+    "bytes": 1613,
+    "sha256": "2851c0f9e21b7454c5ba40d8efc145e564ce1d3510f62a4450a9b3be0c4f3e80"
+  },
+  {
+    "file": "work-tap-01/pinball-1741-district2/report.json",
+    "bytes": 100751,
+    "sha256": "cb42b57688c9d3b33eab0fff874ae8a23b1eeef2d613ae2e4b6ddec11a394324"
+  },
+  {
+    "file": "work-tap-02/gun-4319-district2/player.log",
+    "bytes": 2053,
+    "sha256": "6341b0cae5ef24d8a80cad19e395d9902aa401b9e093450e98f84d4f0ca0ff92"
+  },
+  {
+    "file": "work-tap-02/gun-4319-district2/report.json",
+    "bytes": 176068,
+    "sha256": "823838987c6eeba79f5a6c5483e4c529552c8a493e1bf86727a3fe2ecb0b7d1b"
+  },
+  {
+    "file": "work-tap-02/pinball-1741-district2/player.log",
+    "bytes": 2077,
+    "sha256": "a0c082db0612efcba52346bd86eb0d5c65d294eb2c26e52267e05e539c2006bb"
+  },
+  {
+    "file": "work-tap-02/pinball-1741-district2/report.json",
+    "bytes": 202143,
+    "sha256": "132d8bf54ab6135b6f9d58883e0c24f3a154d83af34cd58a88564889053393ec"
+  },
+  {
+    "file": "work-tap-02/pinball-4319-district2/player.log",
+    "bytes": 2077,
+    "sha256": "704a5303d1103e724fe6c511731da02345d8942f5d913c41baed8c3524fff246"
+  },
+  {
+    "file": "work-tap-02/pinball-4319-district2/report.json",
+    "bytes": 179954,
+    "sha256": "e0c7c5bdc86d0f956e914b9aa03f7a63c674b7fa908328765d0350a8c84de631"
+  },
+  {
+    "file": "work-tap-02/results.json",
+    "bytes": 3442,
+    "sha256": "598401559f6dc2a91854f0b2c05829e8bd0b9e09232505812884b48ce91e492f"
+  },
+  {
+    "file": "work-tap-02/sever-4319-district2/player.log",
+    "bytes": 2070,
+    "sha256": "5fd7fc9ccea9b03a0ef3f81929921f33bbf3dfa2df827c727d9aa5c9f8d7d766"
+  },
+  {
+    "file": "work-tap-02/sever-4319-district2/report.json",
+    "bytes": 197397,
+    "sha256": "4324c362799518064e799e753f700ab122bd423b21e03fdfefee7755a268af5f"
+  },
+  {
+    "file": "work-tap-02/siphon-1741-district2/player.log",
+    "bytes": 2071,
+    "sha256": "07b8737782d0e28868e9b406312de8821003edcf4933da36611001a01118e272"
+  },
+  {
+    "file": "work-tap-02/siphon-1741-district2/report.json",
+    "bytes": 176401,
+    "sha256": "128f6edf14497d7a3e1b475ada7e5fc051dfca0e17d2081eee0b8b1056d4c658"
+  },
+  {
+    "file": "work-tap-02/siphon-4319-district2/player.log",
+    "bytes": 2071,
+    "sha256": "422850906fd7ba44e27731b78e871eef160ee6125905ea3f962f40508c541c33"
+  },
+  {
+    "file": "work-tap-02/siphon-4319-district2/report.json",
+    "bytes": 180511,
+    "sha256": "a44df600daf46622b88f72108801ed0567cb40a7fdd4fac56a2f40fab0dda1b4"
+  }
+]

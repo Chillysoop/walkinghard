@@ -22,6 +22,8 @@ Floodworks is now a selectable alternative to Bell Foundry after Cinderworks. It
 
 Next expansion decisions should follow the district comparisons: address demonstrated difficulty or event-value differences before adding district-exclusive items. A small associated item set, further encounter interactions, and campaign consequences remain proposals. See [v0.14 evidence and recommendations](QA/floodworks-district/verification.md).
 
+v0.14.1 completes the reward/counterplay review. The automated Cargo buyer now considers affordable lots; the reroll survival gate uses its existing coherent draft policy. Controlled results recommend an affordable-copy fallback and replacing Tether with Force Push in the Deadeye practice kit, while retaining rifle 42 and Tap 8%. These player-facing recommendations await approval. [Comparison results and limits](QA/floodworks-balance/verification.md) include 100 fixed encounters, 48 saved-state continuations and 12,000 Cargo samples. A small Floodworks item set remains the following content step.
+
 ### First encounter slice: v0.10 (implemented)
 
 The first slice implemented these three encounters, one per district. Expand to six after they prove distinct in play:
