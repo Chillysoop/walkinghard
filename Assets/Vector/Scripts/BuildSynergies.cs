@@ -73,6 +73,31 @@ namespace VectorGame
             return null;
         }
         public static IEnumerable<LoadoutItem> Equipped(AbilityDeck deck)=>deck.Slots.Where(i=>i!=null).Select(i=>i.def.kind==ItemKind.Basic?deck.WeaponFor(i):i).Concat(deck.Armor).Concat(new[]{deck.Rig,deck.Ultimate}).Where(i=>i!=null).Distinct();
+        // Presentation only. Find also curates rewards; adding explanations must
+        // not silently bias the pool or alter the same-binary draft baseline.
+        public static List<Link> Describe(AbilityDeck deck,ItemDefinition incoming,LoadoutItem displaced=null,LoadoutItem incomingItem=null)
+        {
+            var links=Find(deck,incoming,displaced,incomingItem);if(incoming==null)return links;
+            string Defense(ItemDefinition source,ItemDefinition target)
+            {
+                bool damage=target.profile?.damage>0||target.ability?.damage>0;
+                if(!damage)return null;
+                if(source.id=="DrainBrand")return "Mark foes -> follow-up damage heals you.";
+                if(source.id=="siphonblade")return "Cuts mark foes -> follow-up damage heals you.";
+                if(source.id=="reclaimer")return "Damage heals you; stronger below half health.";
+                return null;
+            }
+            var defensive=new List<Link>();
+            foreach(var partner in Equipped(deck))
+            {
+                if(partner==displaced||partner.def==incoming)continue;
+                if((LoadoutCatalog.IsArmor(incoming.kind)||incoming.kind==ItemKind.Rig||incoming.kind==ItemKind.Ultimate)&&partner.def.kind==incoming.kind)continue;
+                if(incoming.kind==ItemKind.Weapon&&partner.def.kind==ItemKind.Weapon&&(incoming.hands==2||partner.def.hands==2))continue;
+                string text=Defense(incoming,partner.def)??Defense(partner.def,incoming);if(text==null)continue;
+                defensive.Add(new Link{partner=partner,key="siphon",text=text});
+            }
+            return defensive.Concat(links.Where(l=>!defensive.Any(d=>d.partner==l.partner))).ToList();
+        }
         public static List<Link> Find(AbilityDeck deck,ItemDefinition incoming,LoadoutItem displaced=null,LoadoutItem incomingItem=null)
         {
             var result=new List<Link>();if(incoming==null)return result;

@@ -1,6 +1,14 @@
 # Walking Hard — build-variety contract
 
-Revision 39, November 28, 2026. Includes the first three v0.10 encounter formations alongside the constellation, progression and combo systems. Historical implementation sections remain below. Numerical values are balance hypotheses, not a claim of equal build strength. Encounter evidence is in QA/encounter-formations/verification.md; earlier measurements remain in their versioned QA reports.
+Revision 40, November 28, 2026. Includes defensive crossover clarity alongside the constellation, progression and combo systems. Historical implementation sections remain below. Numerical values are balance hypotheses, not a claim of equal build strength. Encounter evidence is in QA/encounter-formations/verification.md; earlier measurements remain in their versioned QA reports.
+
+## Defensive crossover clarity (0.11.2)
+
+Existing checkpoint comparisons lead with up to two distinct setup/payoff explanations and name an equipped partner. Drain Brand and Siphon Blade explain that subsequent damage to marked enemies heals; Reclaimer explains damage-based healing and its below-half-health bonus. Barrier, control and other existing relationships use the same position. An explicit drop uses the projected equipment, so a removed partner is not claimed. Details remain scrollable; no new panel, color system or automatic player reordering is introduced.
+
+These additional explanations are presentation-only. The original synergy lookup still governs reward curation, preserving current reward rules and rarity odds. Damage, healing caps, barriers and enemy pressure are unchanged.
+
+The automated drafter adds bounded estimates for sustain, barriers and control based on equipped actions and compatible triggers. It discounts target coverage/overkill, shares the normal healing budget across paired attacks, does not sum duplicate mark rates, and gives defensive stacking diminishing returns. These are simulation heuristics, not displayed combat predictions or optimal-play claims. Archetype preferences remain. `-originalDefenseDraft` preserves the preceding evaluator for same-binary comparisons; it is independent of `-originalBladeDraft`.
 
 ## Blade sequence clarity (0.11.1)
 
