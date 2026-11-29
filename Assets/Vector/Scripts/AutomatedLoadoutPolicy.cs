@@ -8,6 +8,8 @@ namespace VectorGame
     // Every candidate uses the same receive/fusion/move rules as the tablet preview.
     internal static class AutomatedLoadoutPolicy
     {
+        // Test-only same-binary baseline, preserving the v0.11 projected policy.
+        internal static bool OriginalBlades=Environment.GetCommandLineArgs().Contains("-originalBladeDraft");
         internal static bool Committed(string style)=>style.StartsWith("committed:",StringComparison.Ordinal);
         static string Preference(string style)=>Committed(style)?style.Substring(10):style;
         internal static bool Allowed(AbilityDeck deck,string style)
@@ -54,10 +56,13 @@ namespace VectorGame
             if(d.profile?.style==WeaponStyle.Rifle)coverage=1+.5f*Math.Min(3,item.rank);
             if(d.profile?.style==WeaponStyle.Pistol)coverage=1+.5f*Math.Min(2,item.rank-1);
             if(d.profile?.style==WeaponStyle.Impact&&item.rank>=3)coverage=2.3f;
+            if(!OriginalBlades&&(d.id=="CrescentDraw"||d.id=="PetalFlurry"||d.id=="RazorFan"))coverage=2.4f;
             float utility=d.id=="GravityWell"||d.id=="VectorTether"?20:d.id=="Counterguard"?30:d.id=="DrainBrand"?30:d.id=="MassDriver"||d.id=="hammer"||d.id=="breachhammer"?18:d.id=="ConductiveBrand"?3:0;
             if(d.profile?.style==WeaponStyle.Kinetic&&item.rank>=2)coverage*=1.4f;
             if(d.id=="RepulsorGuard")utility=25; if(d.id=="lastbastion")utility=45; if(d.id=="VectorSling")utility=18; if(d.id=="StormLash")utility=5;
             if(item.augment!=null)utility+=4;
+            // Flurry/cutting-wave damage already represents ALL beats; never multiply it again.
+            if(!OriginalBlades&&d.id=="windkatana")utility+=8*1.5f*LoadoutCatalog.EffectScale(item)/power;
             return (c.damage*coverage+utility*power)*Affinity(d,style);
         }
         public static float Score(AbilityDeck deck,string style)
@@ -82,6 +87,13 @@ namespace VectorGame
                 }
                 value+=contribution;seconds+=duration;
             }
+            if(!OriginalBlades&&deck.Rig?.def.id=="bladedancer")
+            {
+                var plan=BladeSequencePlan.Read(deck);
+                // Two realistic nearby contacts per payoff, conditional on landed blade turns.
+                float turns=deck.Slots.Count(i=>i!=null)-(Enumerable.Range(0,5).Any(i=>deck.PairAfter(i)>=0)?1:0);
+                value+=plan.PayoffsPerTurn*turns*deck.Rig.def.effect.Power(deck.Rig.rank)*2;
+            }
             float score=value/Math.Max(.4f,seconds)*deck.Damage*deck.Speed;
             // Filling a utility slot matters beyond immediate damage throughput.
             // Duplicate damage cards remain legal but do not replace build identity.
@@ -98,6 +110,7 @@ namespace VectorGame
                 foreach(var link in BuildSynergies.Find(deck,item.def,incomingItem:item))
                 {
                     if(Array.IndexOf(equipped,item)>=Array.IndexOf(equipped,link.partner)||link.text.StartsWith("Needs"))continue;
+                    if(!OriginalBlades&&(item.def.id=="bladedancer"||link.partner.def.id=="bladedancer"))continue; // actual cadence counted above
                     if((item.def.id=="relay"||link.partner.def.id=="relay")&&!BuildSynergies.HasConductiveSetup(deck))continue;
                     score+=(link.key=="pierce"||link.key=="mark"?5:2.5f)*Math.Min(ItemRarity.Power[item.rank],ItemRarity.Power[link.partner.rank]);
                 }
@@ -108,7 +121,8 @@ namespace VectorGame
             // rather than seven labels for the same generic damage-maximizing bot.
             if(style=="pinball")score+=(Has("MassDriver","hammer")?18:0)+(Has("faultline")&&Has("MassDriver","hammer","breachhammer")?6:0);
             if(style=="storm")score+=(Has("ArcBolt","tempest")?14:0)+(BuildSynergies.HasConductiveSetup(deck)&&Has("ArcBolt","tempest","relay")?12:0);
-            if(style=="sever")score+=(Has("ReapingCut","sword","greatsword","siphonblade")?12:0)+(Has("GravityWell")?8:0)+(Has("magnet")?6:0);
+            if(style=="sever")score+=((OriginalBlades?Has("ReapingCut","sword","greatsword","siphonblade"):equipped.Any(i=>BladeDancerContent.Blade(i.def)))?12:0)+(Has("GravityWell")?8:0)+(Has("magnet")?6:0);
+            if(style=="sever"&&!OriginalBlades)score+=(equipped.Any(i=>i.def.kind==ItemKind.Weapon&&BladeDancerContent.Blade(i.def))?18:0)+4*Math.Min(2,abilities.Count(i=>BladeDancerContent.Blade(i.def)));
             if(style=="gun")score+=(gun?20:0)+(Has("VectorTether")&&Has("rifle","SuppressiveVolley")?12:0)+(Has("SuppressiveVolley")?8:0);
             if(style=="cutcarry")score+=(deck.Weapons.Any(w=>w?.def.weapon==WeaponKind.Sword)?25:0)+(deck.Weapons.Any(w=>w?.def.weapon==WeaponKind.Hammer)?25:0);
             if(style=="close")score+=(gun&&fist?50:0)+(Has("Counterguard")?8:0);
@@ -205,6 +219,28 @@ namespace VectorGame
                 var positions=Enumerable.Range(0,5).Where(i=>deck.Slots[i]?.def.kind!=ItemKind.Basic).ToArray();for(int i=0;i<skills.Length;i++)deck.Move(skills[i],PlaceKind.Sequence,positions[i]);
             }
             else for(int i=0;i<order.Length;i++)deck.Move(order[i],PlaceKind.Sequence,i);
+            if(!OriginalBlades&&deck.Rig?.def.id=="bladedancer")
+            {
+                var original=deck.Slots.ToArray();float best=Score(deck,style);
+                bool Blade(LoadoutItem i)=>BladeDancerContent.Blade((i.def.kind==ItemKind.Basic?deck.WeaponFor(i):i).def);
+                var grouped=order.Where(i=>!Blade(i)).Concat(order.Where(Blade)).ToArray();
+                void Try(LoadoutItem[] candidate)
+                {
+                    // Copy only permutations of the exact same owned slot entries. Mounts,
+                    // items, RNG and rewards are untouched; locked pairs stay adjacent.
+                    int a=Array.IndexOf(candidate,deck.Basics[0]),b=Array.IndexOf(candidate,deck.Basics[1]);
+                    if(deck.TwoHanded&&b!=a+1)return;
+                    Array.Clear(deck.Slots,0,5);Array.Copy(candidate,deck.Slots,candidate.Length);
+                    float score=Score(deck,style);if(score>best+.01f){best=score;original=deck.Slots.ToArray();}
+                }
+                Try(grouped);
+                if(!deck.TwoHanded&&Blade(deck.Basics[0])&&Blade(deck.Basics[1]))
+                {
+                    var cuts=order.Where(i=>i.def.kind!=ItemKind.Basic&&Blade(i)).ToArray();
+                    if(cuts.Length>0)Try(order.Where(i=>!Blade(i)).Concat(new[]{deck.Basics[0],cuts[0],deck.Basics[1]}).Concat(cuts.Skip(1)).ToArray());
+                }
+                Array.Copy(original,deck.Slots,5);
+            }
         }
     }
 }

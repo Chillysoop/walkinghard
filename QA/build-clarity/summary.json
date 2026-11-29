@@ -1,0 +1,955 @@
+{
+  "comparisonAssembly": "aabb76a162cbbee73c1024566afb817e1f41aad092c23de6eb0aebd17672a216",
+  "bossCases": 72,
+  "bossGroups": [
+    {
+      "rank": 1,
+      "build": "paired-katana",
+      "outcomes": {
+        "Boss defeated": 6
+      },
+      "seconds": 48.130004247029625,
+      "health": 297.8359883626302,
+      "damageTaken": 39.69466733932495,
+      "healing": 35.8040771484375,
+      "direct": 4158.607037862142,
+      "collision": 0.0,
+      "rangeWait": 9.5555898497502,
+      "outOfReachWait": 9.5555898497502,
+      "obstructedWait": 0.0,
+      "arrivalWait": 0.0,
+      "rigDamage": 401.93060811360675
+    },
+    {
+      "rank": 1,
+      "build": "separated-katana",
+      "outcomes": {
+        "Boss defeated": 6
+      },
+      "seconds": 51.35810343424479,
+      "health": 299.5639953613281,
+      "damageTaken": 43.53466796875,
+      "healing": 39.752105712890625,
+      "direct": 4275.32039642334,
+      "collision": 0.0,
+      "rangeWait": 9.311146769672632,
+      "outOfReachWait": 9.311146769672632,
+      "obstructedWait": 0.0,
+      "arrivalWait": 0.0,
+      "rigDamage": 424.31781514485675
+    },
+    {
+      "rank": 1,
+      "build": "greatsword",
+      "outcomes": {
+        "Boss defeated": 6
+      },
+      "seconds": 46.46898587544759,
+      "health": 296.20396423339844,
+      "damageTaken": 37.121333281199135,
+      "healing": 32.32538350423177,
+      "direct": 4103.400067647298,
+      "collision": 0.0,
+      "rangeWait": 9.319478812317053,
+      "outOfReachWait": 9.319478812317053,
+      "obstructedWait": 0.0,
+      "arrivalWait": 0.0,
+      "rigDamage": 348.11730194091797
+    },
+    {
+      "rank": 1,
+      "build": "paired-edge",
+      "outcomes": {
+        "Boss defeated": 6
+      },
+      "seconds": 48.03006108601888,
+      "health": 296.42664591471356,
+      "damageTaken": 45.187999884287514,
+      "healing": 37.33472188313802,
+      "direct": 4132.2266362508135,
+      "collision": 0.0,
+      "rangeWait": 10.188925306002298,
+      "outOfReachWait": 10.188925306002298,
+      "obstructedWait": 0.0,
+      "arrivalWait": 0.0,
+      "rigDamage": 365.58394622802734
+    },
+    {
+      "rank": 3,
+      "build": "paired-katana",
+      "outcomes": {
+        "Boss defeated": 6
+      },
+      "seconds": 34.196872075398765,
+      "health": 308.877192179362,
+      "damageTaken": 16.540133794148762,
+      "healing": 13.685362497965494,
+      "direct": 3057.4826329549155,
+      "collision": 111.9678840637207,
+      "rangeWait": 9.569471528132757,
+      "outOfReachWait": 9.569471528132757,
+      "obstructedWait": 0.0,
+      "arrivalWait": 0.0,
+      "rigDamage": 250.93336868286133
+    },
+    {
+      "rank": 3,
+      "build": "separated-katana",
+      "outcomes": {
+        "Boss defeated": 6
+      },
+      "seconds": 37.91348203023275,
+      "health": 310.0,
+      "damageTaken": 19.616666952768963,
+      "healing": 19.616726239522297,
+      "direct": 3403.6430015563965,
+      "collision": 103.82498423258464,
+      "rangeWait": 9.466691638032595,
+      "outOfReachWait": 9.466691638032595,
+      "obstructedWait": 0.0,
+      "arrivalWait": 0.0,
+      "rigDamage": 284.6568603515625
+    },
+    {
+      "rank": 3,
+      "build": "greatsword",
+      "outcomes": {
+        "Boss defeated": 6
+      },
+      "seconds": 34.169094721476235,
+      "health": 309.38026428222656,
+      "damageTaken": 15.854133447011312,
+      "healing": 13.961769421895346,
+      "direct": 3181.93790435791,
+      "collision": 0.0,
+      "rangeWait": 9.275037674854198,
+      "outOfReachWait": 9.275037674854198,
+      "obstructedWait": 0.0,
+      "arrivalWait": 0.0,
+      "rigDamage": 234.9252904256185
+    },
+    {
+      "rank": 3,
+      "build": "paired-edge",
+      "outcomes": {
+        "Boss defeated": 6
+      },
+      "seconds": 33.216331481933594,
+      "health": 308.27344767252606,
+      "damageTaken": 16.778132756551106,
+      "healing": 14.373624483744303,
+      "direct": 2996.08482615153,
+      "collision": 83.39909744262695,
+      "rangeWait": 10.361149479945501,
+      "outOfReachWait": 10.361149479945501,
+      "obstructedWait": 0.0,
+      "arrivalWait": 0.0,
+      "rigDamage": 223.11221822102866
+    },
+    {
+      "rank": 5,
+      "build": "paired-katana",
+      "outcomes": {
+        "Boss defeated": 6
+      },
+      "seconds": 24.67757288614909,
+      "health": 329.4773356119792,
+      "damageTaken": 6.672000447909038,
+      "healing": 6.149328549702962,
+      "direct": 2187.6224632263184,
+      "collision": 121.59287325541179,
+      "rangeWait": 10.330579668283463,
+      "outOfReachWait": 10.330579668283463,
+      "obstructedWait": 0.0,
+      "arrivalWait": 0.0,
+      "rigDamage": 163.15208435058594
+    },
+    {
+      "rank": 5,
+      "build": "separated-katana",
+      "outcomes": {
+        "Boss defeated": 6
+      },
+      "seconds": 26.33310317993164,
+      "health": 329.4773356119792,
+      "damageTaken": 6.4693337281545,
+      "healing": 5.573329607645671,
+      "direct": 2391.646100997925,
+      "collision": 93.0062443415324,
+      "rangeWait": 10.1111359000206,
+      "outOfReachWait": 10.1111359000206,
+      "obstructedWait": 0.0,
+      "arrivalWait": 0.0,
+      "rigDamage": 150.0556786855062
+    },
+    {
+      "rank": 5,
+      "build": "greatsword",
+      "outcomes": {
+        "Boss defeated": 6
+      },
+      "seconds": 25.933109283447266,
+      "health": 330.0,
+      "damageTaken": 6.3946670691172285,
+      "healing": 6.394659360249837,
+      "direct": 2536.223347345988,
+      "collision": 0.0,
+      "rangeWait": 10.06391845146815,
+      "outOfReachWait": 10.06391845146815,
+      "obstructedWait": 0.0,
+      "arrivalWait": 0.0,
+      "rigDamage": 188.53401883443198
+    },
+    {
+      "rank": 5,
+      "build": "paired-edge",
+      "outcomes": {
+        "Boss defeated": 6
+      },
+      "seconds": 23.99424997965495,
+      "health": 329.3173319498698,
+      "damageTaken": 7.082667072614034,
+      "healing": 6.213326136271159,
+      "direct": 2250.595303853353,
+      "collision": 78.46052265167236,
+      "rangeWait": 10.111135055621466,
+      "outOfReachWait": 10.111135055621466,
+      "obstructedWait": 0.0,
+      "arrivalWait": 0.0,
+      "rigDamage": 131.52334340413412
+    }
+  ],
+  "journeys": [
+    {
+      "pool": "legacy",
+      "seed": 1741,
+      "result": "Complete",
+      "wave": 21,
+      "health": 315.41998291015625,
+      "loadout": "1: Breaker \u00b7 Uncommon > 2: Breaker \u00b7 Uncommon > 3: Basic 1 \u00b7 Siphon Blade \u00b7 Epic > 4: Basic 2 \u00b7 Siphon Blade \u00b7 Epic > 5: Reaping Cut \u00b7 Epic",
+      "bladeDraft": "sequence-aware",
+      "valid": true,
+      "equipped": [
+        [
+          "Breaker",
+          2
+        ],
+        [
+          "ReapingCut",
+          4
+        ],
+        [
+          "siphonblade",
+          4
+        ],
+        [
+          "siphonblade",
+          4
+        ],
+        [
+          "visor",
+          2
+        ],
+        [
+          "reclaimer",
+          4
+        ],
+        [
+          "Breaker",
+          2
+        ],
+        [
+          "treads",
+          2
+        ],
+        [
+          "tempest",
+          5
+        ],
+        [
+          "amplifier",
+          1
+        ]
+      ],
+      "samuraiOffers": 0,
+      "rigOffers": 0,
+      "readyChainDrafts": 0,
+      "samuraiDamage": []
+    },
+    {
+      "pool": "fresh",
+      "seed": 1741,
+      "result": "Complete",
+      "wave": 21,
+      "health": 340.0,
+      "loadout": "1: Breaker \u00b7 Epic > 2: Breaker \u00b7 Epic > 3: Basic 1 \u00b7 Kinetic Fists \u00b7 Uncommon > 4: Basic 2 \u00b7 Kinetic Fists \u00b7 Uncommon > 5: Reaping Cut \u00b7 Epic",
+      "bladeDraft": "v0.11",
+      "valid": true,
+      "equipped": [
+        [
+          "ReapingCut",
+          4
+        ],
+        [
+          "tempest",
+          2
+        ],
+        [
+          "fists",
+          2
+        ],
+        [
+          "fists",
+          2
+        ],
+        [
+          "treads",
+          3
+        ],
+        [
+          "capacitor",
+          2
+        ],
+        [
+          "plate",
+          3
+        ],
+        [
+          "Breaker",
+          4
+        ],
+        [
+          "Breaker",
+          4
+        ]
+      ],
+      "samuraiOffers": 0,
+      "rigOffers": 0,
+      "readyChainDrafts": 0,
+      "samuraiDamage": []
+    },
+    {
+      "pool": "legacy",
+      "seed": 1741,
+      "result": "Complete",
+      "wave": 21,
+      "health": 280.0,
+      "loadout": "1: Breaker \u00b7 Rare > 2: Breaker \u00b7 Rare > 3: Basic 1 \u00b7 Conductor Wraps \u00b7 Rare > 4: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 5: Reaping Cut \u00b7 Rare",
+      "bladeDraft": "v0.11",
+      "valid": true,
+      "equipped": [
+        [
+          "fists",
+          1
+        ],
+        [
+          "ReapingCut",
+          3
+        ],
+        [
+          "treads",
+          3
+        ],
+        [
+          "tempest",
+          3
+        ],
+        [
+          "capacitor",
+          4
+        ],
+        [
+          "Breaker",
+          3
+        ],
+        [
+          "wraps",
+          3
+        ],
+        [
+          "magnet",
+          4
+        ],
+        [
+          "grounding",
+          2
+        ],
+        [
+          "Breaker",
+          3
+        ]
+      ],
+      "samuraiOffers": 0,
+      "rigOffers": 0,
+      "readyChainDrafts": 0,
+      "samuraiDamage": []
+    },
+    {
+      "pool": "fresh",
+      "seed": 1741,
+      "result": "Complete",
+      "wave": 21,
+      "health": 130.2144775390625,
+      "loadout": "1: Breaker \u00b7 Rare > 2: Basic 1 \u00b7 Edge Sword \u00b7 Rare > 3: Basic 2 \u00b7 Edge Sword \u00b7 Common > 4: Reaping Cut \u00b7 Rare > 5: Reaping Cut \u00b7 Rare",
+      "bladeDraft": "sequence-aware",
+      "valid": true,
+      "equipped": [
+        [
+          "Breaker",
+          3
+        ],
+        [
+          "ReapingCut",
+          3
+        ],
+        [
+          "tempest",
+          3
+        ],
+        [
+          "sword",
+          3
+        ],
+        [
+          "grounding",
+          2
+        ],
+        [
+          "sword",
+          1
+        ],
+        [
+          "arcstep",
+          2
+        ],
+        [
+          "visor",
+          4
+        ],
+        [
+          "ReapingCut",
+          3
+        ],
+        [
+          "overclock",
+          3
+        ]
+      ],
+      "samuraiOffers": 0,
+      "rigOffers": 0,
+      "readyChainDrafts": 0,
+      "samuraiDamage": []
+    },
+    {
+      "pool": "unlocked",
+      "seed": 4319,
+      "result": "Defeated",
+      "wave": 6,
+      "health": 0.0,
+      "loadout": "1: Basic 1 \u00b7 Siphon Blade \u00b7 Common > 2: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 3: Arc Bolt \u00b7 Rare > 4: Reaping Cut \u00b7 Common > 5: Petal Flurry \u00b7 Uncommon",
+      "bladeDraft": "sequence-aware",
+      "valid": true,
+      "equipped": [
+        [
+          "fists",
+          1
+        ],
+        [
+          "ArcBolt",
+          3
+        ],
+        [
+          "ReapingCut",
+          1
+        ],
+        [
+          "PetalFlurry",
+          2
+        ],
+        [
+          "siphonblade",
+          1
+        ],
+        [
+          "guillotine",
+          1
+        ],
+        [
+          "recoil",
+          1
+        ]
+      ],
+      "samuraiOffers": 1,
+      "rigOffers": 0,
+      "readyChainDrafts": 0,
+      "samuraiDamage": [
+        [
+          "PetalFlurry",
+          2328.39990234375
+        ]
+      ]
+    },
+    {
+      "pool": "unlocked",
+      "seed": 4319,
+      "result": "Defeated",
+      "wave": 19,
+      "health": 0.0,
+      "loadout": "1: Breaker \u00b7 Rare > 2: Basic 1 \u00b7 Pulse Pistol \u00b7 Epic > 3: Basic 2 \u00b7 Pulse Pistol \u00b7 Epic > 4: Arc Bolt \u00b7 Rare > 5: Reaping Cut \u00b7 Rare",
+      "bladeDraft": "v0.11",
+      "valid": true,
+      "equipped": [
+        [
+          "ArcBolt",
+          3
+        ],
+        [
+          "Breaker",
+          3
+        ],
+        [
+          "guillotine",
+          2
+        ],
+        [
+          "recoil",
+          1
+        ],
+        [
+          "counterweight",
+          4
+        ],
+        [
+          "visor",
+          1
+        ],
+        [
+          "returnspring",
+          5
+        ],
+        [
+          "pistol",
+          4
+        ],
+        [
+          "pistol",
+          4
+        ],
+        [
+          "ReapingCut",
+          3
+        ]
+      ],
+      "samuraiOffers": 3,
+      "rigOffers": 0,
+      "readyChainDrafts": 0,
+      "samuraiDamage": []
+    },
+    {
+      "pool": "unlocked",
+      "seed": 1741,
+      "result": "Complete",
+      "wave": 21,
+      "health": 320.0,
+      "loadout": "1: Gravity Well \u00b7 Legendary > 2: Breaker \u00b7 Epic > 3: Basic 1 \u00b7 Kinetic Fists \u00b7 Rare > 4: Basic 2 \u00b7 Kinetic Fists \u00b7 Epic > 5: Arc Bolt \u00b7 Rare",
+      "bladeDraft": "v0.11",
+      "valid": true,
+      "equipped": [
+        [
+          "Breaker",
+          4
+        ],
+        [
+          "GravityWell",
+          5
+        ],
+        [
+          "cyclone",
+          1
+        ],
+        [
+          "treads",
+          4
+        ],
+        [
+          "capacitor",
+          3
+        ],
+        [
+          "fists",
+          4
+        ],
+        [
+          "ArcBolt",
+          3
+        ],
+        [
+          "fists",
+          3
+        ],
+        [
+          "plate",
+          1
+        ],
+        [
+          "relay",
+          2
+        ]
+      ],
+      "samuraiOffers": 2,
+      "rigOffers": 1,
+      "readyChainDrafts": 0,
+      "samuraiDamage": []
+    },
+    {
+      "pool": "unlocked",
+      "seed": 1741,
+      "result": "Complete",
+      "wave": 21,
+      "health": 328.0,
+      "loadout": "1: Gravity Well \u00b7 Legendary > 2: Breaker \u00b7 Epic > 3: Basic 1 \u00b7 Windcutter Katana \u00b7 Common > 4: Basic 2 \u00b7 Edge Sword \u00b7 Common > 5: Reaping Cut \u00b7 Rare",
+      "bladeDraft": "sequence-aware",
+      "valid": true,
+      "equipped": [
+        [
+          "Breaker",
+          4
+        ],
+        [
+          "GravityWell",
+          5
+        ],
+        [
+          "ReapingCut",
+          3
+        ],
+        [
+          "windkatana",
+          1
+        ],
+        [
+          "cyclone",
+          2
+        ],
+        [
+          "treads",
+          4
+        ],
+        [
+          "sword",
+          1
+        ],
+        [
+          "visor",
+          3
+        ],
+        [
+          "plate",
+          2
+        ]
+      ],
+      "samuraiOffers": 3,
+      "rigOffers": 1,
+      "readyChainDrafts": 0,
+      "samuraiDamage": [
+        [
+          "windkatana",
+          6981.3046875
+        ]
+      ]
+    }
+  ],
+  "reroll": [
+    {
+      "result": "Defeated",
+      "health": 0.0,
+      "loadout": "1: Basic 1 \u00b7 Pile Knuckles \u00b7 Common > 2: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 3: Vector Tether \u00b7 Uncommon > 4: Vector Sling \u00b7 Common > 5: Arc Bolt \u00b7 Rare",
+      "waves": 2,
+      "passed": false,
+      "draftChecks": true,
+      "modelChecks": true,
+      "orderErrors": 0,
+      "visibleSpawns": 0,
+      "name": "reroll-scripted",
+      "waveReports": [
+        {
+          "wave": 1,
+          "kills": 32,
+          "launches": 0,
+          "collisions": 0,
+          "carried": 6,
+          "hitsTaken": 34,
+          "shooters": 0,
+          "rangedHits": 0,
+          "health": 171.1999969482422,
+          "rangedDamage": 0.0,
+          "choice": "1: Basic 1 \u00b7 Pile Knuckles \u00b7 Common > 2: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 3: Vector Tether \u00b7 Common > 4: Vector Sling \u00b7 Common > 5: Arc Bolt \u00b7 Rare",
+          "route": "STANDARD"
+        },
+        {
+          "wave": 2,
+          "kills": 35,
+          "launches": 0,
+          "collisions": 0,
+          "carried": 3,
+          "hitsTaken": 19,
+          "shooters": 4,
+          "rangedHits": 7,
+          "health": 110.40005493164062,
+          "rangedDamage": 22.400001525878906,
+          "choice": "1: Basic 1 \u00b7 Pile Knuckles \u00b7 Common > 2: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 3: Vector Tether \u00b7 Uncommon > 4: Vector Sling \u00b7 Common > 5: Arc Bolt \u00b7 Rare",
+          "route": "STANDARD"
+        }
+      ],
+      "choices": [
+        {
+          "wave": 1,
+          "opening": 0,
+          "selected": 0,
+          "health": 280.0,
+          "kind": "Ability",
+          "before": "1: Basic 1 \u00b7 Kinetic Fists \u00b7 Common > 2: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 3: Empty > 4: Empty > 5: Empty",
+          "policy": "scripted",
+          "offers": [
+            "VectorTether:1",
+            "RepulsorGuard:1",
+            "SteelJab:2"
+          ]
+        },
+        {
+          "wave": 1,
+          "opening": 1,
+          "selected": 0,
+          "health": 280.0,
+          "kind": "Ability",
+          "before": "1: Basic 1 \u00b7 Kinetic Fists \u00b7 Common > 2: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 3: Vector Tether \u00b7 Common > 4: Empty > 5: Empty",
+          "policy": "scripted",
+          "offers": [
+            "VectorSling:1",
+            "Counterguard:1",
+            "SteelJab:1"
+          ]
+        },
+        {
+          "wave": 1,
+          "opening": 2,
+          "selected": 2,
+          "health": 171.1999969482422,
+          "kind": "Ability",
+          "before": "1: Basic 1 \u00b7 Kinetic Fists \u00b7 Common > 2: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 3: Vector Tether \u00b7 Common > 4: Vector Sling \u00b7 Common > 5: Empty",
+          "policy": "scripted",
+          "offers": [
+            "Counterguard:1",
+            "CrescentDraw:1",
+            "ArcBolt:3"
+          ]
+        },
+        {
+          "wave": 1,
+          "opening": 2,
+          "selected": 0,
+          "health": 171.1999969482422,
+          "kind": "Weapon",
+          "before": "1: Basic 1 \u00b7 Kinetic Fists \u00b7 Common > 2: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 3: Vector Tether \u00b7 Common > 4: Vector Sling \u00b7 Common > 5: Arc Bolt \u00b7 Rare",
+          "policy": "scripted",
+          "offers": [
+            "pileknuckles:1",
+            "leechgrips:1",
+            "windkatana:1"
+          ]
+        },
+        {
+          "wave": 2,
+          "opening": 2,
+          "selected": 0,
+          "health": 110.40005493164062,
+          "kind": "Mixed",
+          "before": "1: Basic 1 \u00b7 Pile Knuckles \u00b7 Common > 2: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 3: Vector Tether \u00b7 Common > 4: Vector Sling \u00b7 Common > 5: Arc Bolt \u00b7 Rare",
+          "policy": "scripted",
+          "offers": [
+            "VectorTether:1",
+            "DrainBrand:2",
+            "greatsword:3"
+          ]
+        },
+        {
+          "wave": 2,
+          "opening": 2,
+          "selected": 0,
+          "health": 110.40005493164062,
+          "kind": "Equipment",
+          "before": "1: Basic 1 \u00b7 Pile Knuckles \u00b7 Common > 2: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 3: Vector Tether \u00b7 Uncommon > 4: Vector Sling \u00b7 Common > 5: Arc Bolt \u00b7 Rare",
+          "policy": "scripted",
+          "offers": [
+            "mercylens:1",
+            "sword:2",
+            "arccarbine:2"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "Complete",
+      "health": 172.72747802734375,
+      "loadout": "1: Steel Jab \u00b7 Uncommon > 2: Breaker \u00b7 Common > 3: Basic 1 \u00b7 Pile Knuckles \u00b7 Common > 4: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 5: Reaping Cut \u00b7 Rare",
+      "waves": 3,
+      "passed": true,
+      "draftChecks": true,
+      "modelChecks": true,
+      "orderErrors": 0,
+      "visibleSpawns": 0,
+      "name": "reroll-smart",
+      "waveReports": [
+        {
+          "wave": 1,
+          "kills": 36,
+          "launches": 0,
+          "collisions": 0,
+          "carried": 2,
+          "hitsTaken": 1,
+          "shooters": 0,
+          "rangedHits": 0,
+          "health": 276.79998779296875,
+          "rangedDamage": 0.0,
+          "choice": "1: Steel Jab \u00b7 Uncommon > 2: Breaker \u00b7 Common > 3: Basic 1 \u00b7 Pile Knuckles \u00b7 Common > 4: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 5: Reaping Cut \u00b7 Rare",
+          "route": "STANDARD"
+        },
+        {
+          "wave": 2,
+          "kills": 26,
+          "launches": 0,
+          "collisions": 0,
+          "carried": 8,
+          "hitsTaken": 9,
+          "shooters": 5,
+          "rangedHits": 9,
+          "health": 247.9999237060547,
+          "rangedDamage": 28.800003051757812,
+          "choice": "1: Steel Jab \u00b7 Uncommon > 2: Breaker \u00b7 Common > 3: Basic 1 \u00b7 Pile Knuckles \u00b7 Common > 4: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 5: Reaping Cut \u00b7 Rare",
+          "route": "STANDARD"
+        },
+        {
+          "wave": 3,
+          "kills": 52,
+          "launches": 0,
+          "collisions": 0,
+          "carried": 12,
+          "hitsTaken": 29,
+          "shooters": 2,
+          "rangedHits": 26,
+          "health": 172.72747802734375,
+          "rangedDamage": 83.19995880126953,
+          "choice": "",
+          "route": "VOLATILE BREACH"
+        }
+      ],
+      "choices": [
+        {
+          "wave": 1,
+          "opening": 0,
+          "selected": 2,
+          "health": 280.0,
+          "kind": "Ability",
+          "before": "1: Basic 1 \u00b7 Kinetic Fists \u00b7 Common > 2: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 3: Empty > 4: Empty > 5: Empty",
+          "policy": "projected-pinball",
+          "offers": [
+            "VectorTether:1",
+            "RepulsorGuard:1",
+            "SteelJab:2"
+          ]
+        },
+        {
+          "wave": 1,
+          "opening": 1,
+          "selected": 2,
+          "health": 280.0,
+          "kind": "Ability",
+          "before": "1: Steel Jab \u00b7 Uncommon > 2: Basic 1 \u00b7 Kinetic Fists \u00b7 Common > 3: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 4: Empty > 5: Empty",
+          "policy": "projected-pinball",
+          "offers": [
+            "VectorSling:1",
+            "Counterguard:1",
+            "Breaker:1"
+          ]
+        },
+        {
+          "wave": 1,
+          "opening": 2,
+          "selected": 2,
+          "health": 276.79998779296875,
+          "kind": "Ability",
+          "before": "1: Steel Jab \u00b7 Uncommon > 2: Breaker \u00b7 Common > 3: Basic 1 \u00b7 Kinetic Fists \u00b7 Common > 4: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 5: Empty",
+          "policy": "projected-pinball",
+          "offers": [
+            "SuppressiveVolley:1",
+            "CrescentDraw:1",
+            "ReapingCut:3"
+          ]
+        },
+        {
+          "wave": 1,
+          "opening": 2,
+          "selected": 0,
+          "health": 276.79998779296875,
+          "kind": "Weapon",
+          "before": "1: Steel Jab \u00b7 Uncommon > 2: Breaker \u00b7 Common > 3: Basic 1 \u00b7 Kinetic Fists \u00b7 Common > 4: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 5: Reaping Cut \u00b7 Rare",
+          "policy": "projected-pinball",
+          "offers": [
+            "pileknuckles:1",
+            "leechgrips:1",
+            "windkatana:1"
+          ]
+        },
+        {
+          "wave": 2,
+          "opening": 2,
+          "selected": 0,
+          "health": 247.9999237060547,
+          "kind": "Mixed",
+          "before": "1: Steel Jab \u00b7 Uncommon > 2: Breaker \u00b7 Common > 3: Basic 1 \u00b7 Pile Knuckles \u00b7 Common > 4: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 5: Reaping Cut \u00b7 Rare",
+          "policy": "projected-pinball",
+          "offers": [
+            "ReapingCut:1",
+            "DrainBrand:2",
+            "greatsword:3"
+          ]
+        },
+        {
+          "wave": 2,
+          "opening": 2,
+          "selected": 0,
+          "health": 247.9999237060547,
+          "kind": "Equipment",
+          "before": "1: Steel Jab \u00b7 Uncommon > 2: Breaker \u00b7 Common > 3: Basic 1 \u00b7 Pile Knuckles \u00b7 Common > 4: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 5: Reaping Cut \u00b7 Rare",
+          "policy": "projected-pinball",
+          "offers": [
+            "mercylens:1",
+            "sword:2",
+            "arccarbine:2"
+          ]
+        }
+      ]
+    }
+  ],
+  "auditAssembly": "432125d9c46e44ddff35ccadb81d5c492715fcf19438317398c60e03a99e34ef",
+  "draftAudit": [
+    {
+      "mode": "loot-old",
+      "count": 64,
+      "rigOfferedRuns": 14,
+      "rigClaimedRuns": 8,
+      "chainEver": 0,
+      "chainEnding": 0,
+      "samuraiEquippedEnding": 31
+    },
+    {
+      "mode": "loot-new",
+      "count": 64,
+      "rigOfferedRuns": 21,
+      "rigClaimedRuns": 8,
+      "chainEver": 5,
+      "chainEnding": 3,
+      "samuraiEquippedEnding": 53
+    }
+  ]
+}

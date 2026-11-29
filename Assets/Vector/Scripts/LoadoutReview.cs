@@ -40,6 +40,7 @@ namespace VectorGame
         }
         void CheckLoadoutProjections()
         {
+            BladeSequenceChecks.Run(ReviewCheck);
             foreach(var def in LoadoutCatalog.All.Where(x=>x.kind!=ItemKind.Augment))
             {
                 var d=new AbilityDeck(11);var owned=def==LoadoutCatalog.Fists?d.Fists:d.Acquire(def);d.SuggestedPlace(def,out var place,out int index);d.Move(owned,place,index);d.Acquire(def);
@@ -198,6 +199,33 @@ namespace VectorGame
                 string resizeBefore=LoadoutShape(game.Deck);Screen.SetResolution(1280,720,false);for(int i=0;i<12;i++)yield return null;
                 ReviewCheck(game.Deck.Selected==1&&LoadoutShape(game.Deck)==resizeBefore,"live tablet resize preserves selection and the complete build");
                 ReviewCheck(!inlineComparisonVisible||!dropRegions.Any(r=>r.rect.Overlaps(comparisonRect)),"live resize invalidates stale hover geometry before it can cover an item");
+            }
+            if(rendered)
+            {
+                foreach(var size in new[]{new Vector2Int(1280,720),new Vector2Int(1920,1080),new Vector2Int(2560,1080)})
+                {
+                    Screen.SetResolution(size.x,size.y,false);game.Begin();game.HoldCheckpointAfterPick=true;ClearLoadoutGesture();
+                    var d=game.Deck;
+                    foreach(int hand in new[]{0,1})d.Move(d.Acquire(LoadoutCatalog.Find("windkatana")),PlaceKind.Weapon,hand);
+                    d.Move(d.Acquire(LoadoutCatalog.Find("bladedancer")),PlaceKind.Rig);
+                    foreach(string id in new[]{"CrescentDraw","GravityWell","ArcBolt"})d.Move(d.Acquire(LoadoutCatalog.Find(id)),PlaceKind.Sequence,Array.FindIndex(d.Slots,i=>i==null));
+                    reviewPointer=new Vector2(-200,-200);for(int i=0;i<12;i++)yield return null;
+                    ReviewCheck(!BladeSequencePlan.Read(d).Possible,"native fixture starts with a broken blade chain");
+                    yield return CapturePresentation(directory,"09-blade-blocked-"+size.x);
+                    var source=ReviewRegion(PlaceKind.Sequence,3).rect.center;var target=ReviewRegion(PlaceKind.Sequence,0).rect.center;
+                    yield return ReviewMouse(EventType.MouseDown,source);yield return ReviewMouse(EventType.MouseDrag,target);yield return null;yield return null;
+                    ReviewCheck(loadoutHover?.projection?.valid==true&&BladeSequencePlan.Read(loadoutHover.projection.after).Possible&&!BladeSequencePlan.Read(d).Possible,"native drag forecasts a working chain without changing current slots");
+                    ReviewCheck(BladeDropForecast().Contains("Chain can trigger."),"drop comparison explains projected chain");
+                    yield return CapturePresentation(directory,"10-blade-preview-"+size.x);
+                    yield return ReviewMouse(EventType.MouseUp,target);reviewPointer=new Vector2(-200,-200);yield return null;yield return null;
+                    ReviewCheck(BladeSequencePlan.Read(d).Possible,"native drop matches chain preview");
+                    foreach(var region in dropRegions.Where(r=>r.place==PlaceKind.Sequence&&!r.socket))
+                    {
+                        var item=d.Slots[region.index];string heading=BladeHeading(region.index,(region.index+1)+" / "+(item.def.kind==ItemKind.Basic?"HAND "+(item.mount+1):"ABILITY"));
+                        ReviewCheck(Style(9,true).CalcSize(new GUIContent(heading)).x<=region.rect.width-20,"chain marker fits sequence heading at "+size.x);
+                    }
+                    yield return CapturePresentation(directory,"11-blade-ready-"+size.x);
+                }
             }
             File.WriteAllText(Path.Combine(directory,rendered?"rendered-checks.txt":"model-checks.txt"),string.Join("\n",tutorialChecks));
             Debug.Log("LOADOUT_REVIEW_SUCCESS: "+tutorialChecks.Count+" assertions; "+(rendered?"native input and visual capture":"model projections"));Application.Quit(0);

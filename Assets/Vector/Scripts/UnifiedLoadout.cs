@@ -147,14 +147,14 @@ namespace VectorGame
             if(pages>1){if(Button(new Rect(storage.x+10,storage.yMax-51,26,17),"‹"))inventoryScroll.y=Mathf.Max(0,inventoryScroll.y-1);if(Button(new Rect(storage.xMax-36,storage.yMax-51,26,17),"›"))inventoryScroll.y=Mathf.Min(pages-1,inventoryScroll.y+1);}
             Label(new Rect(storage.x+40,storage.yMax-51,storage.width-80,16),"PAGE "+(inventoryScroll.y+1)+" / "+pages+" · SCROLL TO BROWSE",10,TabletText,false,TextAnchor.MiddleCenter);
             Plate(storeRect,new Color(.10f,.14f,.16f),new Color(.45f,.56f,.60f),4);Label(storeRect,"CLICK / DROP HERE TO STORE",11,TabletText,true,TextAnchor.MiddleCenter);
-            TabletMaterial(new Rect(20,sequenceY-26,w-40,121),3,8);Label(new Rect(30,sequenceY-23,315,20),"SEQUENCE / DRAG TO REORDER / REPEATS",11,white,true);TargetWaitCheckpoint(w,sequenceY-23);
+            TabletMaterial(new Rect(20,sequenceY-26,w-40,121),3,8);Label(new Rect(30,sequenceY-23,315,20),d.Rig?.def.id=="bladedancer"?"BLADE DANCER / FIRST PASS":"SEQUENCE / DRAG TO REORDER / REPEATS",11,white,true);TargetWaitCheckpoint(w,sequenceY-23);
             for(int i=0;i<5;i++)
             {
                 Rect r=new Rect(20+i*(seqW+8),sequenceY,seqW,87);var item=d.Slots[i];
-                ItemPanel(r,item,false,"Empty ability slot",(i+1)+" / "+(item?.def.kind==ItemKind.Basic?"HAND "+(item.mount+1)+" ATTACK":"ABILITY"));
+                ItemPanel(r,item,false,"Empty ability slot",BladeHeading(i,(i+1)+" / "+(item?.def.kind==ItemKind.Basic?"HAND "+(item.mount+1):"ABILITY")));
                 if(i<4)Label(new Rect(r.xMax,r.y+30,8,20),"›",14,muted);
             }
-            GroupOutline(20,sequenceY,seqW,8,87);
+            GroupOutline(20,sequenceY,seqW,8,87);DrawBladeSequence(sequenceY,w,seqW);
             ItemPanel(ultRect,d.Ultimate,false,"No ultimate equipped","ULTIMATE / SEPARATE TIMER",ItemKind.Ultimate);
             DrawSockets();DrawWorkbenchGuidance();DrawWorkbenchComparison();DrawDragPreview();
             GUI.enabled=!d.RewardClaimed&&d.Rerolls>0;

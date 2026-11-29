@@ -8,6 +8,7 @@ namespace VectorGame
     {
         void CheckBladeDancer(Action<bool,string> Require)
         {
+            CheckBladeForecastCombat(Require);
             foreach(int rank in Enumerable.Range(1,5))
             {
                 foreach(string id in new[]{"PetalFlurry","thousandcuts"})
@@ -51,6 +52,27 @@ namespace VectorGame
             for(int i=0;i<3;i++){currentCredit=new KillCredit{item=actionItem,weapon=sword,action=++actionSerial};Hurt(victim,1,Vector3.zero,0,true);FinishBladeTurn();}
             Require(victim.deathAge>=0&&KillsFor(dancer)==1&&KillsFor(sword)==0,"rig payoff owns its kill, never the sequence slot or weapon");
             ResetBladeDancer();Require(BladeChain==0&&bladePulseHost==null,"encounter reset clears blade chain and pending pulses");
+        }
+        void CheckBladeForecastCombat(Action<bool,string> require)
+        {
+            foreach(string weapon in new[]{"windkatana","greatsword"})foreach(bool allCuts in new[]{false,true})
+            {
+                ProbeReset();Deck=BladeSequenceChecks.Fixture(weapon);
+                if(allCuts)Deck.Move(Deck.Acquire(LoadoutCatalog.Find("PetalFlurry")),PlaceKind.Sequence,4);
+                if(weapon=="greatsword")Deck.Move(Deck.Basics[0],PlaceKind.Sequence,3);
+                else {Deck.Move(Deck.Basics[0],PlaceKind.Sequence,4);Deck.Move(Deck.Basics[1],PlaceKind.Sequence,0);}
+                var forecast=BladeSequencePlan.Read(Deck);var victim=ProbeEnemy(0,2,50000);int first=-1,slot=Deck.NextOccupied(0);
+                for(int turn=0;turn<24;turn++)
+                {
+                    ActiveSlot=slot;actionItem=Deck.Slots[slot];actionWeapon=actionItem.def.kind==ItemKind.Basic?Deck.WeaponFor(actionItem):null;
+                    float before=ContributionFor(Deck.Rig).direct;currentCredit=new KillCredit{item=actionItem,weapon=actionWeapon,action=++actionSerial};
+                    Hurt(victim,1,Vector3.zero,0,BladeDancerContent.Blade((actionWeapon??actionItem).def));FinishBladeTurn();
+                    if(ContributionFor(Deck.Rig).direct>before&&first<0)first=turn;
+                    int pair=Deck.PairAfter(slot);slot=Deck.NextOccupied(((pair>=0?pair:slot)+1)%5);
+                }
+                require(first==forecast.firstPayoff,"forecast first slash matches real landed contact/completion across repeat boundaries / "+weapon+" / "+allCuts);
+            }
+            ProbeReset();
         }
     }
 }

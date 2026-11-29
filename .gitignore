@@ -39,3 +39,14 @@ __pycache__/
 
 /QA/v010-*
 /QA/v011-*
+
+# v0.11.1 working profiles/logs; curated archives and captures are tracked separately.
+/QA/build-clarity/initial-checks/
+/QA/build-clarity/checks-02/
+/QA/build-clarity/comparisons/
+/QA/build-clarity/native/
+/QA/build-clarity/final-regression/
+/QA/build-clarity/final-native/
+/QA/build-clarity/draft-audit/
+/QA/build-clarity/analysis-working.txt
+/QA/build-clarity/final-constellation/
