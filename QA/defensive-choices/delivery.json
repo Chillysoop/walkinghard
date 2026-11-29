@@ -1,0 +1,19 @@
+{
+  "version": "0.11.2",
+  "testedSourceCommit": "93eaab4ea13d6adb7a101dbba5b50eeb8eed50c8",
+  "assemblySha256": "f35be0f6a7362071ab38554165259a4930a3f5d4ca611450c8470faa8b623551",
+  "installedAt": "2026-11-28T17:22:30",
+  "installedDirectory": "C:\\Users\\conne\\Games\\WalkingHard\\Current",
+  "shortcut": "Walking Hard.lnk",
+  "stagedPlayerRemoved": true,
+  "qaCapturesRetained": true,
+  "playerProfileUntouched": true,
+  "coreSurvivalPassed": 14,
+  "coreSurvivalTotal": 15,
+  "knownFailure": "reroll-1741 scripted survival loss retained; 973 mechanics assertions passed",
+  "progressionAssertions": 163,
+  "loadoutModelAssertions": 520,
+  "nativeAssertions": 2541,
+  "finalBinaryEarlyRuns": 64,
+  "initialPilotEarlyRuns": 2
+}
