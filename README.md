@@ -1,8 +1,14 @@
-# Walking Hard 0.13.0 - The Floodworks Preview
+# Walking Hard 0.13.1 - The Sluicekeeper
+
+Choose **Floodworks Preview → Sluicekeeper / Boss Preview**, select a build, edit its sequence, then click **Let's Fight**. Hold your ground as the pumping guardian approaches with escorts from the horizon. Stagger and body impacts interrupt its surge; its valves open for four seconds of bonus damage. The warning marks the surge lane before it shoves enemies and ragdolls aside. Live Stats sits on the left in this preview so it does not cover the boss panel.
+
+This is separate boss practice. The **Three-Fight Course** tab retains the existing Floodworks encounters. Neither preview spends Sparks, grants rewards, or overwrites your saved journey. [Boss validation and Deadeye order comparisons](QA/sluicekeeper/verification.md) include recommendations; existing item stats and the Deadeye preset order are unchanged.
+
+Singularity now launches each target only once per burst. Its corpse sweep skips targets already launched by the same cascade, preventing duplicate pending impulses and on-launch effects. Severing, body persistence and collision damage budgets retain their rules.
 
 Choose **Floodworks Preview** on the main menu, then **Samurai**, **Human Pinball**, **Deadeye**, or **Siphon**. Rearrange the supplied Rare loadout and click **Let's Fight**. Three encounters take you through lifting gates, screened repair crews and a dense spillway rush. Health and surviving enemies carry between fights; each checkpoint pauses for loadout editing. The ultimate starts with its full countdown.
 
-This is a self-contained practice slice with bronze pumps, reservoir tanks, visible attack windups and small impact ripples. It does not spend Sparks, grant rewards, or overwrite your saved journey. There is no Floodworks boss yet. The normal 21-encounter journey and its reward progression are unchanged. [Preview comparisons and verification](QA/floodworks/verification.md).
+This is a self-contained practice slice with bronze pumps, reservoir tanks, visible attack windups and small impact ripples. The normal 21-encounter journey and its reward progression are unchanged. [Original preview comparisons and verification](QA/floodworks/verification.md).
 
 
 Choose **Challenge Contracts** on the main menu for a full journey with one modifier: **Rush Hour** groups arrivals into bursts, **Heavy Freight** brings fewer arrivals with more heavies, and **Live Cargo** adds explosive carriers. Bosses, rewards, and the checkpoint-three ultimate draft keep their usual rules. Each contract has a separate best score and deepest encounter, saved locally for this game version. Retry and checkpoint resume retain your contract.

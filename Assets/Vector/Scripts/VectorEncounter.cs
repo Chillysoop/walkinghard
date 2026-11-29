@@ -111,7 +111,7 @@ namespace VectorGame
             public Vector3 crewAim,crewOrigin,freightPrevious;
             public bool freightHitHero;
             public List<int> freightHits;
-            public ForemanState foreman;public SpecialistState specialist;
+            public ForemanState foreman;public SluiceState sluice;public SpecialistState specialist;
             public DurabilityState durability;public JourneyBossState journeyBoss;public DistrictChampionState districtChampion;
         }
         sealed class Flight
@@ -194,6 +194,7 @@ namespace VectorGame
             if(Array.IndexOf(args,"-bladeBalance")>=0)StartCoroutine(ReviewBladeBalance());
             if(Array.IndexOf(args,"-pinballReview")>=0)StartCoroutine(ReviewHumanPinball());
             if(Array.IndexOf(args,"-coreBalance")>=0)StartCoroutine(ReviewCoreBalance());
+            if(Array.IndexOf(args,"-sluicekeeperReview")>=0)StartCoroutine(ReviewSluicekeeper());
             if(Array.IndexOf(args,"-floodworksReview")>=0)StartCoroutine(ReviewFloodworks());
             if(Array.IndexOf(args,"-floodworksPreview")>=0)OpenFloodworksMenu();
             if(Array.IndexOf(args,"-contractReview")>=0)StartCoroutine(ReviewContracts());

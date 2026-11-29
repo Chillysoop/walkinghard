@@ -50,7 +50,7 @@ namespace VectorGame
             else {VisualFactory.ArmoredStyle=defaultArmoredStyle;RenderSettings.fogColor=new Color(.10f,.17f,.20f);RenderSettings.ambientSkyColor=new Color(.48f,.59f,.63f);RenderSettings.ambientEquatorColor=new Color(.27f,.36f,.37f);}
         }
         void RefreshExpeditionRoads(){if(ExpeditionActive)regionalWorld.DecorateRoads(roads,JourneyActive?District:0);}
-        public string WaveFormation=>FloodworksActive?CurrentFormation.name+" · "+CurrentFormation.cue:DescribeExpeditionFormation(Wave);
+        public string WaveFormation=>SluicekeeperActive?"THE SLUICEKEEPER · Disrupt the surge / attack exposed valves":FloodworksActive?CurrentFormation.name+" · "+CurrentFormation.cue:DescribeExpeditionFormation(Wave);
         string DescribeExpeditionFormation(int wave)
         {
             if(JourneyActive)return JourneyPreview(wave);

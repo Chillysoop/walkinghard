@@ -274,4 +274,6 @@ The next expansion decision remains an alternate district versus another build-d
 
 v0.13 implements the approved first slice: a menu-accessible three-fight Floodworks preview, four preset archetypes, reservoir architecture, role silhouettes, attack windups and impact responses. The practice workbench allows sequence changes before each fight. Saves, Sparks, normal reward counts and the current 21-fight journey are preserved. The comparisons and their limits are recorded in QA/floodworks/verification.md; recommendations are not automatically applied.
 
-Next, subject to approval and the preview findings: design a distinct Floodworks boss and two region-specific events, define its reward emphasis, then offer it as an alternative to Bell Foundry. Keep the full journey at 21 encounters. Do not append an extra district or unlock new currencies as part of that integration.
+v0.13.1 adds the separate Sluicekeeper boss preview: an approaching pumping guardian, interruptible pressure surge and exposed valves. Four archetypes and mixed fixed loadouts are compared at Common/Rare; Deadeye's proposed order is tested without changing the preset. See QA/sluicekeeper/verification.md.
+
+Next, subject to approval and the preview findings: tune the preview's local pressure, add a long-lane encounter that rewards ranged reach, design two region-specific events and define the reward emphasis. Then offer Floodworks as an alternative to Bell Foundry. Keep the full journey at 21 encounters. Do not append an extra district or unlock new currencies as part of that integration.

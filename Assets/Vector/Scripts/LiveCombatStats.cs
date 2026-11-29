@@ -57,7 +57,11 @@ namespace VectorGame
         {if(game.IsolatedProfile)return;PlayerPrefs.SetInt("LiveStats.Open",liveStatsOpen?1:0);PlayerPrefs.SetInt("LiveStats.Metrics",liveStatsMask);PlayerPrefs.Save();}
         public void ToggleLiveStats(){LoadStatsPrefs();liveStatsOpen=!liveStatsOpen;SaveStatsPrefs();}
         float StatsDensity(float w)=>Mathf.Max(1,.9f/(Screen.width/w));
-        internal Rect LiveStatsRect(float w,float h)=>new Rect(w-20-310*StatsDensity(w),game.Deck.Ultimate==null?226:330,310*StatsDensity(w),Mathf.Max(160,h-175-(game.Deck.Ultimate==null?226:330)));
+        internal Rect LiveStatsRect(float w,float h)
+        {
+            bool sluice=game.SluicekeeperActive;float y=sluice?486:game.Deck.Ultimate==null?226:330;
+            return new Rect(sluice?20:w-20-310*StatsDensity(w),y,310*StatsDensity(w),Mathf.Max(160,h-175-y));
+        }
         internal Rect StatsMetricRect(Rect r,int index)=>new Rect(r.x+8+index*74,r.y+57,70,23);
         internal bool HandleStatsPointer(EventType type,Vector2 pointer,float w,float h)
         {

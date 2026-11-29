@@ -23,6 +23,8 @@ namespace VectorGame
         {
             var root=new GameObject("Combat sound / twelve voices");root.transform.SetParent(parent,false);
             for(int i=0;i<Capacity;i++){var s=root.AddComponent<AudioSource>();s.playOnAwake=false;s.spatialBlend=0;voices[i]=new Voice{source=s};}
+            Add("sluice-warning",1.0f,120,.8f,.1f,4,.52f,.8f);
+            Add("sluice-surge",.7f,64,.6f,.65f,3,.56f,.5f);
             Add("sluice-gate",.55f,68,.65f,.28f,2,.32f,1.5f);
             Add("fist",.16f,112,.52f,.13f,1,.48f,.065f);
             Add("slash",.23f,680,.15f,.76f,1,.37f,.075f);
