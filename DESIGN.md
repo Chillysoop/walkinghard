@@ -748,4 +748,10 @@ Schema 18 saves the district in the itinerary; existing saved event records reta
 
 Pressure Tap's 16% failure cost is a **tested candidate only**. Matching fight-11 continuations showed temporary damage differences but no changed clears or final checkpoint resources. Keep 8% pending injured-entry comparisons; no candidate becomes a live default without approval. Evidence: [v0.14 verification](QA/floodworks-district/verification.md).
 
-The v0.14.1 injured-entry follow-up also retains **8%**: all 36 continuations cleared, but 16% substantially reduced the low-health cushion and one Sever case ended below full integrity. Affordable Cargo copy selection and a Force Push Deadeye practice kit remain recommendations only. The implemented changes correct the automated event buyer and QA survival drafting, without changing human offers, loadouts or item tuning. See [v0.14.1 evidence](QA/floodworks-balance/verification.md).
+The v0.14.1 injured-entry follow-up also retains **8%**: all 36 continuations cleared, but 16% substantially reduced the low-health cushion and one Sever case ended below full integrity. It corrected the automated event buyer and QA survival drafting. Its Cargo and Deadeye recommendations were subsequently approved and applied in v0.14.2 below. See [v0.14.1 evidence](QA/floodworks-balance/verification.md).
+
+### Approved Cargo and Deadeye changes — v0.14.2
+
+When Recovered Cargo opens, it keeps an affordable original matching-copy offer. If that offer is too expensive, it substitutes an affordable owned identity at the matching rarity when one exists, using the existing copy price. The unfamiliar lot and future event RNG do not change. No affordable eligible copy means the original offer stays; there is no discount or free reward. Terms freeze when opened and remain exact after browsing or resume, including older saved offers. Event practice uses the same fallback.
+
+New Deadeye practice kits use **Force Push → Basic 1 + Basic 2 (rifle group) → Suppressive Volley → Breach Salvo**. Equipment, rarity, ultimate, rifle damage 42 and the relative positions of all other actions stay unchanged. Existing saved loadouts and ordinary draft choices are not rewritten. The explicit historical comparison keeps the prior Tether kit for reproducibility. [Integration verification](QA/floodworks-approved/verification.md).

@@ -1,0 +1,612 @@
+{
+  "version": "0.14.2",
+  "checks": {
+    "work-checks-01": {
+      "assembly": "c1cfea40caaf770b4eaf0905008408db99ec2b3af8402a7a28ea921f647831e3",
+      "passed": 76,
+      "reports": [
+        {
+          "name": "approved",
+          "passed": true,
+          "assertions": 1839
+        },
+        {
+          "name": "bosses",
+          "passed": true,
+          "assertions": 8
+        },
+        {
+          "name": "core-armed-1741",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "core-armor-1741",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "core-fast-1741",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "core-half-1741",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "core-hammer-1741",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "core-manual-1741",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "core-quick-1741",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "core-reload-1741",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "core-reroll-1741",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "core-rifle-1741",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "core-sequence-1741",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "core-sequence-4319",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "core-sword-1741",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "core-tempest-1741",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "core-twin-1741",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "course-1741",
+          "passed": true,
+          "assertions": 12
+        },
+        {
+          "name": "course-4319",
+          "passed": true,
+          "assertions": 12
+        },
+        {
+          "name": "district",
+          "passed": true,
+          "assertions": 108
+        },
+        {
+          "name": "economy",
+          "passed": true,
+          "assertions": 9000
+        },
+        {
+          "name": "events",
+          "passed": true,
+          "assertions": 1600
+        },
+        {
+          "name": "events-resume",
+          "passed": true,
+          "assertions": 4
+        },
+        {
+          "name": "full",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "journey-gun",
+          "passed": true,
+          "assertions": 8
+        },
+        {
+          "name": "journey-sever",
+          "passed": true,
+          "assertions": 8
+        },
+        {
+          "name": "variety-aug-Afterfield",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-aug-Anchor",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-aug-Backwash",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-aug-BoreRounds",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-aug-BreachLoad",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-aug-Crosscut",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-aug-Discharge",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-aug-Echo",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-aug-Flurry",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-aug-Focused",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-aug-FollowThrough",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-aug-Groundbreaker",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-aug-HookedEdge",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-aug-Livewire",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-aug-PalmDrive",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-aug-Piledriver",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-aug-SplitPayload",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-ballet",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-close",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-compare-fists-paired",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-compare-fists-same",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-compare-fists-separate",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-compare-fists-shared",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-compare-fists-single",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-compare-guns-2h",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-compare-guns-paired",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-compare-guns-same",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-compare-guns-separate",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-compare-guns-single",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-compare-hammer-2h",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-compare-hammer-paired",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-compare-hammer-same",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-compare-hammer-separate",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-compare-hammer-single",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-compare-sword-2h",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-compare-sword-paired",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-compare-sword-same",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-compare-sword-separate",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-compare-sword-single",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-cutcarry",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-freight",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-freight-piledriver",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-funnel",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-funnel-breach",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-pinball",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-pinball-separated",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-shared-conductor",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-shared-freight",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-shared-pressure",
+          "passed": true,
+          "assertions": 973
+        },
+        {
+          "name": "variety-shared-sustain",
+          "passed": true,
+          "assertions": 973
+        }
+      ]
+    },
+    "work-native-01": {
+      "assembly": "c1cfea40caaf770b4eaf0905008408db99ec2b3af8402a7a28ea921f647831e3",
+      "passed": 2,
+      "reports": [
+        {
+          "name": "approved",
+          "passed": true,
+          "assertions": 1863
+        },
+        {
+          "name": "events",
+          "passed": true,
+          "assertions": 1659
+        }
+      ]
+    },
+    "work-pilot-01": {
+      "assembly": "c1cfea40caaf770b4eaf0905008408db99ec2b3af8402a7a28ea921f647831e3",
+      "passed": 1,
+      "reports": [
+        {
+          "name": "approved",
+          "passed": true,
+          "assertions": 1839
+        }
+      ]
+    }
+  },
+  "journeys": [
+    {
+      "variant": "ordinary-loot",
+      "policy": "gun",
+      "seed": 1741,
+      "result": "Complete",
+      "wave": 21,
+      "health": 309.4839172363281,
+      "maxHealth": 310.0,
+      "salvage": 17,
+      "itemChoices": 20,
+      "augmentChoices": 5,
+      "valid": true,
+      "loadout": "1: Gravity Well \u00b7 Legendary > 2: Drain Brand \u00b7 Rare > 3: Breaker \u00b7 Epic > 4: Basic 1 \u00b7 Compact Scattergun \u00b7 Legendary > 5: Basic 2 \u00b7 Compact Scattergun \u00b7 Legendary"
+    },
+    {
+      "variant": "ordinary-loot",
+      "policy": "sever",
+      "seed": 4319,
+      "result": "Complete",
+      "wave": 21,
+      "health": 312.0,
+      "maxHealth": 312.0,
+      "salvage": 18,
+      "itemChoices": 20,
+      "augmentChoices": 5,
+      "valid": true,
+      "loadout": "1: Drain Brand \u00b7 Rare > 2: Basic 1 \u00b7 Siphon Blade \u00b7 Rare > 3: Basic 2 \u00b7 Siphon Blade \u00b7 Rare > 4: Arc Bolt \u00b7 Rare > 5: Petal Flurry \u00b7 Rare"
+    }
+  ],
+  "courses": [
+    {
+      "build": "SAMURAI",
+      "seed": 1741,
+      "rank": 3,
+      "result": "Complete",
+      "health": 310.0,
+      "maxHealth": 310.0,
+      "valid": true,
+      "loadout": "1: Crescent Draw \u00b7 Rare > 2: Basic 1 \u00b7 Windcutter Katana \u00b7 Rare > 3: Basic 2 \u00b7 Windcutter Katana \u00b7 Rare > 4: Petal Flurry \u00b7 Rare > 5: Reaping Cut \u00b7 Rare"
+    },
+    {
+      "build": "HUMAN PINBALL",
+      "seed": 1741,
+      "rank": 3,
+      "result": "Complete",
+      "health": 339.9151916503906,
+      "maxHealth": 340.0,
+      "valid": true,
+      "loadout": "1: Gravity Well \u00b7 Rare > 2: Basic 1 \u00b7 Impact Hammer \u00b7 Rare > 3: Basic 2 \u00b7 Impact Hammer \u00b7 Rare > 4: Mass Driver \u00b7 Rare > 5: Breaker \u00b7 Rare"
+    },
+    {
+      "build": "DEADEYE",
+      "seed": 1741,
+      "rank": 3,
+      "result": "Complete",
+      "health": 302.5,
+      "maxHealth": 302.5,
+      "valid": true,
+      "loadout": "1: Force Push \u00b7 Rare > 2: Basic 1 \u00b7 Rail Rifle \u00b7 Rare > 3: Basic 2 \u00b7 Rail Rifle \u00b7 Rare > 4: Suppressive Volley \u00b7 Rare > 5: Breach Salvo \u00b7 Rare"
+    },
+    {
+      "build": "SIPHON",
+      "seed": 1741,
+      "rank": 3,
+      "result": "Complete",
+      "health": 310.0,
+      "maxHealth": 310.0,
+      "valid": true,
+      "loadout": "1: Drain Brand \u00b7 Rare > 2: Basic 1 \u00b7 Siphon Blade \u00b7 Rare > 3: Basic 2 \u00b7 Leech Grips \u00b7 Rare > 4: Reclaim Pulse \u00b7 Rare > 5: Counterguard \u00b7 Rare"
+    },
+    {
+      "build": "SAMURAI",
+      "seed": 4319,
+      "rank": 3,
+      "result": "Complete",
+      "health": 310.0,
+      "maxHealth": 310.0,
+      "valid": true,
+      "loadout": "1: Crescent Draw \u00b7 Rare > 2: Basic 1 \u00b7 Windcutter Katana \u00b7 Rare > 3: Basic 2 \u00b7 Windcutter Katana \u00b7 Rare > 4: Petal Flurry \u00b7 Rare > 5: Reaping Cut \u00b7 Rare"
+    },
+    {
+      "build": "HUMAN PINBALL",
+      "seed": 4319,
+      "rank": 3,
+      "result": "Complete",
+      "health": 334.93121337890625,
+      "maxHealth": 340.0,
+      "valid": true,
+      "loadout": "1: Gravity Well \u00b7 Rare > 2: Basic 1 \u00b7 Impact Hammer \u00b7 Rare > 3: Basic 2 \u00b7 Impact Hammer \u00b7 Rare > 4: Mass Driver \u00b7 Rare > 5: Breaker \u00b7 Rare"
+    },
+    {
+      "build": "DEADEYE",
+      "seed": 4319,
+      "rank": 3,
+      "result": "Complete",
+      "health": 293.53997802734375,
+      "maxHealth": 302.5,
+      "valid": true,
+      "loadout": "1: Force Push \u00b7 Rare > 2: Basic 1 \u00b7 Rail Rifle \u00b7 Rare > 3: Basic 2 \u00b7 Rail Rifle \u00b7 Rare > 4: Suppressive Volley \u00b7 Rare > 5: Breach Salvo \u00b7 Rare"
+    },
+    {
+      "build": "SIPHON",
+      "seed": 4319,
+      "rank": 3,
+      "result": "Complete",
+      "health": 310.0,
+      "maxHealth": 310.0,
+      "valid": true,
+      "loadout": "1: Drain Brand \u00b7 Rare > 2: Basic 1 \u00b7 Siphon Blade \u00b7 Rare > 3: Basic 2 \u00b7 Leech Grips \u00b7 Rare > 4: Reclaim Pulse \u00b7 Rare > 5: Counterguard \u00b7 Rare"
+    }
+  ],
+  "bosses": [
+    {
+      "build": "SAMURAI",
+      "seed": 1741,
+      "rank": 3,
+      "result": "Complete",
+      "health": 303.19195556640625,
+      "maxHealth": 310.0,
+      "valid": true,
+      "loadout": "1: Crescent Draw \u00b7 Rare > 2: Basic 1 \u00b7 Windcutter Katana \u00b7 Rare > 3: Basic 2 \u00b7 Windcutter Katana \u00b7 Rare > 4: Petal Flurry \u00b7 Rare > 5: Reaping Cut \u00b7 Rare"
+    },
+    {
+      "build": "HUMAN PINBALL",
+      "seed": 1741,
+      "rank": 3,
+      "result": "Complete",
+      "health": 340.0,
+      "maxHealth": 340.0,
+      "valid": true,
+      "loadout": "1: Gravity Well \u00b7 Rare > 2: Basic 1 \u00b7 Impact Hammer \u00b7 Rare > 3: Basic 2 \u00b7 Impact Hammer \u00b7 Rare > 4: Mass Driver \u00b7 Rare > 5: Breaker \u00b7 Rare"
+    },
+    {
+      "build": "DEADEYE",
+      "seed": 1741,
+      "rank": 3,
+      "result": "Complete",
+      "health": 302.5,
+      "maxHealth": 302.5,
+      "valid": true,
+      "loadout": "1: Force Push \u00b7 Rare > 2: Basic 1 \u00b7 Rail Rifle \u00b7 Rare > 3: Basic 2 \u00b7 Rail Rifle \u00b7 Rare > 4: Suppressive Volley \u00b7 Rare > 5: Breach Salvo \u00b7 Rare"
+    },
+    {
+      "build": "SIPHON",
+      "seed": 1741,
+      "rank": 3,
+      "result": "Complete",
+      "health": 310.0,
+      "maxHealth": 310.0,
+      "valid": true,
+      "loadout": "1: Drain Brand \u00b7 Rare > 2: Basic 1 \u00b7 Siphon Blade \u00b7 Rare > 3: Basic 2 \u00b7 Leech Grips \u00b7 Rare > 4: Reclaim Pulse \u00b7 Rare > 5: Counterguard \u00b7 Rare"
+    },
+    {
+      "build": "MIXED SWORD + PISTOL",
+      "seed": 1741,
+      "rank": 3,
+      "result": "Complete",
+      "health": 340.0,
+      "maxHealth": 340.0,
+      "valid": true,
+      "loadout": "1: Force Push \u00b7 Rare > 2: Basic 1 \u00b7 Edge Sword \u00b7 Rare > 3: Basic 2 \u00b7 Pulse Pistol \u00b7 Rare > 4: Arc Bolt \u00b7 Rare > 5: Counterguard \u00b7 Rare"
+    },
+    {
+      "build": "MIXED HAMMER + DRAIN",
+      "seed": 1741,
+      "rank": 3,
+      "result": "Complete",
+      "health": 310.0,
+      "maxHealth": 310.0,
+      "valid": true,
+      "loadout": "1: Gravity Well \u00b7 Rare > 2: Basic 1 \u00b7 Impact Hammer \u00b7 Rare > 3: Basic 2 \u00b7 Impact Hammer \u00b7 Rare > 4: Arc Bolt \u00b7 Rare > 5: Drain Brand \u00b7 Rare"
+    },
+    {
+      "build": "MIXED RIFLE + MELEE",
+      "seed": 1741,
+      "rank": 3,
+      "result": "Complete",
+      "health": 340.0,
+      "maxHealth": 340.0,
+      "valid": true,
+      "loadout": "1: Gravity Well \u00b7 Rare > 2: Basic 1 \u00b7 Rail Rifle \u00b7 Rare > 3: Basic 2 \u00b7 Rail Rifle \u00b7 Rare > 4: Steel Jab \u00b7 Rare > 5: Force Push \u00b7 Rare"
+    },
+    {
+      "build": "MIXED FISTS + PISTOL",
+      "seed": 1741,
+      "rank": 3,
+      "result": "Complete",
+      "health": 310.0,
+      "maxHealth": 310.0,
+      "valid": true,
+      "loadout": "1: Drain Brand \u00b7 Rare > 2: Basic 1 \u00b7 Kinetic Fists \u00b7 Rare > 3: Basic 2 \u00b7 Pulse Pistol \u00b7 Rare > 4: Breaker \u00b7 Rare > 5: Reaping Cut \u00b7 Rare"
+    }
+  ]
+}

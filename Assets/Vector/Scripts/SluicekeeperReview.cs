@@ -23,7 +23,7 @@ namespace VectorGame
         }
         void ArrangeDeadeyeComparison()
         {
-            var tether=Deck.Slots.Single(i=>i?.def.id=="VectorTether");var volley=Deck.Slots.Single(i=>i?.def.id=="SuppressiveVolley");var salvo=Deck.Slots.Single(i=>i?.def.id=="BreachSalvo");
+            var tether=Deck.Slots.Single(i=>i?.def.id=="VectorTether"||i?.def.id=="ForcePush");var volley=Deck.Slots.Single(i=>i?.def.id=="SuppressiveVolley");var salvo=Deck.Slots.Single(i=>i?.def.id=="BreachSalvo");
             Deck.Move(Deck.Basics[0],PlaceKind.Sequence,2);Deck.Move(tether,PlaceKind.Sequence,0);Deck.Move(volley,PlaceKind.Sequence,1);Deck.Move(salvo,PlaceKind.Sequence,4);
             if(!Deck.Slots.SequenceEqual(new[]{tether,volley,Deck.Basics[0],Deck.Basics[1],salvo}))throw new InvalidOperationException("Deadeye comparison order failed");
         }

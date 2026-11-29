@@ -22,7 +22,18 @@ Floodworks is now a selectable alternative to Bell Foundry after Cinderworks. It
 
 Next expansion decisions should follow the district comparisons: address demonstrated difficulty or event-value differences before adding district-exclusive items. A small associated item set, further encounter interactions, and campaign consequences remain proposals. See [v0.14 evidence and recommendations](QA/floodworks-district/verification.md).
 
-v0.14.1 completes the reward/counterplay review. The automated Cargo buyer now considers affordable lots; the reroll survival gate uses its existing coherent draft policy. Controlled results recommend an affordable-copy fallback and replacing Tether with Force Push in the Deadeye practice kit, while retaining rifle 42 and Tap 8%. These player-facing recommendations await approval. [Comparison results and limits](QA/floodworks-balance/verification.md) include 100 fixed encounters, 48 saved-state continuations and 12,000 Cargo samples. A small Floodworks item set remains the following content step.
+v0.14.1 completes the reward/counterplay review. The automated Cargo buyer now considers affordable lots; the reroll survival gate uses its existing coherent draft policy. The user approved the affordable-copy fallback and Force Push Deadeye practice kit; **v0.14.2 applies both**, retaining rifle 42, Tap 8%, saved offers and player-authored sequences. [Comparison results and limits](QA/floodworks-balance/verification.md) include 100 fixed encounters, 48 saved-state continuations and 12,000 Cargo samples. [Integration verification](QA/floodworks-approved/verification.md).
+
+### Proposed next slice — v0.15 Floodworks equipment
+
+Prototype two distinct setup/payoff items in the existing rig and armor slots, then compare them at matching rarities before admitting them to the normal reward pool. These are proposals, not implemented unlocks or approved tuning.
+
+| Proposed item | Behavior | Build crossover |
+| --- | --- | --- |
+| **Undertow Rig** | Successfully pushing enemies primes the next weapon hit to create a brief gathering zone at its victim. One zone per sequence; consuming the preparation clears it. | Deadeye can cluster enemies at range after making space; melee and Human Pinball can turn a scattered pack into another AoE opportunity. |
+| **Pressure Vessel** (armor) | Actual barrier/guard absorption stores a capped charge. The next push releases that charge as an additional stagger cone. It needs a separate source of guard/barrier; resistance alone does not charge it. | Counterguard, reload guards and launch barriers can prepare a stronger control action for ranged or close-combat builds. |
+
+Use current rarity outlines, category icons, setup/payoff labels, inventory and three-copy fusion. Higher rarities can improve zone size/duration or the capped stagger effect; do not create extra resource panels or self-triggering chains. Compare Undertow against current gathering/rig options and Pressure Vessel against Ballistic Vest, Duelist and Reclaimer, counting the extra defensive support slot it requires. Include clear native effects and one-line descriptions. Unlock placement and exact numbers remain to be settled after the prototype proves useful.
 
 ### First encounter slice: v0.10 (implemented)
 

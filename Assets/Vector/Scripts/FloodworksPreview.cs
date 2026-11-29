@@ -7,7 +7,7 @@ namespace VectorGame
     public static class Floodworks
     {
         public static readonly string[] Builds={"SAMURAI","HUMAN PINBALL","DEADEYE","SIPHON"};
-        public static readonly string[] BuildHints={"Chain blade actions into a circular slash.","Gather a crowd. Turn bodies into projectiles.","Line up targets and exploit stagger with gunfire.","Mark foes and recover health through damage."};
+        public static readonly string[] BuildHints={"Chain blade actions into a circular slash.","Gather a crowd. Turn bodies into projectiles.","Push crowds back. Stagger and pierce with gunfire.","Mark foes and recover health through damage."};
         static FormationBeat B(int entry,float lane,FormationRole role,float gap)=>new FormationBeat(entry,lane,role,gap);
         static AuthoredFormation F(EncounterRoute id,string name,string cue,params FormationBeat[] beats)=>new AuthoredFormation(id,EncounterRoute.Standard,1,name,cue,beats);
         public static readonly AuthoredFormation Drainage=F(EncounterRoute.DrainageRun,"DRAINAGE RUN","Long approach / pierce the lanes or gather at the merge",
@@ -62,10 +62,11 @@ namespace VectorGame
             if(floodWorld==null)floodWorld=regionalWorld.gameObject.AddComponent<FloodworksWorld>();
             floodWorld.SetVisible(true);floodVisuals.Clear();floodWindups=0;hud?.PrepareFloodworksWorkbench();
         }
-        ControlledCase FloodworksKit(int build,int rank)
+        ControlledCase FloodworksKit(int build,int rank,bool originalDeadeye=false)
         {
+            if(originalDeadeye&&!IsolatedProfile)throw new InvalidOperationException("Legacy kit comparison requires an isolated profile");
             string[] weapons=build==0?new[]{"windkatana","windkatana"}:build==1?new[]{"hammer",""}:build==2?new[]{"rifle",""}:new[]{"siphonblade","leechgrips"};
-            string[] skills=build==0?new[]{"CrescentDraw","PetalFlurry","ReapingCut"}:build==1?new[]{"GravityWell","MassDriver","Breaker"}:build==2?new[]{"VectorTether","SuppressiveVolley","BreachSalvo"}:new[]{"DrainBrand","ReclaimPulse","Counterguard"};
+            string[] skills=build==0?new[]{"CrescentDraw","PetalFlurry","ReapingCut"}:build==1?new[]{"GravityWell","MassDriver","Breaker"}:build==2?new[]{originalDeadeye?"VectorTether":"ForcePush","SuppressiveVolley","BreachSalvo"}:new[]{"DrainBrand","ReclaimPulse","Counterguard"};
             return new ControlledCase{rank=rank,baseRank=rank,weapons=weapons,abilities=skills,
                 helmet=new[]{"surveyor","impactlens","visor","mercylens"}[build],armor=new[]{"duelist","plate","ballisticvest","reclaimer"}[build],
                 boots=new[]{"treads","counterweight","ventgreaves","predator"}[build],rig=new[]{"bladedancer","ricochetcore","rangefinder","amplifier"}[build],

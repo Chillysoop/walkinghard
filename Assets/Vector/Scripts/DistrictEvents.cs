@@ -70,10 +70,11 @@ namespace VectorGame
             if(owned.Length==0)return new RewardOffer(EventPick(EventPool().Where(d=>d.kind==ItemKind.Weapon)));
             var item=owned[eventRandom.Next(owned.Length)];return new RewardOffer(item.def,1,item.rank);
         }
-        void PrepareDistrictEvent()
+        void PrepareDistrictEvent(bool legacyCargo=false)
         {
+            if(legacyCargo&&!IsolatedProfile)throw new InvalidOperationException("Legacy Cargo comparison requires an isolated profile");
             var state=Stop.districtEvent=new DistrictEventState();Stop.variant=eventRandom.Next(3);
-            if(FloodworksDistrict.Events.Contains(Stop.kind)){PrepareFloodDistrictEvent();return;}
+            if(FloodworksDistrict.Events.Contains(Stop.kind)){PrepareFloodDistrictEvent(legacyCargo);return;}
             if(Stop.kind==EncounterRoute.PressureWorks)
             {Stop.stash=eventRandom.Next(2,5);Stop.chance=eventRandom.Next(72,87);Stop.gain=eventRandom.Next(4,8);Stop.harm=Mathf.CeilToInt(MaxHealth*(.025f+(float)eventRandom.NextDouble()*.025f));}
             else if(Stop.kind==EncounterRoute.Rescue)PrepareDistrictRescue();
@@ -105,7 +106,17 @@ namespace VectorGame
             else
             {state.lots.Add(new EventLot{first=EventCopy(),chance=eventRandom.Next(70,86)});Stop.stash=eventRandom.Next(3,6);Stop.harm=Mathf.CeilToInt(MaxHealth*(.03f+(float)eventRandom.NextDouble()*.02f+.02f*(state.lots[0].first.rank-1)));}
         }
-        void PrepareFloodDistrictEvent()
+        // Keep the original copy when affordable. A separate stream preserves
+        // the unfamiliar lot and all future event draws. Terms freeze at opening.
+        void ApplyAffordableCargo(EventLot lot,int seed)
+        {
+            if(lot.price<=Salvage)return;
+            var eligible=Deck.Items.Where(i=>i!=Deck.Fists&&i.rank<5&&Deck.EventRewardAllowed(i.def)).GroupBy(i=>i.def.id)
+                .Select(g=>g.OrderByDescending(i=>i.rank).First()).Where(i=>CopyCost(i.rank)<=Salvage).OrderBy(i=>i.def.id,StringComparer.Ordinal).ToArray();
+            if(eligible.Length==0)return;
+            var copy=eligible[new System.Random(seed^0x14ca690).Next(eligible.Length)];lot.first=new RewardOffer(copy.def,1,copy.rank);lot.price=CopyCost(copy.rank);
+        }
+        void PrepareFloodDistrictEvent(bool legacyCargo=false)
         {
             var s=Stop.districtEvent;
             if(Stop.kind==EncounterRoute.RecoveredCargo)
@@ -113,6 +124,7 @@ namespace VectorGame
                 var copy=EventCopy();var gear=EventPool().Where(d=>d.kind==ItemKind.Weapon||d.kind==ItemKind.Rig||d.kind==ItemKind.Helmet||d.kind==ItemKind.Armor||d.kind==ItemKind.Boots).ToArray();
                 var novel=gear.Where(d=>!Deck.Items.Any(i=>i.def==d)).ToArray();if(novel.Length==0)novel=gear.Where(d=>d!=copy.def).ToArray();
                 foreach(var o in new[]{copy,new RewardOffer(EventPick(novel),1,ItemRarity.Roll(eventRandom))})s.lots.Add(new EventLot{first=o,price=CopyCost(o.rank),chance=100});
+                if(!legacyCargo)ApplyAffordableCargo(s.lots[0],Seed);
             }
             else
             {

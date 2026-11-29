@@ -35,6 +35,7 @@ namespace VectorGame
                 if(novel.Length==0)novel=gear.Where(d=>d!=copy.def).ToArray();
                 var discovery=new RewardOffer(EventPick(novel),1,ItemRarity.Roll(eventRandom));
                 s.lots=new[]{copy,discovery}.Select(o=>new EventLot{first=o,price=CopyCost(o.rank),chance=100}).ToArray();
+                ApplyAffordableCargo(s.lots[0],Seed);
             }
             else s.lots=new[]{new EventLot{first=new RewardOffer(EventPick(pool),1,ItemRarity.Roll(eventRandom)),chance=s.chance}};
         }
