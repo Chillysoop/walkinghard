@@ -50,3 +50,10 @@ __pycache__/
 /QA/build-clarity/draft-audit/
 /QA/build-clarity/analysis-working.txt
 /QA/build-clarity/final-constellation/
+
+# Research workers retain isolated profiles locally; curated evidence is tracked.
+/QA/build-reliability/pilot/
+/QA/build-reliability/comparisons/
+/QA/build-reliability/regression/
+/QA/build-reliability/analysis-working.txt
+/QA/build-reliability/guarded/
