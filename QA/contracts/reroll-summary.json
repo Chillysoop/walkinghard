@@ -1,0 +1,25 @@
+{
+  "scripted": {
+    "passed": false,
+    "result": "Defeated",
+    "seed": 1741,
+    "wave": null,
+    "health": 0.0,
+    "orderErrors": 0,
+    "visibleSpawns": 0,
+    "mechanicAssertions": 973,
+    "loadout": "1: Basic 1 \u00b7 Pile Knuckles \u00b7 Common > 2: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 3: Vector Tether \u00b7 Common > 4: Vector Sling \u00b7 Common > 5: Arc Bolt \u00b7 Rare"
+  },
+  "projected": {
+    "passed": true,
+    "result": "Complete",
+    "seed": 1741,
+    "wave": null,
+    "health": 182.99998474121094,
+    "orderErrors": 0,
+    "visibleSpawns": 0,
+    "mechanicAssertions": 973,
+    "loadout": "1: Breaker \u00b7 Rare > 2: Breaker \u00b7 Common > 3: Breaker \u00b7 Rare > 4: Basic 1 \u00b7 Pile Knuckles \u00b7 Common > 5: Basic 2 \u00b7 Kinetic Fists \u00b7 Common"
+  },
+  "installedAssemblySha256": "629a9365b841b1cc479b99721f3d28addec8f839595ded0942c3a3bfcca72f5a"
+}

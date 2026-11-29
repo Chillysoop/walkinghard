@@ -70,6 +70,7 @@ namespace VectorGame
         }
         void Intro(float w,float h)
         {
+            if(game.ContractsOpen){ContractMenu(w,h);return;}
             if(expeditionArchive){ExpeditionRecords(w,h);return;}
             float x=w/2-290,y=Mathf.Max(30,(h-600)/2);Panel(new Rect(x,y,580,600));
             Label(new Rect(x+40,y+30,500,36),"WALKING HARD",32,white,true);
@@ -78,7 +79,8 @@ namespace VectorGame
             var play=PlayButtonRect(w,h);Plate(play,play.Contains(Pointer)?new Color(.07f,.18f,.21f,.98f):ink,Accent,7,2);Label(play,"PLAY  [ ENTER ]",20,white,true,TextAnchor.MiddleCenter);
             if(Event.current.button==0&&HandlePlayPointer(Event.current.type,Pointer,w,h))Event.current.Use();
             Label(new Rect(x+40,y+350,500,38),game.HasCheckpoint?"Your journey is saved. Continue from the Dead Letter Office.":"Begin in the Dead Letter Office. Sparks and unlocks persist.",14,muted);
-            if(Button(new Rect(x+40,y+407,500,42),"HOW TO PLAY  [ T ]"))game.BeginTutorial();
+            if(Button(new Rect(x+40,y+407,242,42),"HOW TO PLAY  [ T ]"))game.BeginTutorial();
+            if(Button(new Rect(x+298,y+407,242,42),"CHALLENGE CONTRACTS"))game.OpenContracts();
             if(Button(new Rect(x+40,y+465,500,42),"RECOVERED RECORDS · "+game.ArchiveCount+" / 8"))expeditionArchive=true;
             if(Button(new Rect(x+40,y+531,180,38),"QUIT"))game.Quit();
             Label(new Rect(x+242,y+537,298,25),"v"+Application.version,12,muted,false,TextAnchor.UpperRight);
@@ -199,7 +201,7 @@ namespace VectorGame
             else Label(new Rect(x+32,y+66,896,60),"YOUR ORDER. YOUR FIGHT.",40,white,true);
             Label(new Rect(x+32,y+137,896,40),game.Deck.Loadout,17,muted);
             string[] values={game.Score.Banked.ToString("N0"),game.Kills.ToString(),game.Score.Best.ToString("N0"),game.CollisionHits.ToString()};
-            string[] labels={"SCORE","KILLS","BEST COMBO","COLLISION HITS"};
+            string[] labels={game.ActiveContract==null?"SCORE":game.ActiveContract.name.ToUpperInvariant()+" SCORE","KILLS","BEST COMBO","COLLISION HITS"};
             for(int i=0;i<4;i++){Label(new Rect(x+32+i*226,y+194,212,42),values[i],33,white,true);Label(new Rect(x+32+i*226,y+241,212,20),labels[i],13,muted);}
             Rect viewport=new Rect(x+28,y+282,904,235);float contentHeight=(game.JourneyActive?130:0)+240+game.RunHistory.encounters.Count*23+game.Waves.Count*23+game.RecordedItems.Length*41+game.InteractionNotes.Count*19+25;
             recapScroll=GUI.BeginScrollView(viewport,recapScroll,new Rect(0,0,880,contentHeight));
@@ -210,8 +212,9 @@ namespace VectorGame
             foreach(var note in game.InteractionNotes){Label(new Rect(4,rowY,870,18),note.Key+" × "+note.Value,11,Accent);rowY+=19;}
             GUI.EndScrollView();
             if(Button(new Rect(x+32,y+534,430,46),game.ChapterActive?"RETURN TO OFFICE · "+game.ChapterSparks+" SPARKS EARNED":"DEAD LETTER OFFICE",true))game.Play();
-            if(Button(new Rect(x+478,y+534,290,46),"NEW JOURNEY"))game.StartChapter();
+            if(Button(new Rect(x+478,y+534,290,46),game.ActiveContract==null?"NEW JOURNEY":"RETRY CONTRACT"))game.StartChapter(game.ActiveContract?.id);
             if(Button(new Rect(x+784,y+534,144,46),"MAIN MENU"))game.MainMenu();
+            if(game.ActiveContract!=null)Label(new Rect(x+32,y+585,896,18),game.ContractMessage,11,muted);
         }
     }
 }

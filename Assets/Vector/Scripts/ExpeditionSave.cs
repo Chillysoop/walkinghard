@@ -9,7 +9,7 @@ namespace VectorGame
     [Serializable] public sealed class SavedRoadFork {public Vector3 origin;public int side;}
     [Serializable] public sealed class ExpeditionCheckpoint
     {
-        public int schema=16;
+        public int schema=17;
         public JourneyPacingLog pacing;
         public string rules="continuance-1",tuning;
         public bool chapterMode;public ChapterRun chapter;
@@ -69,12 +69,12 @@ ExpeditionActive Salvage Stop eventRandom salvageWave RunHistory";
             catch(Exception){archive=new ExpeditionArchive();}
             archive.records=(archive.records??new List<int>()).Where(i=>i>=0&&i<8).Distinct().ToList();
             legacyReviewAccess=Array.Exists(args,a=>a.EndsWith("Review",StringComparison.Ordinal)||a=="-vectorQA");
-            LoadOffice();RetireOldCheckpoint();RefreshResumeLabel();
+            LoadOffice();LoadChallengeRecords();RetireOldCheckpoint();RefreshResumeLabel();
         }
         void RefreshResumeLabel()
         {
             ResumeLabel="";if(!HasCheckpoint)return;
-            try{var saved=ReadCheckpoint();ResumeLabel="RESUME · CHECKPOINT "+saved.wave;}
+            try{var saved=ReadCheckpoint();ResumeLabel="RESUME · "+(saved.chapter?.contract==null?"CHECKPOINT":ChallengeContract.Find(saved.chapter.contract.id).name.ToUpperInvariant())+" "+saved.wave;}
             catch(Exception){ResumeLabel="RESUME · CHECK SAVE";}
         }
         static void AtomicWrite(string path,string text)
@@ -88,7 +88,10 @@ ExpeditionActive Salvage Stop eventRandom salvageWave RunHistory";
         {
             var info=new FileInfo(SavePath);if(info.Length>64000000)throw new InvalidOperationException("Checkpoint too large");
             var data=JsonUtility.FromJson<ExpeditionCheckpoint>(File.ReadAllText(SavePath));
-            if(data==null||!(data.schema==1&&data.rules=="expedition-stops-1"||data.schema==2&&data.rules=="cinderworks-crews-1"||data.schema==3&&data.rules=="shift-foreman-1"||data.schema==4&&data.rules=="cinderworks-variety-1"||data.schema==5&&data.rules=="cinderworks-chapter-1"||(data.schema>=6&&data.schema<=16)&&data.rules=="continuance-1")||data.wave<1||data.wave>(data.schema>=6?21:7)||data.actors.Count>3000||data.roads.Count>(data.schema>=6?9:2))throw new InvalidOperationException("Unsupported checkpoint");
+            if(data==null||!(data.schema==1&&data.rules=="expedition-stops-1"||data.schema==2&&data.rules=="cinderworks-crews-1"||data.schema==3&&data.rules=="shift-foreman-1"||data.schema==4&&data.rules=="cinderworks-variety-1"||data.schema==5&&data.rules=="cinderworks-chapter-1"||(data.schema>=6&&data.schema<=17)&&data.rules=="continuance-1")||data.wave<1||data.wave>(data.schema>=6?21:7)||data.actors.Count>3000||data.roads.Count>(data.schema>=6?9:2))throw new InvalidOperationException("Unsupported checkpoint");
+            // Unity serializes null nested records as empty objects; normalize only that exact sentinel.
+            if(data.chapter?.contract?.Empty==true)data.chapter.contract=null;
+            if(data.schema<17&&data.chapter?.contract!=null)throw new InvalidOperationException("Contract in legacy checkpoint");
             if(data.schema>=4&&(data.itinerary==null||!data.itinerary.Valid()))throw new InvalidOperationException("Invalid expedition itinerary");
             if(!data.chapterMode)data.chapter=null;
             if(data.chapterMode&&(data.chapter==null||!data.chapter.Valid()||data.wave>(data.chapter.definition==LongJourney.Id?21:6)))throw new InvalidOperationException("Invalid chapter checkpoint");
@@ -133,7 +136,7 @@ ExpeditionActive Salvage Stop eventRandom salvageWave RunHistory";
                     bool Finite(Vector3 v)=>float.IsFinite(v.x)&&float.IsFinite(v.y)&&float.IsFinite(v.z)&&v.sqrMagnitude<10000000;
                     if(body.bones==null||body.bones.Length!=11||!Finite(body.position)||!Finite(body.velocity)||body.bones.Any(b=>!Finite(b.position)||!Finite(b.velocity))||body.caps.Any(c=>c.bone<0||c.bone>=11))throw new InvalidOperationException("Invalid body snapshot");
                 }
-                replacing=true;loadingCheckpoint=true;ExpeditionActive=true;Begin(true);JsonUtility.FromJsonOverwrite(saved.tuning,tuning);codec.Apply(this);if(!saved.graph.roots.Any(r=>r.name=="RunHistory"))RunHistory=new RunHistoryData{complete=false};expeditionPlan=saved.schema<4?ExpeditionPlan.Create(Seed,true):saved.itinerary;chapterRun=saved.chapter;chapterRequested=chapterRun!=null;BindChapterRewards();OfficeOpen=false;roads.ForwardOnly=JourneyActive;
+                replacing=true;loadingCheckpoint=true;ExpeditionActive=true;Begin(true);JsonUtility.FromJsonOverwrite(saved.tuning,tuning);codec.Apply(this);if(!saved.graph.roots.Any(r=>r.name=="RunHistory"))RunHistory=new RunHistoryData{complete=false};expeditionPlan=saved.schema<4?ExpeditionPlan.Create(Seed,true):saved.itinerary;chapterRun=saved.chapter;if(chapterRun?.contract!=null)chapterRun.contract.mixedVersion|=chapterRun.contract.version!=Application.version;chapterRequested=chapterRun!=null;BindChapterRewards();OfficeOpen=ContractsOpen=false;roads.ForwardOnly=JourneyActive;
                 foreach(var map in saved.roads){var fork=roads.Split(map.origin,0);roads.Follow(fork,map.side);forkVisual=fork;}
                 RefreshExpeditionRoads();
                 Deck.Fused+=MergeKillCounts;
@@ -161,7 +164,7 @@ ExpeditionActive Salvage Stop eventRandom salvageWave RunHistory";
         void FinishExpeditionStorage()
         {
             if(!ExpeditionActive||checkpointEnded||State!=RunState.Complete&&State!=RunState.Defeated)return;
-            if(!SyncChapterProgress())return;checkpointEnded=true;
+            if(!SyncChapterProgress()||!SaveChallengeResult())return;checkpointEnded=true;
             if(qa||simulation)return;SaveFinishedJourneyTiming();
             try{if(File.Exists(SavePath))File.Delete(SavePath);if(File.Exists(SavePath+".bak"))File.Delete(SavePath+".bak");ResumeLabel="";SaveMessage="Expedition ended";}
             catch(Exception e){Debug.LogWarning("CHECKPOINT_END: "+e.Message);}

@@ -65,3 +65,6 @@ __pycache__/
 /QA/human-pinball/work-*/
 /QA/human-pinball/initial-mechanics/
 /QA/human-pinball/regression/
+
+# Contract working profiles/logs; curated evidence is tracked separately.
+/QA/contracts/work-*/

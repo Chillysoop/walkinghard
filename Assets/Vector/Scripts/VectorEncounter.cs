@@ -193,6 +193,8 @@ namespace VectorGame
             if(Array.IndexOf(args,"-combatPreview")>=0)BeginCombatPreview();
             if(Array.IndexOf(args,"-bladeBalance")>=0)StartCoroutine(ReviewBladeBalance());
             if(Array.IndexOf(args,"-pinballReview")>=0)StartCoroutine(ReviewHumanPinball());
+            if(Array.IndexOf(args,"-coreBalance")>=0)StartCoroutine(ReviewCoreBalance());
+            if(Array.IndexOf(args,"-contractReview")>=0)StartCoroutine(ReviewContracts());
             if(Array.IndexOf(args,"-constellationReview")>=0)StartCoroutine(ReviewConstellation());
             if(Array.IndexOf(args,"-combatFeelReview")>=0)StartCoroutine(ReviewCombatFeel());
             if(Array.IndexOf(args,"-combatPreviewCheck")>=0)StartCoroutine(CheckCombatPreview());
@@ -303,7 +305,7 @@ namespace VectorGame
         }
         void BeginWave()
         {
-            ResetBladeDancer();routeSpawn=waveEntryBeat=0;
+            ResetBladeDancer();BeginContractEncounter();routeSpawn=waveEntryBeat=0;
             hero.EquipWeapons(Deck.WeaponFor(Deck.Basics[0]).def.weapon,Deck.WeaponFor(Deck.Basics[1]).def.weapon,Deck.TwoHanded);
             hero.WeaponIdentity(Deck.WeaponFor(Deck.Basics[0]),Deck.WeaponFor(Deck.Basics[1]));
             if(qa)QABeginWeapons();
@@ -329,6 +331,7 @@ namespace VectorGame
         float SpawnRange(float min,float max)=>Mathf.Lerp(min,max,(float)spawnRandom.NextDouble());
         void Update()
         {
+            if(ContractsOpen){foreach(var key in new[]{KeyCode.Return,KeyCode.Escape,KeyCode.LeftArrow,KeyCode.RightArrow})if(Input.GetKeyDown(key))HandleJourneyKey(key);return;}
             if(TutorialActive){StepTutorial(Time.unscaledDeltaTime);return;}
             if(MechanicReview){StepMechanicReview(Time.unscaledDeltaTime);return;}
             if(CombatPreviewActive){StepCombatPreview(Time.unscaledDeltaTime);return;}
@@ -401,9 +404,10 @@ namespace VectorGame
             else if(spawnTimer<=0&&(!CleaningUp||ChampionDue||ChampionEscort()!=null)&&enemies.Count<tuning.maximumEnemies)
             {
                 if(finaleActive){for(int n=0;n<3;n++)SpawnEntry(2);}
-                else {SpawnEntry(NextFormationEntry());if(CurrentFormation==null&&(Wave==1||Wave==3||Wave==6)&&entryTurn%4==0)SpawnEntry(NextFormationEntry());}
+                else {SpawnEntry(NextFormationEntry());if((!ContractEncounter||ActiveContract.id=="cargo")&&CurrentFormation==null&&(Wave==1||Wave==3||Wave==6)&&entryTurn%4==0)SpawnEntry(NextFormationEntry());}
                 float pressure=((Wave-1)+Mathf.Clamp01(WaveElapsed/ArrivalDuration))/WaveCount;
-                spawnTimer=finaleActive?1.6f:Mathf.Lerp(tuning.firstSpawnInterval,tuning.finalSpawnInterval,pressure)*SpawnRange(.85f,1.1f)*FormationInterval()*JourneyArrivalScale;
+                float baseInterval=finaleActive?0:Mathf.Lerp(tuning.firstSpawnInterval,tuning.finalSpawnInterval,pressure)*SpawnRange(.85f,1.1f);
+                spawnTimer=finaleActive?1.6f:ContractInterval(baseInterval*FormationInterval()*JourneyArrivalScale,baseInterval);
             }
             long perf=System.Diagnostics.Stopwatch.GetTimestamp();StepSignatures(dt);ProfileSim(0,ref perf);StepEnemies(dt);ProfileSim(1,ref perf);StepHero(dt);ProfileSim(2,ref perf);if(qa&&!simulation)QACheckWeapons();if(FastSimulation)StepFastPhysics(dt);else{long m=System.Diagnostics.Stopwatch.GetTimestamp();ShoveWalkingBodies(dt);long n=System.Diagnostics.Stopwatch.GetTimestamp();bodyMotionProfile[0]+=n-m;Physics.SyncTransforms();long q=System.Diagnostics.Stopwatch.GetTimestamp();bodyMotionProfile[1]+=q-n;Physics.Simulate(dt);bodyMotionProfile[2]+=System.Diagnostics.Stopwatch.GetTimestamp()-q;}ProfileSim(3,ref perf);ProcessContacts();ProfileSim(4,ref perf);
             StepFreightBodies(dt);StepBodies(dt);fx.Step(dt);UpdateCamera(dt);ResolveRearBoundary();ProfileSim(5,ref perf);if(simulation)ValidateSimulationStep(dt);
@@ -432,11 +436,12 @@ namespace VectorGame
             bool champion=!boss&&ChampionDue;
             var crew=boss?CrewRole.None:champion?(SpawnChampionKind==0?CrewRole.Freight:CrewRole.None):forcedCrew??ChampionEscort()??(formationBeat!=null?FormationCrew(formationBeat):NextCrew());if(crew!=CrewRole.None){heavy=crew==CrewRole.Freight;shooter=false;}if(!boss)RegionalArrival(crew,ref heavy,ref shooter);if(champion){heavy=true;shooter=false;}
             if(formationBeat!=null){heavy=formationBeat.role==FormationRole.Heavy||crew==CrewRole.Freight;shooter=formationBeat.role==FormationRole.Gunner&&enemies.Count(e=>e.shooter)<4;}
+            ContractHeavy(ref heavy,shooter,champion,crew,formationBeat);
             var e=new Enemy{id=++nextId,heavy=heavy,boss=boss,shooter=shooter,health=tuning.enemyHealth*(boss?24:EnemyRoleHealth(heavy,crew,champion))*EnemyHealthScale,cooldown=CombatRange(.3f,1.4f),radius=CombatRange(2.4f,3.6f),orbit=combatRandom.NextDouble()<.5?-1:1,phase=CombatRange(0,6.28f),entering=door!=null,doorway=door!=null?door.exit:Vector3.zero};
             if(IsSpecialist(crew))e.radius=crew==CrewRole.Linebreaker?6:7;
             if(shooter)e.radius=6.5f;e.maxHealth=e.health;e.rig=new FighterRig(boss?"Warden":shooter?"Shooter":heavy?"Enforcer":"Raider",actors,false,heavy,e.id^Seed,FastSimulation);e.rig.Root.position=p;if(boss)e.rig.Root.localScale*=1.4f;
             if(shooter)e.rig.RangedEquipment();
-            e.crew=crew;e.crewCooldown=1.5f;if(crew==CrewRole.None&&!champion)ConfigureRouteEnemy(e);else e.rig.CrewEquipment(crew);ConfigureFormationActor(e,formationBeat,door);InitializeDurability(e,champion,champion?SpawnChampionKind:0);e.physics=new FighterPhysics(e.rig,e.id,this,false,heavy);enemies.Add(e);byId.Add(e.id,e);Spawned++;if(formationBeat!=null)routeSpawn++;
+            e.crew=crew;e.crewCooldown=1.5f;if(crew==CrewRole.None&&!champion)ConfigureRouteEnemy(e);else e.rig.CrewEquipment(crew);ConfigureFormationActor(e,formationBeat,door);ContractCargo(e,champion);InitializeDurability(e,champion,champion?SpawnChampionKind:0);e.physics=new FighterPhysics(e.rig,e.id,this,false,heavy);enemies.Add(e);byId.Add(e.id,e);Spawned++;if(formationBeat!=null)routeSpawn++;
             if(shooter)RangedSpawned++;
             if(!FastSimulation)foreach(var body in corpses)if(body.rig.Root.gameObject.activeSelf)body.physics.IgnoreWalker(e.physics,body.freightLeft<=0&&!flights.Exists(f=>f.body==body));
             if(door==null)HorizonEntries++;else if(door.side<0)LeftEntries++;else RightEntries++;

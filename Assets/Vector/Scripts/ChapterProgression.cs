@@ -25,8 +25,8 @@ namespace VectorGame
     }
     [Serializable] public sealed class ChapterRun
     {
-        public string definition=LongJourney.Id,id;public List<string> unlocks=new List<string>();public int cleared,rescued;public bool complete;
-        public bool Valid()=>(definition==CinderworksChapter.Id||definition==LongJourney.Id)&&Guid.TryParse(id,out _)&&unlocks!=null&&unlocks.All(x=>Constellation.Nodes.Any(n=>n.item==x))&&cleared>=0&&cleared<=(definition==LongJourney.Id?21:6)&&rescued>=0&&rescued<=27&&(!complete||cleared==(definition==LongJourney.Id?21:6));
+        public string definition=LongJourney.Id,id;public List<string> unlocks=new List<string>();public int cleared,rescued;public bool complete;public ChallengeRun contract;
+        public bool Valid()=>(contract==null||contract.Valid())&&(definition==CinderworksChapter.Id||definition==LongJourney.Id)&&Guid.TryParse(id,out _)&&unlocks!=null&&unlocks.All(x=>Constellation.Nodes.Any(n=>n.item==x))&&cleared>=0&&cleared<=(definition==LongJourney.Id?21:6)&&rescued>=0&&rescued<=27&&(!complete||cleared==(definition==LongJourney.Id?21:6));
     }
     [Serializable] public sealed class ChapterReceipt {public string id;public int cleared,rescued;public bool complete,seal;}
     [Serializable] public sealed class OfficeProfile
@@ -93,7 +93,8 @@ namespace VectorGame
         void ResetChapterRun()
         {
             OfficeOpen=false;if(loadingCheckpoint)return;
-            chapterRun=ExpeditionActive&&chapterRequested?new ChapterRun{definition=legacyChapterReview?CinderworksChapter.Id:LongJourney.Id,id=Guid.NewGuid().ToString("N"),unlocks=new List<string>(office.unlocks)}:null;
+            chapterRun=ExpeditionActive&&chapterRequested?new ChapterRun{definition=legacyChapterReview?CinderworksChapter.Id:LongJourney.Id,id=Guid.NewGuid().ToString("N"),unlocks=new List<string>(office.unlocks),contract=requestedContract==null?null:new ChallengeRun{id=requestedContract,version=Application.version}}:null;
+            requestedContract=null;ContractsOpen=false;
         }
         bool ChapterRewardAllowed(ItemDefinition item)=>!ChapterActive||!Constellation.Nodes.Any(n=>n.item==item.id)||chapterRun.unlocks.Contains(item.id);
         void BindChapterRewards(){Deck.RewardFilter=ChapterRewardAllowed;}
@@ -117,14 +118,15 @@ namespace VectorGame
         void RecordChapterRescue(){if(ChapterActive){chapterRun.rescued++;SyncChapterProgress();}}
         public void OpenOffice()
         {
+            if(!SaveChallengeResult())return;
             if(ChapterActive&&!SyncChapterProgress())return;
             if(ExpeditionActive&&State==RunState.Drafting&&!SaveCheckpoint())return;
             FinishExpeditionStorage();MainMenu();OfficeOpen=true;hud.FitOfficeChart();
         }
         public void CloseOffice(){OfficeOpen=false;}
-        public bool StartChapter()
+        public bool StartChapter(string contract=null)
         {
-            if(!officeStorageReady)return false;chapterRequested=true;BeginExpedition();return true;
+            if(!officeStorageReady||contract!=null&&(!challengeStorageReady||ChallengeContract.Find(contract)==null)||!SaveChallengeResult())return false;requestedContract=contract;chapterRequested=true;BeginExpedition();return true;
         }
     }
 }

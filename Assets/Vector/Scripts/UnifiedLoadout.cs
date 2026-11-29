@@ -112,7 +112,7 @@ namespace VectorGame
             AddSocketRegions();AuditWorkbenchText(mountW,cellW,cellH,cardW);
             if(!iconGuide&&!waveDetails)HandleLoadoutInput();
             loadoutHover=ResolveLoadoutHover();
-            Label(new Rect(30,16,600,20),"DEAD LETTER OFFICE / FIELD TERMINAL  ·  COMBAT PAUSED",11,TabletText,true);
+            Label(new Rect(30,16,600,20),game.ActiveContract==null?"DEAD LETTER OFFICE / FIELD TERMINAL  ·  COMBAT PAUSED":game.ActiveContract.name.ToUpperInvariant()+" / CONTRACT  ·  COMBAT PAUSED",11,TabletText,true);
             string phase=game.OpeningDraft?"Opening pick "+(game.OpeningPicks+1)+" / 2":"Checkpoint "+game.Wave.ToString("00");
             if(game.JourneyActive)phase="District "+(game.District+1)+" / "+phase;
             Label(new Rect(20,36,750,32),phase+" · "+(d.RewardClaimed?"Reward taken":"Choose one reward"),24,white,true);

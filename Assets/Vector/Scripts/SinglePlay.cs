@@ -8,9 +8,10 @@ namespace VectorGame
     {
         bool legacyReviewAccess,retiredCheckpoint;
         public void Play()=>OpenOffice();
-        public void RestartJourney(){if(CombatPreviewActive){Begin();return;}StartChapter();}
+        public void RestartJourney(){if(CombatPreviewActive){Begin();return;}StartChapter(ActiveContract?.id);}
         public void HandleJourneyKey(KeyCode key)
         {
+            if(ContractsOpen){if(key==KeyCode.Return)StartSelectedContract();else if(key==KeyCode.Escape)CloseContracts();else if(key==KeyCode.LeftArrow)SelectContract(ContractSelection-1);else if(key==KeyCode.RightArrow)SelectContract(ContractSelection+1);return;}
             if(OfficeOpen)return;
             if(key==KeyCode.Return&&(State==RunState.Ready||State==RunState.Complete||State==RunState.Defeated))Play();
             else if(key==KeyCode.R){if(State==RunState.Ready)Play();else RestartJourney();}
@@ -35,6 +36,6 @@ namespace VectorGame
     {
         internal Rect PlayButtonRect(float w,float h)=>new Rect(w/2-250,Mathf.Max(30,(h-600)/2)+280,500,55);
         internal bool HandlePlayPointer(EventType type,Vector2 point,float w,float h)
-        {if(type!=EventType.MouseDown||game.State!=VectorEncounter.RunState.Ready||game.OfficeOpen||!PlayButtonRect(w,h).Contains(point))return false;game.Play();return true;}
+        {if(type!=EventType.MouseDown||game.State!=VectorEncounter.RunState.Ready||game.OfficeOpen||game.ContractsOpen||!PlayButtonRect(w,h).Contains(point))return false;game.Play();return true;}
     }
 }

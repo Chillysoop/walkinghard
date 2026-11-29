@@ -1,0 +1,28 @@
+{
+  "beforeSha256": "1F651B69FE17DE41EC28432EC633C3AA6FB511AFB775C2C37FAB1DC1F78D406B",
+  "methodCount": 3907,
+  "changedMethods": [
+    "System.Boolean VectorGame.VectorEncounter::SaveChallengeResult()",
+    "System.String VectorGame.BladeDancerContent::Short(System.String)",
+    "System.String VectorGame.ConstellationContent::Short(System.String)",
+    "System.Void VectorGame.PrototypeHUD::Summary(System.Single,System.Single)",
+    "System.Void VectorGame.VectorEncounter::CheckContracts(System.Action`2<System.Boolean,System.String>)",
+    "System.Void VectorGame.VectorEncounter::OpenOffice()"
+  ],
+  "addedMethods": [
+    "System.Boolean VectorGame.VectorEncounter/<>c__DisplayClass348_1::<CheckContracts>b__7(VectorGame.VectorEncounter/Flight)",
+    "System.Boolean VectorGame.VectorEncounter/<>c::<CheckContracts>b__348_0(VectorGame.ChallengeRecord)",
+    "System.Boolean VectorGame.VectorEncounter/<>c::<CheckContracts>b__348_2(VectorGame.RewardOffer)",
+    "System.Boolean VectorGame.VectorEncounter/<>c::<CheckContracts>b__348_6(VectorGame.VectorEncounter/Enemy)",
+    "System.String VectorGame.VectorEncounter/<>c::<CheckContracts>b__348_4(VectorGame.RewardOffer)",
+    "System.Void VectorGame.VectorEncounter::<CheckContracts>g__Result|348_1(System.String,System.Int32,System.Int32,VectorGame.VectorEncounter/<>c__DisplayClass348_0&)"
+  ],
+  "removedMethods": [
+    "System.Boolean VectorGame.VectorEncounter/<>c__DisplayClass348_1::<CheckContracts>b__6(VectorGame.VectorEncounter/Flight)",
+    "System.Boolean VectorGame.VectorEncounter/<>c::<CheckContracts>b__348_1(VectorGame.RewardOffer)",
+    "System.Boolean VectorGame.VectorEncounter/<>c::<CheckContracts>b__348_4(VectorGame.VectorEncounter/Enemy)",
+    "System.String VectorGame.VectorEncounter/<>c::<CheckContracts>b__348_2(VectorGame.RewardOffer)",
+    "System.Void VectorGame.VectorEncounter::<CheckContracts>g__Result|348_0(System.String,System.Int32,System.Int32,VectorGame.VectorEncounter/<>c__DisplayClass348_0&)"
+  ],
+  "afterSha256": "642E3D94A8DB5C2F36419F6E065E403EAE6FA06323D01F4E1B75F8D09FF059AF"
+}

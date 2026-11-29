@@ -258,6 +258,13 @@ The main engineering foundation is replacing hardcoded wave-eight and checkpoint
 The user selected an extension of Sever for the samurai-inspired archetype. v0.11 adds Windcutter Katana, Crescent Draw, Petal Flurry, Blade Dancer Rig and Thousand Cuts. The offshoot rewards three consecutive landed blade actions, supports paired one-handed and locked two-handed swords, and reuses the existing rarity/fusion/ultimate rules. See DESIGN.md and QA/blade-dancer/verification.md. This authorizes no additional class, chart branch, currency, encounter count or boss change.
 
 
-## Implemented Human Pinball capstone � November 28, 2026
+## Implemented Human Pinball capstone — November 28, 2026
 
-v0.11.3 adds Ricochet Core to the existing Impact branch, with the bounded rebound rules in DESIGN.md and an immediate Human Pinball Combat Preview. Alongside Blade Dancer this supplies the roadmap's two initial archetype prototypes. Comparison evidence and proposed follow-up tuning are in QA/human-pinball/verification.md; further capstones and contracts remain proposals.
+v0.11.3 adds Ricochet Core to the existing Impact branch, with the bounded rebound rules in DESIGN.md and an immediate Human Pinball Combat Preview. Alongside Blade Dancer this supplies the roadmap's two initial archetype prototypes. Comparison evidence and proposed follow-up tuning are in QA/human-pinball/verification.md; further capstones remain proposals; the first three contracts are implemented below.
+
+
+## Implemented optional contracts — November 28, 2026
+
+v0.12 adds Rush Hour, Heavy Freight, and Live Cargo as optional 21-encounter journeys selected from the main menu. These reuse existing enemy roles, hidden entrances, item pools, rewards, and bosses. They change encounter pressure without new currencies or equipment slots. A saved run retains its rule; retry repeats the contract with a new run. Local best scores are separate by contract, rule revision, and game version; cross-version resumes do not compete with fresh runs in the current version. See DESIGN.md and QA/contracts/verification.md for the exact rules and comparisons.
+
+The next expansion decision remains an alternate district versus another build-defining item. Use these contract comparisons to identify missing combat options before expanding the item pool. Ricochet Core tuning remains an experiment pending approval.
