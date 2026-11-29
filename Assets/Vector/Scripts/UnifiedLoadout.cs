@@ -112,17 +112,18 @@ namespace VectorGame
             AddSocketRegions();AuditWorkbenchText(mountW,cellW,cellH,cardW);
             if(!iconGuide&&!waveDetails)HandleLoadoutInput();
             loadoutHover=ResolveLoadoutHover();
-            Label(new Rect(30,16,600,20),game.ActiveContract==null?"DEAD LETTER OFFICE / FIELD TERMINAL  ·  COMBAT PAUSED":game.ActiveContract.name.ToUpperInvariant()+" / CONTRACT  ·  COMBAT PAUSED",11,TabletText,true);
+            Label(new Rect(30,16,600,20),game.FloodworksActive?"FLOODWORKS / PRACTICE · COMBAT PAUSED":game.ActiveContract==null?"DEAD LETTER OFFICE / FIELD TERMINAL  ·  COMBAT PAUSED":game.ActiveContract.name.ToUpperInvariant()+" / CONTRACT  ·  COMBAT PAUSED",11,TabletText,true);
             string phase=game.OpeningDraft?"Opening pick "+(game.OpeningPicks+1)+" / 2":"Checkpoint "+game.Wave.ToString("00");
             if(game.JourneyActive)phase="District "+(game.District+1)+" / "+phase;
-            Label(new Rect(20,36,750,32),phase+" · "+(d.RewardClaimed?"Reward taken":"Choose one reward"),24,white,true);
+            Label(new Rect(20,36,750,32),game.FloodworksActive?Floodworks.Builds[game.FloodworksBuild]+" / PREPARE YOUR BUILD":phase+" · "+(d.RewardClaimed?"Reward taken":"Choose one reward"),24,white,true);
             var nextFormation=AuthoredFormations.All.FirstOrDefault(f=>game.NextThreat.StartsWith(f.name+" ·"));
             Label(new Rect(20,72,nextFormation==null?w-40:w-510,18),d.RewardClaimed?"Your build is ready. Rearrange items, or continue.":d.WeaponDiscovery?"Third card: a less recently offered weapon. Select a reward, then hover a slot to compare.":"Select an item, then hover a slot to compare. Click the slot or drag to equip.",12,TabletText);
             if(nextFormation!=null)Label(new Rect(w-480,72,460,18),"NEXT: "+nextFormation.name,11,TabletText,true,TextAnchor.UpperRight);
+            if(game.FloodworksActive&&Button(new Rect(w-185,15,165,30),"EXIT PREVIEW"))game.MainMenu();
             if(game.ExpeditionActive&&Button(new Rect(w-185,15,165,30),"SAVE & OFFICE"))game.SuspendExpedition();
             if(game.LastWaveFeedback!=null&&Button(new Rect(w-355,15,158,30),"LAST WAVE DETAILS",waveDetails))waveDetails=!waveDetails;
             if(game.ExpeditionActive)Label(new Rect(w-450,50,430,20),game.Salvage+" SALVAGE / "+game.Sparks+" SPARKS BANKED",11,muted,false,TextAnchor.UpperRight);
-            for(int i=0;i<3;i++)RewardCard(new Rect(20+i*(cardW+10),94,cardW,144),i,true);
+            if(game.FloodworksActive)FloodworksBrief(new Rect(20,94,w-40,144));else for(int i=0;i<3;i++)RewardCard(new Rect(20+i*(cardW+10),94,cardW,144),i,true);
             TabletSection(character,1,"EQUIPPED / YOUR WALKER");
             DrawPortrait(new Rect(character.x+mountW+8,character.y+28,character.width-mountW*2-16,character.height-35));
             string[] titles={"HELMET","ARMOR","HAND 1","HAND 2","RIG","BOOTS"};
@@ -157,9 +158,11 @@ namespace VectorGame
             GroupOutline(20,sequenceY,seqW,8,87);DrawBladeSequence(sequenceY,w,seqW);
             ItemPanel(ultRect,d.Ultimate,false,"No ultimate equipped","ULTIMATE / SEPARATE TIMER",ItemKind.Ultimate);
             DrawSockets();DrawWorkbenchGuidance();DrawWorkbenchComparison();DrawDragPreview();
+            if(!game.FloodworksActive){
             GUI.enabled=!d.RewardClaimed&&d.Rerolls>0;
             if(Button(new Rect(20,h-40,126,28),"REROLL "+d.Rerolls+" [ TAB ]")){game.Reroll();ClearLoadoutGesture();GUIUtility.ExitGUI();}GUI.enabled=true;
-            if(Button(new Rect(154,h-40,190,28),editAfterPick?"AFTER PICK: KEEP EDITING":"AFTER PICK: CONTINUE",editAfterPick))editAfterPick=!editAfterPick;
+            if(Button(new Rect(154,h-40,190,28),editAfterPick?"AFTER PICK: KEEP EDITING":"AFTER PICK: CONTINUE",editAfterPick))editAfterPick=!editAfterPick;}
+            else Label(new Rect(20,h-40,325,28),"PRACTICE / NO PERMANENT PROGRESS",11,TabletText);
             if(Button(new Rect(352,h-40,90,28),"ICON KEY"))iconGuide=!iconGuide;
             if(game.FusionHistory.Count>0)FusionHistoryButton(new Rect(450,h-40,226,28));
             else Label(new Rect(453,h-35,w-770,23),string.IsNullOrEmpty(loadoutFeedback)?"Replaced equipment is kept in storage.":loadoutFeedback,11,muted);

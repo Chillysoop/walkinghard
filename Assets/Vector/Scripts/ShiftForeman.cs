@@ -15,7 +15,7 @@ namespace VectorGame
             public Vector3 anchor;
         }
         Enemy Foreman=>enemies.FirstOrDefault(e=>e.foreman!=null);
-        public bool ForemanPractice=>CombatPreviewActive&&CombatPreviewPreset==7;
+        public bool ForemanPractice=>CombatPreviewActive&&!FloodworksActive&&CombatPreviewPreset==7;
         bool ForemanWave=>(ExpeditionActive&&!CombatPreviewActive&&(ChapterActive?ChapterEncounter.boss&&!PursuerWave:Wave==6))||ForemanPractice;
         public bool ForemanPresent=>Foreman!=null;
         public float ForemanPressureFraction=>Foreman?.foreman.pressure??0;

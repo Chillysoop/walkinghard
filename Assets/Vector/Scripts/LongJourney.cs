@@ -65,8 +65,8 @@ namespace VectorGame
         public string JourneyStory=>LongJourney.Stories[Mathf.Clamp(District+(State==RunState.Drafting&&Wave%7==0?1:0),0,2)];
         public string JourneyBossName=>JourneyActive?LongJourney.Encounters[District*7+6].name.ToUpperInvariant():"SHIFT FOREMAN";
         bool PursuerWave=>JourneyActive?Wave==LongJourney.Count:!ChapterActive&&Wave==8;
-        float ArrivalDuration=>JourneyActive?40+District*5:tuning.waveArrivals;
-        float EnemyHealthScale=>JourneyActive?1+District*.2f+(Wave-1)%7*.025f:1+.035f*(Wave-1);
+        float ArrivalDuration=>FloodworksActive?36:JourneyActive?40+District*5:tuning.waveArrivals;
+        float EnemyHealthScale=>FloodworksActive?1.2f+(Wave-1)*.025f:JourneyActive?1+District*.2f+(Wave-1)%7*.025f:1+.035f*(Wave-1);
         string JourneyPreview(int wave)
         {
             int district=Mathf.Clamp((wave-1)/7,0,2);var encounter=LongJourney.Encounters[Mathf.Clamp(wave-1,0,20)];

@@ -194,6 +194,8 @@ namespace VectorGame
             if(Array.IndexOf(args,"-bladeBalance")>=0)StartCoroutine(ReviewBladeBalance());
             if(Array.IndexOf(args,"-pinballReview")>=0)StartCoroutine(ReviewHumanPinball());
             if(Array.IndexOf(args,"-coreBalance")>=0)StartCoroutine(ReviewCoreBalance());
+            if(Array.IndexOf(args,"-floodworksReview")>=0)StartCoroutine(ReviewFloodworks());
+            if(Array.IndexOf(args,"-floodworksPreview")>=0)OpenFloodworksMenu();
             if(Array.IndexOf(args,"-contractReview")>=0)StartCoroutine(ReviewContracts());
             if(Array.IndexOf(args,"-constellationReview")>=0)StartCoroutine(ReviewConstellation());
             if(Array.IndexOf(args,"-combatFeelReview")>=0)StartCoroutine(ReviewCombatFeel());
@@ -298,6 +300,7 @@ namespace VectorGame
         }
         public void ConfirmDraft()
         {
+            if(FloodworksActive){ContinueFloodworks();return;}
             if(TutorialActive){TutorialNext();return;}
             if(State!=RunState.Drafting||RoutePending||StopOpen)return;
             if(!Deck.RewardClaimed){Deck.Claim();SaveCheckpoint();return;}
@@ -316,7 +319,7 @@ namespace VectorGame
             if(ForemanWave){StartForeman();return;}
             if(PursuerWave&&!bossSpawned){StartFinaleReveal();return;}
             if(CurrentFormation!=null)Announce(CurrentFormation.name+" · "+CurrentFormation.cue);
-            if(Wave==1){SpawnEntry(0);SpawnEntry(1);SpawnEntry(2);}
+            if(Wave==1&&!FloodworksActive){SpawnEntry(0);SpawnEntry(1);SpawnEntry(2);}
         }
         public void ToggleUltimate(){UltimateAutomatic=!UltimateAutomatic;if(!UltimateAutomatic)ultimateRequested=false;}
         public void RequestUltimate(){if(State==RunState.Running&&Deck.Ultimate!=null&&UltimateRemaining<=0)ultimateRequested=true;}
@@ -331,6 +334,7 @@ namespace VectorGame
         float SpawnRange(float min,float max)=>Mathf.Lerp(min,max,(float)spawnRandom.NextDouble());
         void Update()
         {
+            if(FloodworksMenuOpen){if(Input.GetKeyDown(KeyCode.Escape))CloseFloodworksMenu();return;}
             if(ContractsOpen){foreach(var key in new[]{KeyCode.Return,KeyCode.Escape,KeyCode.LeftArrow,KeyCode.RightArrow})if(Input.GetKeyDown(key))HandleJourneyKey(key);return;}
             if(TutorialActive){StepTutorial(Time.unscaledDeltaTime);return;}
             if(MechanicReview){StepMechanicReview(Time.unscaledDeltaTime);return;}
@@ -405,12 +409,12 @@ namespace VectorGame
             {
                 if(finaleActive){for(int n=0;n<3;n++)SpawnEntry(2);}
                 else {SpawnEntry(NextFormationEntry());if((!ContractEncounter||ActiveContract.id=="cargo")&&CurrentFormation==null&&(Wave==1||Wave==3||Wave==6)&&entryTurn%4==0)SpawnEntry(NextFormationEntry());}
-                float pressure=((Wave-1)+Mathf.Clamp01(WaveElapsed/ArrivalDuration))/WaveCount;
+                float pressure=FloodworksActive?.5f:((Wave-1)+Mathf.Clamp01(WaveElapsed/ArrivalDuration))/WaveCount;
                 float baseInterval=finaleActive?0:Mathf.Lerp(tuning.firstSpawnInterval,tuning.finalSpawnInterval,pressure)*SpawnRange(.85f,1.1f);
                 spawnTimer=finaleActive?1.6f:ContractInterval(baseInterval*FormationInterval()*JourneyArrivalScale,baseInterval);
             }
             long perf=System.Diagnostics.Stopwatch.GetTimestamp();StepSignatures(dt);ProfileSim(0,ref perf);StepEnemies(dt);ProfileSim(1,ref perf);StepHero(dt);ProfileSim(2,ref perf);if(qa&&!simulation)QACheckWeapons();if(FastSimulation)StepFastPhysics(dt);else{long m=System.Diagnostics.Stopwatch.GetTimestamp();ShoveWalkingBodies(dt);long n=System.Diagnostics.Stopwatch.GetTimestamp();bodyMotionProfile[0]+=n-m;Physics.SyncTransforms();long q=System.Diagnostics.Stopwatch.GetTimestamp();bodyMotionProfile[1]+=q-n;Physics.Simulate(dt);bodyMotionProfile[2]+=System.Diagnostics.Stopwatch.GetTimestamp()-q;}ProfileSim(3,ref perf);ProcessContacts();ProfileSim(4,ref perf);
-            StepFreightBodies(dt);StepBodies(dt);fx.Step(dt);UpdateCamera(dt);ResolveRearBoundary();ProfileSim(5,ref perf);if(simulation)ValidateSimulationStep(dt);
+            StepFreightBodies(dt);StepBodies(dt);fx.Step(dt);if(FloodworksActive)StepFloodworksPresentation(dt);UpdateCamera(dt);ResolveRearBoundary();ProfileSim(5,ref perf);if(simulation)ValidateSimulationStep(dt);
             CrowdNear=0;foreach(var e in enemies)if(Vector3.Distance(e.rig.Root.position,HeroPosition)<6)CrowdNear++;
             PeakCrowd=Mathf.Max(PeakCrowd,CrowdNear);StepPressureEncounter(dt);
             if(Health<=0){Health=0;Score.Bank();EndTargetWait();CaptureWaveFeedback();FinishIntegrityEncounter(false);State=RunState.Defeated;Announce("OVERRUN");}
@@ -442,6 +446,7 @@ namespace VectorGame
             if(shooter)e.radius=6.5f;e.maxHealth=e.health;e.rig=new FighterRig(boss?"Warden":shooter?"Shooter":heavy?"Enforcer":"Raider",actors,false,heavy,e.id^Seed,FastSimulation);e.rig.Root.position=p;if(boss)e.rig.Root.localScale*=1.4f;
             if(shooter)e.rig.RangedEquipment();
             e.crew=crew;e.crewCooldown=1.5f;if(crew==CrewRole.None&&!champion)ConfigureRouteEnemy(e);else e.rig.CrewEquipment(crew);ConfigureFormationActor(e,formationBeat,door);ContractCargo(e,champion);InitializeDurability(e,champion,champion?SpawnChampionKind:0);e.physics=new FighterPhysics(e.rig,e.id,this,false,heavy);enemies.Add(e);byId.Add(e.id,e);Spawned++;if(formationBeat!=null)routeSpawn++;
+            if(FloodworksActive)ConfigureFloodworksActor(e,door);
             if(shooter)RangedSpawned++;
             if(!FastSimulation)foreach(var body in corpses)if(body.rig.Root.gameObject.activeSelf)body.physics.IgnoreWalker(e.physics,body.freightLeft<=0&&!flights.Exists(f=>f.body==body));
             if(door==null)HorizonEntries++;else if(door.side<0)LeftEntries++;else RightEntries++;

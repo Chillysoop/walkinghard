@@ -672,3 +672,22 @@ Contracts add no raw enemy damage multiplier, new explosion recursion, or reward
 Checkpoint schema 17 stores the contract ID, rule revision, starting game version, and per-encounter counters. Older saves remain standard journeys. Unknown contract data is rejected before replacing the current run; Unity's empty nested-record representation is normalized explicitly. Retry retains the chosen contract; starting an ordinary journey clears it.
 
 `contracts.json` stores separate best score, deepest cleared encounter and completion for each contract/rule/game version. Best-score provenance includes seed, run ID and frozen unlock snapshot. Depth may come from a different run than the best score. Recording the same result is idempotent. Atomic writes retain a backup; unreadable records are preserved. Cross-version resumes are recorded separately and excluded from the current version's best. Normal Sparks and unlock purchases are unchanged.
+
+
+## The Floodworks preview — v0.13
+
+A standalone three-encounter practice slice is selected from the main menu. Choose one of four complete Rare kits: Samurai, Human Pinball, Deadeye or Siphon. Each uses the existing five-action sequence, locked two-handed group where applicable, and separate ultimate timer. The ultimate starts with a full recharge. The normal journey still starts without an ultimate and drafts it after encounter three.
+
+Before the first fight and after fights one and two, the existing workbench opens without reward offers. Reorder, equip, or store existing items, then explicitly select Let's Fight. Health, corpses and surviving enemies carry forward. No healing reset, reward selection, Sparks, permanent unlock or checkpoint write is added. Exiting practice preserves the previous saved journey byte-for-byte.
+
+| Fight | Pressure | Existing mechanics |
+| --- | --- | --- |
+| Lock Gates | Alternating side-door packs, with horizon followers | Heavy frontliners and raiders; short intrapack gaps followed by a breather |
+| Pump Crew | A repair crew behind shielded frontliners | Existing interruptible repair links, directional shields and limited gunners |
+| Spillway Rush | Tightly spaced horizon lanes and door reinforcements | Crowd control, slashing, body launches and chained damage |
+
+Arrivals last 36 combat seconds per encounter, followed by the existing cleanup window. Initial authoring uses middle-district health scaling (1.2, 1.225, 1.25) and a constant 0.5 pressure interpolation. The exact eight-beat rosters and intervals live in FloodworksPreview.cs. This is initial preview content, not an approved retune of the existing journey or items.
+
+The reservoir architecture, moving gates, grilles and pumps are project-authored modular geometry. They add no collision shapes. Enemy creation still uses the existing covered doors and verified off-camera horizon. Gates rise on an actual door arrival and stay raised while entrants cross. Repair tanks and heavy mantles attach to existing bones; hit volumes and damage timing stay unchanged. Pale ground chevrons appear only during an undelivered enemy attack windup and disappear on interruption or death. Small pooled ground responses distinguish slashes, heavy impacts, force and bullets. Existing electricity, healing and weapon effects retain their meanings. Reduced motion stops flywheel rotation; gameplay and four-times speed behavior are preserved.
+
+The full alternate district remains future work: its boss, events, rewards and selection against Bell Foundry are not included. The eventual journey remains 21 encounters unless separately approved. Controlled comparisons must precede any follow-up balance changes.

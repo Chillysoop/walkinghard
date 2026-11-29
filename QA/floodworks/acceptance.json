@@ -1,0 +1,80 @@
+{
+  "version": "0.13.0",
+  "assemblySha256": "603ee899153354375f0595c99d6911d5dc1d85b0eee356ad8ed932a2c75c79ae",
+  "checks": {
+    "work-initial-checks": {
+      "assembly": "ba758624c35b091ce923ec37f54d4ce3549259aa5eb58e723558be96391a800d",
+      "runs": 2,
+      "cases": 0,
+      "failed": [
+        "floodworks"
+      ]
+    },
+    "work-checks-2": {
+      "assembly": "32b3f4adc11e5f24052e2a4ab9ac8ce530b1ea9f4b6221b444d0c3996b830195",
+      "runs": 2,
+      "cases": 0,
+      "failed": []
+    },
+    "work-native-initial": {
+      "assembly": "603ee899153354375f0595c99d6911d5dc1d85b0eee356ad8ed932a2c75c79ae",
+      "runs": 1,
+      "cases": 36,
+      "failed": []
+    },
+    "work-matrix": {
+      "assembly": "603ee899153354375f0595c99d6911d5dc1d85b0eee356ad8ed932a2c75c79ae",
+      "runs": 4,
+      "cases": 96,
+      "failed": []
+    },
+    "work-course": {
+      "assembly": "603ee899153354375f0595c99d6911d5dc1d85b0eee356ad8ed932a2c75c79ae",
+      "runs": 4,
+      "cases": 46,
+      "failed": []
+    },
+    "work-regression": {
+      "assembly": "603ee899153354375f0595c99d6911d5dc1d85b0eee356ad8ed932a2c75c79ae",
+      "runs": 69,
+      "cases": 0,
+      "failed": [
+        "core-reroll-1741"
+      ]
+    },
+    "work-regional": {
+      "assembly": "603ee899153354375f0595c99d6911d5dc1d85b0eee356ad8ed932a2c75c79ae",
+      "runs": 5,
+      "cases": 24,
+      "failed": []
+    },
+    "work-existing-formations": {
+      "assembly": "603ee899153354375f0595c99d6911d5dc1d85b0eee356ad8ed932a2c75c79ae",
+      "runs": 4,
+      "cases": 72,
+      "failed": []
+    },
+    "work-native-regression": {
+      "assembly": "603ee899153354375f0595c99d6911d5dc1d85b0eee356ad8ed932a2c75c79ae",
+      "runs": 5,
+      "failed": [],
+      "assertions": {
+        "tutorial": 2092,
+        "workbench": 2564,
+        "formations": 862,
+        "districts": 713,
+        "combatFeel": 74
+      }
+    }
+  },
+  "knownNegative": "core-reroll-1741 loses with its unchanged scripted draft; 973 mechanics assertions, order, hidden spawns pass",
+  "initialFixtureCorrection": "exclude dormant Common fallback fists from Rare supplied-kit check",
+  "balanceChangesApplied": false,
+  "nativePerformanceScope": "Short 120-frame samples at 1080p, 144Hz v-sync; no competing engine workers; not full journey or crowded-fight benchmark",
+  "nativeVisualReview": [
+    "preview chooser/workbench/HUD at 720p,1080p,ultrawide",
+    "all four preview builds in three encounters; 720p reduced motion",
+    "ordinary checkpoint/workbench and menu",
+    "formation checkpoint, reduced-motion Bell and ordinary melee effects"
+  ]
+}
