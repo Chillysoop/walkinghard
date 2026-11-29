@@ -18,6 +18,7 @@ namespace VectorGame
         }
         public void BeginCombatPreview(int preset=0,bool newStyle=true)
         {
+            if(FloodworksActive)EndCombatPreview();
             if(!CombatPreviewActive){savedPreviewStyle=VisualFactory.ArmoredStyle;savedPreviewSpeed=CombatSpeed;savedPreviewSeed=Seed;}
             CombatPreviewActive=true;CombatPreviewPreset=Mathf.Clamp(preset,0,CombatPreviewNames.Length-1);CombatPreviewStyle=newStyle;
             VisualFactory.ArmoredStyle=CinderworksActive||newStyle;
@@ -68,6 +69,7 @@ namespace VectorGame
         }
         void EndCombatPreview()
         {
+            EndFloodworks();
             if(!CombatPreviewActive)return;
             CombatPreviewActive=CinderworksActive=false;VisualFactory.CinderworksStyle=false;regionalWorld.SetVisible(false);
             VisualFactory.ArmoredStyle=savedPreviewStyle;fx.SetPresentation(savedPreviewStyle);Seed=savedPreviewSeed;SetCombatSpeed(savedPreviewSpeed);
@@ -75,6 +77,7 @@ namespace VectorGame
         public void ToggleCombatPreviewStyle()=>BeginCombatPreview(CombatPreviewPreset,!CombatPreviewStyle);
         void StepCombatPreview(float dt)
         {
+            if(FloodworksActive){StepFloodworks(dt);return;}
             if(hud?.HandleOverlayInput()!=true)
             {
                 if(Input.GetKeyDown(KeyCode.Space)||Input.GetKeyDown(KeyCode.Escape))TogglePause();
@@ -96,6 +99,7 @@ namespace VectorGame
     {
         void CombatPreviewControls(float w)
         {
+            if(game.FloodworksActive){FloodworksControls(w);return;}
             string title=game.CinderworksActive?(game.CombatPreviewStyle?"CINDERWORKS  /  THE SHIFT NEVER ENDS":"CINDERWORKS  /  CURRENT LOOK COMPARISON"):
                 "COMBAT PREVIEW  /  "+(game.CombatPreviewStyle?"NEW ARMOR + EFFECTS":"ORIGINAL LOOK");
             if(game.State==VectorEncounter.RunState.Revealing)

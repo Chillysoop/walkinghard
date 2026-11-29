@@ -116,6 +116,7 @@ namespace VectorGame
             return a?.def.kind==ItemKind.Basic&&b?.def.kind==ItemKind.Basic&&LoadoutCatalog.Family(WeaponFor(a).def.weapon)==LoadoutCatalog.Family(WeaponFor(b).def.weapon)?next:-1;
         }
         public int Copies(ItemDefinition def,int rank)=>Items.Count(i=>i.def.id==def.id&&i.rank==rank);
+        public void OpenWorkbench(){Offers=Array.Empty<RewardOffer>();RewardClaimed=true;Selected=-1;Receipt=MoveMessage="";Draft=DraftKind.Mixed;Emphasis=RewardEmphasis.None;if(weaponDiscovery!=null)weaponDiscovery.active=false;}
         public void Open(DraftKind kind,bool grantReroll,RewardEmphasis emphasis=RewardEmphasis.None,bool weaponDiscovery=false){Draft=kind;Emphasis=kind==DraftKind.Mixed?emphasis:RewardEmphasis.None;this.weaponDiscovery??=new WeaponDiscoveryState();this.weaponDiscovery.active=weaponDiscovery&&kind==DraftKind.Mixed;if(kind==DraftKind.Ultimate)UltimatesUnlocked=true;RewardClaimed=false;Receipt="";MoveMessage="";if(grantReroll)Rerolls++;Roll();}
         bool UnlockedReward(ItemDefinition def)=>RewardAvailable(def)&&(def.kind!=ItemKind.Ultimate||UltimatesUnlocked);
         void Shuffle<T>(List<T> list){for(int i=list.Count-1;i>0;i--){int j=random.Next(i+1);T temp=list[i];list[i]=list[j];list[j]=temp;}}

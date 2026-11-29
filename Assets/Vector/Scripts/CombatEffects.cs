@@ -19,6 +19,7 @@ namespace VectorGame
         public void Contact(ImpactReaction hit,bool lethal)
         {
             if(disabled)return;
+            FloodContact(hit);
             if(previewEnabled){previewParticles.Contact(hit,lethal,PrimaryContact());if(hit.kind!=ImpactKind.Electric&&hit.kind!=ImpactKind.Pull)return;}
             var p=hit.point;float power=hit.strength;
             if(hit.kind==ImpactKind.Slash)

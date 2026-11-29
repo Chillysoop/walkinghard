@@ -70,6 +70,7 @@ namespace VectorGame
         }
         void Intro(float w,float h)
         {
+            if(game.FloodworksMenuOpen){FloodworksMenu(w,h);return;}
             if(game.ContractsOpen){ContractMenu(w,h);return;}
             if(expeditionArchive){ExpeditionRecords(w,h);return;}
             float x=w/2-290,y=Mathf.Max(30,(h-600)/2);Panel(new Rect(x,y,580,600));
@@ -81,7 +82,8 @@ namespace VectorGame
             Label(new Rect(x+40,y+350,500,38),game.HasCheckpoint?"Your journey is saved. Continue from the Dead Letter Office.":"Begin in the Dead Letter Office. Sparks and unlocks persist.",14,muted);
             if(Button(new Rect(x+40,y+407,242,42),"HOW TO PLAY  [ T ]"))game.BeginTutorial();
             if(Button(new Rect(x+298,y+407,242,42),"CHALLENGE CONTRACTS"))game.OpenContracts();
-            if(Button(new Rect(x+40,y+465,500,42),"RECOVERED RECORDS · "+game.ArchiveCount+" / 8"))expeditionArchive=true;
+            if(Button(new Rect(x+40,y+465,242,42),"RECOVERED RECORDS · "+game.ArchiveCount+" / 8"))expeditionArchive=true;
+            if(Button(new Rect(x+298,y+465,242,42),"FLOODWORKS PREVIEW"))game.OpenFloodworksMenu();
             if(Button(new Rect(x+40,y+531,180,38),"QUIT"))game.Quit();
             Label(new Rect(x+242,y+537,298,25),"v"+Application.version,12,muted,false,TextAnchor.UpperRight);
         }
@@ -196,7 +198,7 @@ namespace VectorGame
         {
             Box(new Rect(0,0,w,h),new Color(.015f,.035f,.045f,.87f));float x=w/2-480,y=h/2-305;Panel(new Rect(x,y,960,610));
             bool win=game.State==VectorEncounter.RunState.Complete;
-            Label(new Rect(x+32,y+24,896,22),game.CombatPreviewActive?(win?"PRACTICE COMPLETE":"PRACTICE ENDED"):win?(game.ChapterActive?"JOURNEY COMPLETE · THE FINAL ORDER DELIVERED":game.WaveCount+" WAVES SURVIVED"):"OVERRUN IN WAVE "+game.Wave,15,Accent,true);
+            Label(new Rect(x+32,y+24,896,22),game.FloodworksActive?(win?"FLOODWORKS COMPLETE":"OVERRUN IN FLOODWORKS"):game.CombatPreviewActive?(win?"PRACTICE COMPLETE":"PRACTICE ENDED"):win?(game.ChapterActive?"JOURNEY COMPLETE · THE FINAL ORDER DELIVERED":game.WaveCount+" WAVES SURVIVED"):"OVERRUN IN WAVE "+game.Wave,15,Accent,true);
             if(game.ChapterActive)DrawGoalRecap(new Rect(x+32,y+57,896,75));
             else Label(new Rect(x+32,y+66,896,60),"YOUR ORDER. YOUR FIGHT.",40,white,true);
             Label(new Rect(x+32,y+137,896,40),game.Deck.Loadout,17,muted);
@@ -211,8 +213,8 @@ namespace VectorGame
             foreach(var item in game.RecordedItems){if(item.def.kind==ItemKind.Basic||item.def.kind==ItemKind.Augment)continue;var c=game.ContributionFor(item);Label(new Rect(4,rowY,870,18),item.Name+(game.Deck.Items.Contains(item)?"":" [EXCHANGED]")+" / Kills: "+game.KillsFor(item)+" / direct "+c.direct.ToString("0")+" / collision "+c.collision.ToString("0")+" / control "+c.control.ToString("0.0")+"s / absorb "+c.absorption.ToString("0")+" / healing "+c.healing.ToString("0.#")+" / assists "+c.assists,11,white);Label(new Rect(4,rowY+18,870,18),"Reload "+c.reload.ToString("0.0")+"s / prepare "+c.preparation.ToString("0.0")+"s / reach "+c.outOfReachWait.ToString("0.0")+"s / arrivals "+c.ArrivalWait.ToString("0.0")+"s / blocked "+c.obstructedWait.ToString("0.0")+"s / augment damage "+c.augment.ToString("0"),10,muted);rowY+=41;}
             foreach(var note in game.InteractionNotes){Label(new Rect(4,rowY,870,18),note.Key+" × "+note.Value,11,Accent);rowY+=19;}
             GUI.EndScrollView();
-            if(Button(new Rect(x+32,y+534,430,46),game.ChapterActive?"RETURN TO OFFICE · "+game.ChapterSparks+" SPARKS EARNED":"DEAD LETTER OFFICE",true))game.Play();
-            if(Button(new Rect(x+478,y+534,290,46),game.ActiveContract==null?"NEW JOURNEY":"RETRY CONTRACT"))game.StartChapter(game.ActiveContract?.id);
+            if(Button(new Rect(x+32,y+534,430,46),game.FloodworksActive?"CHOOSE ANOTHER BUILD":game.ChapterActive?"RETURN TO OFFICE · "+game.ChapterSparks+" SPARKS EARNED":"DEAD LETTER OFFICE",true)){if(game.FloodworksActive){game.MainMenu();game.OpenFloodworksMenu();}else game.Play();}
+            if(Button(new Rect(x+478,y+534,290,46),game.FloodworksActive?"RETRY PREVIEW":game.ActiveContract==null?"NEW JOURNEY":"RETRY CONTRACT")){if(game.FloodworksActive)game.BeginFloodworks(game.FloodworksBuild);else game.StartChapter(game.ActiveContract?.id);}
             if(Button(new Rect(x+784,y+534,144,46),"MAIN MENU"))game.MainMenu();
             if(game.ActiveContract!=null)Label(new Rect(x+32,y+585,896,18),game.ContractMessage,11,muted);
         }

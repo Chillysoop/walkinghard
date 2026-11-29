@@ -268,3 +268,10 @@ v0.11.3 adds Ricochet Core to the existing Impact branch, with the bounded rebou
 v0.12 adds Rush Hour, Heavy Freight, and Live Cargo as optional 21-encounter journeys selected from the main menu. These reuse existing enemy roles, hidden entrances, item pools, rewards, and bosses. They change encounter pressure without new currencies or equipment slots. A saved run retains its rule; retry repeats the contract with a new run. Local best scores are separate by contract, rule revision, and game version; cross-version resumes do not compete with fresh runs in the current version. See DESIGN.md and QA/contracts/verification.md for the exact rules and comparisons.
 
 The next expansion decision remains an alternate district versus another build-defining item. Use these contract comparisons to identify missing combat options before expanding the item pool. Ricochet Core tuning remains an experiment pending approval.
+
+
+## Implemented Floodworks preview — November 28, 2026
+
+v0.13 implements the approved first slice: a menu-accessible three-fight Floodworks preview, four preset archetypes, reservoir architecture, role silhouettes, attack windups and impact responses. The practice workbench allows sequence changes before each fight. Saves, Sparks, normal reward counts and the current 21-fight journey are preserved. The comparisons and their limits are recorded in QA/floodworks/verification.md; recommendations are not automatically applied.
+
+Next, subject to approval and the preview findings: design a distinct Floodworks boss and two region-specific events, define its reward emphasis, then offer it as an alternative to Bell Foundry. Keep the full journey at 21 encounters. Do not append an extra district or unlock new currencies as part of that integration.

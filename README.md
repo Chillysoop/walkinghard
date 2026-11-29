@@ -1,4 +1,9 @@
-# Walking Hard 0.12.0 - Challenge Contracts
+# Walking Hard 0.13.0 - The Floodworks Preview
+
+Choose **Floodworks Preview** on the main menu, then **Samurai**, **Human Pinball**, **Deadeye**, or **Siphon**. Rearrange the supplied Rare loadout and click **Let's Fight**. Three encounters take you through lifting gates, screened repair crews and a dense spillway rush. Health and surviving enemies carry between fights; each checkpoint pauses for loadout editing. The ultimate starts with its full countdown.
+
+This is a self-contained practice slice with bronze pumps, reservoir tanks, visible attack windups and small impact ripples. It does not spend Sparks, grant rewards, or overwrite your saved journey. There is no Floodworks boss yet. The normal 21-encounter journey and its reward progression are unchanged. [Preview comparisons and verification](QA/floodworks/verification.md).
+
 
 Choose **Challenge Contracts** on the main menu for a full journey with one modifier: **Rush Hour** groups arrivals into bursts, **Heavy Freight** brings fewer arrivals with more heavies, and **Live Cargo** adds explosive carriers. Bosses, rewards, and the checkpoint-three ultimate draft keep their usual rules. Each contract has a separate best score and deepest encounter, saved locally for this game version. Retry and checkpoint resume retain your contract.
 

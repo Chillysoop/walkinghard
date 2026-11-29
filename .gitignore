@@ -68,3 +68,6 @@ __pycache__/
 
 # Contract working profiles/logs; curated evidence is tracked separately.
 /QA/contracts/work-*/
+
+# Floodworks isolated profiles; curated evidence is archived.
+/QA/floodworks/work-*/
