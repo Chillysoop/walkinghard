@@ -1,0 +1,15 @@
+{
+  "version": "0.13.1",
+  "sourceCommit": "fd09d6ce603966802d18c92a405dafccd52adcfb",
+  "installedAt": "2026-11-28T21:33:30",
+  "assemblySha256": "7d04a9a6431a4fa9cc454c15593393e5498fd55b3e8fd24fc9642803a9b51eae",
+  "player": "C:/Users/conne/Games/WalkingHard/Current/WalkingHard.exe",
+  "shortcut": "C:\\Users\\conne\\OneDrive\\Desktop\\Walking Hard.lnk",
+  "shortcutTarget": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "shortcutArguments": "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\conne\\Games\\WalkingHard\\Launcher\\Launch Main.ps1\" -CacheRoot \"C:\\Users\\conne\\Games\\WalkingHard\"",
+  "stagingPlayerRemoved": true,
+  "diagnosticPlayerRemoved": false,
+  "diagnosticDataRetained": true,
+  "diagnosticCleanupNote": "Automatic approval review rejected temporary diagnostic player deletion: blocked by policy. Diagnostic files retained; desktop shortcut uses installed Current player.",
+  "pullRequest": "https://github.com/Chillysoop/walkinghard/pull/62"
+}
