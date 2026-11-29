@@ -8,7 +8,7 @@ namespace VectorGame
         public bool CinderworksActive {get;private set;}
         public bool CombatPreviewStyle {get;private set;}=true;
         public int CombatPreviewPreset {get;private set;}
-        public static readonly string[] CombatPreviewNames={"FISTS","DUAL BLADES","GREATSWORD","HAMMER","CLOSE QUARTERS","RIFLE","PURSUER","FOREMAN"};
+        public static readonly string[] CombatPreviewNames={"FISTS","DUAL BLADES","GREATSWORD","HAMMER","CLOSE QUARTERS","RIFLE","PURSUER","FOREMAN","SAMURAI"};
         bool startingCombatPreview,savedPreviewStyle;
         float savedPreviewSpeed;
         int savedPreviewSeed;
@@ -30,10 +30,10 @@ namespace VectorGame
                 new[]{"GravityWell","SteelJab","MassDriver"},new[]{"GravityWell","ReapingCut","ForcePush"},
                 new[]{"GravityWell","ReapingCut","MassDriver"},new[]{"ConductiveBrand","Breaker","MassDriver"},
                 new[]{"Counterguard","Breaker","ForcePush"},new[]{"VectorTether","ConductiveBrand","SuppressiveVolley"},
-                new[]{"GravityWell","ReapingCut","MassDriver"},new[]{"ConductiveBrand","Breaker","MassDriver"}};
-            string[] right={"fists","sword","greatsword","hammer","fists","rifle","greatsword","hammer"};
-            string[] left={"fists","sword","","","scattergun","","",""};
-            string[] ultimates={"singularity","cyclone","cyclone","tempest","singularity","redline","singularity","tempest"};
+                new[]{"GravityWell","ReapingCut","MassDriver"},new[]{"ConductiveBrand","Breaker","MassDriver"},new[]{"GravityWell","CrescentDraw","PetalFlurry"}};
+            string[] right={"fists","sword","greatsword","hammer","fists","rifle","greatsword","hammer","windkatana"};
+            string[] left={"fists","sword","","","scattergun","","","","windkatana"};
+            string[] ultimates={"singularity","cyclone","cyclone","tempest","singularity","redline","singularity","tempest","thousandcuts"};
             int p=CombatPreviewPreset;
             if(right[p]!="fists")Equip(right[p],PlaceKind.Weapon,0);
             if(left[p]!=""&&left[p]!="fists")Equip(left[p],PlaceKind.Weapon,1);
@@ -42,13 +42,13 @@ namespace VectorGame
             MoveItem(Deck.Slots[2],PlaceKind.Sequence,0);
             MoveItem(Deck.Basics[0],PlaceKind.Sequence,1);
             MoveItem(Deck.Basics[1],PlaceKind.Sequence,2);
-            Equip(p==3?"relay":"amplifier",PlaceKind.Rig);
+            Equip(p==8?"bladedancer":p==3?"relay":"amplifier",PlaceKind.Rig);
             Equip("plate",PlaceKind.Armor);Equip("treads",PlaceKind.Boots);Equip("surveyor",PlaceKind.Helmet);
             Equip(ultimates[p],PlaceKind.Ultimate);
             OpeningPicks=2;Wave=p==6?8:6;Health=MaxHealth;
             SelectedRoute=p==3||p==4?EncounterRoute.VolatileBreach:EncounterRoute.ShieldLine;routedWave=Wave;
             BeginWave();UltimateAutomatic=false;UltimateRemaining=0;
-            if(p<6)
+            if(p<6||p==8)
             {
                 // A visible practice formation, followed by the ordinary wave's covered entries.
                 for(int i=0;i<9;i++)
@@ -107,13 +107,13 @@ namespace VectorGame
                 return;
             }
             float x=350,width=w-700;
-            Panel(new Rect(x,18,width,120));
+            Panel(new Rect(x,18,width,153));
             Label(new Rect(x+12,25,width-24,20),title,13,Accent,true,TextAnchor.MiddleCenter);
-            float step=(width-24)/VectorEncounter.CombatPreviewNames.Length;
-            for(int i=0;i<VectorEncounter.CombatPreviewNames.Length;i++)if(Button(new Rect(x+12+i*step,52,step-3,27),VectorEncounter.CombatPreviewNames[i],game.CombatPreviewPreset==i))game.BeginCombatPreview(i,game.CombatPreviewStyle);
-            if(Button(new Rect(x+12,88,width*.38f,28),"COMPARE LOOK [ V ]"))game.ToggleCombatPreviewStyle();
-            if(Button(new Rect(x+width*.4f+6,88,width*.31f,28),"RESTART [ R ]"))game.BeginCombatPreview(game.CombatPreviewPreset,game.CombatPreviewStyle);
-            if(Button(new Rect(x+width*.73f,88,width*.27f-12,28),"EXIT PREVIEW"))game.MainMenu();
+            float step=(width-24)/5;
+            for(int i=0;i<VectorEncounter.CombatPreviewNames.Length;i++)if(Button(new Rect(x+12+(i%5)*step,52+(i/5)*30,step-3,27),VectorEncounter.CombatPreviewNames[i],game.CombatPreviewPreset==i))game.BeginCombatPreview(i,game.CombatPreviewStyle);
+            if(Button(new Rect(x+12,121,width*.38f,28),"COMPARE LOOK [ V ]"))game.ToggleCombatPreviewStyle();
+            if(Button(new Rect(x+width*.4f+6,121,width*.31f,28),"RESTART [ R ]"))game.BeginCombatPreview(game.CombatPreviewPreset,game.CombatPreviewStyle);
+            if(Button(new Rect(x+width*.73f,121,width*.27f-12,28),"EXIT PREVIEW"))game.MainMenu();
         }
     }
 }

@@ -152,12 +152,14 @@ namespace VectorGame
             if(offer.rank==5)return "LEGENDARY · MAX RARITY / "+offer.def.upgrade;
             return total>=3?"FUSES NOW → "+ItemRarity.Names[offer.rank+1].ToUpperInvariant()+" / "+ItemRarity.StatBonus(offer.rank+1):total+"/3 toward "+ItemRarity.Names[offer.rank+1]+" / identical item + rarity";
         }
+        static string DamageUnit(ItemDefinition def)=>(def.id=="PetalFlurry"||def.id=="thousandcuts")?" TOTAL DMG / ":" DMG / ";
         string ItemStats(ItemDefinition def,int rarity)
         {
             if(def.kind==ItemKind.Augment)return "ONE SOCKET / "+(def.module.family<0?"ABILITY":"WEAPON");
+            if(def.id=="bladedancer")return "3 ACTIONS / "+def.effect.Power(rarity).ToString("0.#")+" DMG / "+def.effect.Radius(rarity).ToString("0.#")+"m";
             if(def.id=="reclaimer")return "+"+(20*ItemRarity.Power[rarity]).ToString("0")+" HP / "+(LoadoutCatalog.ReclaimerRate(rarity)*100).ToString("0")+"% LIFESTEAL";
             var item=new LoadoutItem(def,rarity);var card=def.profile!=null||def.ability!=null?LoadoutCatalog.Action(item):null;
-            if(card!=null)return (def.kind==ItemKind.Weapon?(def.hands==2?"2H / ":"1H / "):"")+card.damage.ToString("0.#")+" DMG / "+card.duration.ToString("0.00")+"s";
+            if(card!=null)return (def.kind==ItemKind.Weapon?(def.hands==2?"2H / ":"1H / "):"")+card.damage.ToString("0.#")+DamageUnit(def)+card.duration.ToString("0.00")+"s";
             float p=ItemRarity.Power[rarity];var stats=def.stats;
             return (stats.health>0?"+"+(stats.health*p).ToString("0")+" HP / ":"")+(stats.damage>0?"+"+(stats.damage*p*100).ToString("0.#")+"% DMG / ":"")+(stats.resistance>0?(stats.resistance*p*100).ToString("0.#")+"% RESIST / ":"")+(stats.speed>0?"+"+(stats.speed*p*100).ToString("0.#")+"% SPEED / ":"")+def.signature.ToString().ToUpperInvariant();
         }
@@ -190,7 +192,8 @@ namespace VectorGame
             if(item==null)return "";var actual=item.def.kind==ItemKind.Basic?game.Deck.WeaponFor(item):item;
             if(actual.def.profile==null&&actual.def.ability==null)return ItemStats(actual.def,actual.rank);
             var card=LoadoutCatalog.Action(actual);float damage=card.damage*game.Deck.Damage*AugmentCatalog.Opening(actual);
-            return damage.ToString("0.#")+" DMG / "+(card.range*(BalanceOverrides.LegacyWeaponAugments&&actual.HasAugment(AugmentId.HookedEdge)?.85f:1)).ToString("0.#")+"m / "+((card.duration+AugmentCatalog.Extension(actual))/game.Deck.Speed).ToString("0.00")+"s";
+            if(BladeDancerContent.Contains(actual.def.id)&&actual.HasAugment(AugmentId.Focused))damage*=1.4f;
+            return damage.ToString("0.#")+DamageUnit(actual.def)+(card.range*(BalanceOverrides.LegacyWeaponAugments&&actual.HasAugment(AugmentId.HookedEdge)?.85f:1)).ToString("0.#")+"m / "+((card.duration+AugmentCatalog.Extension(actual))/game.Deck.Speed).ToString("0.00")+"s";
         }
         static int EffectFor(ItemDefinition def)
         {

@@ -1,0 +1,103 @@
+{
+  "comparisonAssembly": "c181cf16709000b1a758b64460e92307e37f55749a9091fdc03beb5db3ec37df",
+  "finalAssembly": "7dc918fd77b768abbbba7bce0b0ee183223947996317f40296d4398b7d359283",
+  "comparisons": 144,
+  "validComparisons": 144,
+  "finalJobs": 69,
+  "passedFinalJobs": 68,
+  "failedFinalJobs": [
+    "core-reroll-1741"
+  ],
+  "variants": [
+    {
+      "variant": "baseline",
+      "count": 18,
+      "checkpoints": 18,
+      "health": 312.96622043185766,
+      "carried": 2.111111111111111,
+      "wait": 15.704676919513279
+    },
+    {
+      "variant": "katana",
+      "count": 18,
+      "checkpoints": 18,
+      "health": 312.70399983723956,
+      "carried": 2.2777777777777777,
+      "wait": 16.856521526972454
+    },
+    {
+      "variant": "draw",
+      "count": 18,
+      "checkpoints": 18,
+      "health": 312.6399976942274,
+      "carried": 2.111111111111111,
+      "wait": 17.766687128278946
+    },
+    {
+      "variant": "flurry",
+      "count": 18,
+      "checkpoints": 18,
+      "health": 312.5311058892144,
+      "carried": 2.3333333333333335,
+      "wait": 16.770415438546074
+    },
+    {
+      "variant": "rig",
+      "count": 18,
+      "checkpoints": 18,
+      "health": 312.96622043185766,
+      "carried": 2.1666666666666665,
+      "wait": 16.103741937213474
+    },
+    {
+      "variant": "ultimate",
+      "count": 18,
+      "checkpoints": 18,
+      "health": 312.48133171929254,
+      "carried": 2.1666666666666665,
+      "wait": 15.727821853425768
+    },
+    {
+      "variant": "samurai",
+      "count": 18,
+      "checkpoints": 18,
+      "health": 312.66622077094183,
+      "carried": 2.5,
+      "wait": 18.00373935699463
+    },
+    {
+      "variant": "heavy-samurai",
+      "count": 18,
+      "checkpoints": 18,
+      "health": 311.6493225097656,
+      "carried": 2.3333333333333335,
+      "wait": 12.45003212822808
+    }
+  ],
+  "journeys": [
+    {
+      "pool": "fresh",
+      "result": "Complete",
+      "wave": 21,
+      "health": 340.0,
+      "loadout": "1: Breaker \u00b7 Epic > 2: Breaker \u00b7 Epic > 3: Basic 1 \u00b7 Kinetic Fists \u00b7 Uncommon > 4: Basic 2 \u00b7 Kinetic Fists \u00b7 Uncommon > 5: Reaping Cut \u00b7 Epic",
+      "valid": true
+    },
+    {
+      "pool": "legacy",
+      "result": "Complete",
+      "wave": 21,
+      "health": 280.0,
+      "loadout": "1: Breaker \u00b7 Rare > 2: Breaker \u00b7 Rare > 3: Basic 1 \u00b7 Conductor Wraps \u00b7 Rare > 4: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 5: Reaping Cut \u00b7 Rare",
+      "valid": true
+    },
+    {
+      "pool": "unlocked",
+      "result": "Complete",
+      "wave": 21,
+      "health": 318.10162353515625,
+      "loadout": "1: Gravity Well \u00b7 Legendary > 2: Breaker \u00b7 Epic > 3: Basic 1 \u00b7 Kinetic Fists \u00b7 Rare > 4: Basic 2 \u00b7 Kinetic Fists \u00b7 Epic > 5: Arc Bolt \u00b7 Rare",
+      "valid": true
+    }
+  ]
+}

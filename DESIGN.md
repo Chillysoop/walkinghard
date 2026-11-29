@@ -1,6 +1,24 @@
 # Walking Hard — build-variety contract
 
-Revision 38, November 28, 2026. Includes the first three v0.10 encounter formations alongside the constellation, progression and combo systems. Historical implementation sections remain below. Numerical values are balance hypotheses, not a claim of equal build strength. Encounter evidence is in QA/encounter-formations/verification.md; earlier measurements remain in their versioned QA reports.
+Revision 39, November 28, 2026. Includes the first three v0.10 encounter formations alongside the constellation, progression and combo systems. Historical implementation sections remain below. Numerical values are balance hypotheses, not a claim of equal build strength. Encounter evidence is in QA/encounter-formations/verification.md; earlier measurements remain in their versioned QA reports.
+
+## Blade Dancer: Sever offshoot (0.11.0)
+
+Five additive unlocks extend Sever. Windcutter Katana costs 4 Sparks after Rivet Sabre; Crescent Draw and Blade Dancer Rig cost 6 each after the katana; Petal Flurry costs 8 after Crescent Draw; Thousand Cuts costs 10 after the rig. Existing costs and gates are unchanged. Total chart: 41 nodes / 262 Sparks. Child nodes retain the Completion Seal gate. Existing profiles and frozen run pools remain compatible.
+
+| Identity | Common behavior | Build role |
+| --- | --- | --- |
+| Windcutter Katana | One-handed sword, 21 base damage / 0.52s / 3.2m. First contact each owned-host action sends an 8-damage crescent through two other foes in a 4.2m, 64-degree sector. | Fast cleave with short follow-through reach; matching paired katanas retain independent targeting. |
+| Crescent Draw | 28 damage / 0.8s / 3.8m. One 200-degree frontal cut, at most five foes. | Wide frontal coverage; excludes the rear. |
+| Petal Flurry | 39 **total** damage / 1.05s / 3.1m. Three circular cuts, at most three targets per beat. | Close surround coverage; targets can leave before later beats. |
+| Blade Dancer Rig | Third consecutive landed blade action releases 18 cutting damage within 3.5m, at most five targets. | Sequence payoff for sword basics, Reaping Cut, Razor Fan and the new cuts. |
+| Thousand Cuts | 96 **total** damage / 1.6s / 5.2m; 18s recharge. Four circular cuts, at most eight targets per beat. | Repeated close-area clear; retains ultimate Auto/Manual and next-action queue. |
+
+Rarity scales direct damage with the existing rarity curve. Katana crescent and rig power grow 15% per rarity step; their reach grows 0.15m per step. Existing sword rarity milestones remain. Crescent Draw/Petal Flurry support Focused (one target, +40% damage) and Echo (weaker initial action, one delayed primary hit). Multi-beat damage is labeled TOTAL; SLASHING uses the existing timed-delay bar. Cuts use real severed ragdolls, shared effect budgets and item-owned kill attribution.
+
+The rig counts an entire paired or locked two-handed attack once. Non-blade sequence actions and misses reset its chain; ultimates neither advance nor break it. Extra cuts cannot charge the rig. The chain resets each encounter and on changing the equipped rig. No new global resource meter, movement control, archetype color system or save currency is introduced. Each item has its own neutral procedural glyph, the normal category icon and its rarity outline.
+
+Suggested order: Gravity Well → paired katana basics → Crescent Draw → Petal Flurry. Gathering sets up the three blade actions; Duelist, Spur Treads and existing Sever passives can supply crossover defense/control. A greatsword can replace the pair while keeping its locked two-slot group. The Samurai practice preset is available without purchasing or altering the player's Office profile.
 
 ## Authored district formations (0.10.0)
 

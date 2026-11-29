@@ -16,7 +16,7 @@ namespace VectorGame
         static bool Stagger(ItemDefinition d)=>Is(d,"SteelJab","Breaker","SuppressiveVolley","fists","breachhammer","pileknuckles","leechgrips","letterpistol","BreachSalvo","spurtreads","stormcapacitor","wardenvisor");
         static bool Lightning(ItemDefinition d)=>Is(d,"ArcBolt","tempest","arccarbine");
         static bool Launch(ItemDefinition d)=>Is(d,"MassDriver","hammer","singularity","pileknuckles","VectorSling","bastionmaul","freighttrain");
-        static bool Sever(ItemDefinition d)=>Is(d,"sword","greatsword","siphonblade","hookblade","ReapingCut","cyclone","rivetsabre","RazorFan","guillotine","executionhood");
+        static bool Sever(ItemDefinition d)=>Is(d,"sword","greatsword","siphonblade","hookblade","ReapingCut","cyclone","rivetsabre","RazorFan","guillotine","executionhood","windkatana","CrescentDraw","PetalFlurry","bladedancer","thousandcuts");
         static bool Mark(ItemDefinition d)=>Is(d,"ConductiveBrand","wraps","capacitor","arcstep","grounding","StormLash","staticshroud","switchboard");
         public static bool HasConductiveSetup(AbilityDeck deck)
         {
@@ -43,6 +43,7 @@ namespace VectorGame
         static string Pair(ItemDefinition source,ItemDefinition consumer,out string key)
         {
             key="chain";
+            if(BladeDancerContent.Blade(source)&&consumer.id=="bladedancer"){key="sever";return "Three consecutive blade actions release a circular slash.";}
             if(Launch(source)&&Is(consumer,"impactlens","counterweight")){key="collision";return consumer.id=="impactlens"?"Body collisions gain a focused hit.":"Launching grants a small barrier.";}
             if(Mark(source)&&Is(consumer,"switchboard","stormcapacitor")){key="mark";return "Discharging these marks triggers the gear payoff.";}
             if(Sever(source)&&Is(consumer,"spurtreads")){key="stagger";return "Severing interrupts nearby survivors.";}
@@ -65,7 +66,7 @@ namespace VectorGame
             {key="collision";return consumer.id=="relay"?"Body hits discharge foes that are Conductive.":consumer.id=="grounding"?"Body impacts build a barrier.":consumer.id=="momentum"?"A launch speeds the next ability.":consumer.id=="salvager"?"A launch primes a later corpse pull.":"Body impacts release stagger waves.";}
             if(Lightning(source)&&Is(consumer,"grounding")){key="guard";return "Lightning hits build a barrier.";}
             if(Sever(source)&&Is(consumer,"magnet","salvager","duelist")){key="sever";return consumer.id=="magnet"?"Severed bodies launch into collision chains.":consumer.id=="duelist"?"A sever arms the three-hit ward.":"A sever primes a later corpse pull.";}
-            if(Is(source,"GravityWell")&&Is(consumer,"MassDriver","Breaker","ReapingCut","sword","greatsword","hammer","scattergun","SuppressiveVolley","singularity","cyclone")){key="gather";return "Gather foes before the follow-up attack.";}
+            if(Is(source,"GravityWell")&&Is(consumer,"MassDriver","Breaker","ReapingCut","sword","greatsword","hammer","scattergun","SuppressiveVolley","singularity","cyclone","windkatana","CrescentDraw","PetalFlurry","thousandcuts")){key="gather";return "Gather foes before the follow-up attack.";}
             if(Is(source,"VectorTether")&&(Is(consumer,"rifle","SuppressiveVolley")||consumer.kind==ItemKind.Weapon&&consumer.weapon==WeaponKind.Rifle)){key="pierce";return "Line foes up for the follow-up volley or shot.";}
             if(Is(source,"siphonblade","DrainBrand","reclaimer","harvest","treads")&&Is(consumer,"predator")){key="siphon";return "Actual healing speeds the next ability.";}
             if(Is(source,"Counterguard","amplifier")&&consumer.kind==ItemKind.Weapon){key="burst";return source.id=="Counterguard"?"Absorbed damage charges the next weapon hit.":"Abilities bank damage for a weapon burst.";}

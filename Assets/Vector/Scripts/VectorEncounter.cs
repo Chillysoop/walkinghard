@@ -190,6 +190,7 @@ namespace VectorGame
             if(qa){if(!FastSimulation)CheckCombatMechanics();if(simulation){LoadoutChecks.Run();modelChecks=true;int balanceIndex=Array.IndexOf(args,"-simBalance");if(balanceIndex>=0&&balanceIndex+1<args.Length)BalanceOverrides.Apply(args[balanceIndex+1],tuning);}else{int healthIndex=Array.IndexOf(args,"-qaHealth");if(healthIndex>=0&&healthIndex+1<args.Length&&int.TryParse(args[healthIndex+1],out int qaHealth)&&qaHealth>0)tuning.heroHealth=qaHealth;}if(simulationExpedition)ExpeditionActive=true;Begin();}
             if(Array.IndexOf(args,"-mechanicReview")>=0)StartRequestedMechanicReview();
             if(Array.IndexOf(args,"-combatPreview")>=0)BeginCombatPreview();
+            if(Array.IndexOf(args,"-bladeBalance")>=0)StartCoroutine(ReviewBladeBalance());
             if(Array.IndexOf(args,"-constellationReview")>=0)StartCoroutine(ReviewConstellation());
             if(Array.IndexOf(args,"-combatFeelReview")>=0)StartCoroutine(ReviewCombatFeel());
             if(Array.IndexOf(args,"-combatPreviewCheck")>=0)StartCoroutine(CheckCombatPreview());
@@ -300,7 +301,7 @@ namespace VectorGame
         }
         void BeginWave()
         {
-            routeSpawn=waveEntryBeat=0;
+            ResetBladeDancer();routeSpawn=waveEntryBeat=0;
             hero.EquipWeapons(Deck.WeaponFor(Deck.Basics[0]).def.weapon,Deck.WeaponFor(Deck.Basics[1]).def.weapon,Deck.TwoHanded);
             hero.WeaponIdentity(Deck.WeaponFor(Deck.Basics[0]),Deck.WeaponFor(Deck.Basics[1]));
             if(qa)QABeginWeapons();

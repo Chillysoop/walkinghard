@@ -11,6 +11,7 @@ namespace VectorGame
     {
         // Explicit native QA mode exercises the production mouse handler, without OS input.
         bool tutorialReviewActive,reviewAuditPending;
+        internal void ParkReviewPointer(){tutorialReviewActive=true;reviewPointer=new Vector2(-200,-200);}
         Event reviewMouse;
         Vector2 reviewPointer=new Vector2(-200,-200);
         Vector2 Pointer=>tutorialReviewActive?reviewPointer:Event.current.mousePosition;

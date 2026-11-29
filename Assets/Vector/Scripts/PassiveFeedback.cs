@@ -46,6 +46,7 @@ namespace VectorGame
                     reason=!passiveEvents.Contains("absorb")?"No damage absorbed by a guard.":"Absorbed hits; no response recorded.";break;
                 case Signature.BallisticVest:reason="No qualifying distant gun hit created a barrier.";break;
                 case Signature.StaticShroud:reason=!passiveEvents.Contains("loop")?"No sequence loop completed.":"Loop completed; no target marked.";break;
+                case Signature.BladeDancer:reason="No chain of three landed blade actions completed.";break;
                 case Signature.Rangefinder:reason="No bonus hit on a staggered survivor.";break;
                 case Signature.MercyLens:reason="No wounded survivor received a Siphon mark.";break;
                 case Signature.ExecutionHood:reason="No bonus cut on a wounded survivor.";break;

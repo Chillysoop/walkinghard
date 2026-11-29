@@ -49,6 +49,7 @@ namespace VectorGame
         {
             delay=default;
             if(slot<0||(slot!=ActiveSlot&&slot!=PairSlot))return false;
+            if(Preparation<=0&&bladePulseHost!=null&&actionAge<nativeDuration){delay=new ActionDelay("SLASHING",nativeDuration-actionAge,nativeDuration);return true;}
             if(Preparation<=0){if(actionAge<nativeDuration||actionDuration<=nativeDuration||actionAge>=actionDuration)return false;var host=slot==PairSlot?pairWeapon:actionWeapon??actionItem;if(host==null)return false;string phase=AugmentCatalog.Extension(host)>0?AugmentCatalog.Timing(host):"WAITING FOR PAIR";delay=new ActionDelay(phase,actionDuration-actionAge,actionDuration-nativeDuration);return true;}
             string label=preparationLabel;
             if((label=="RELOADING"||label=="FOCUSING")&&slot<5)
@@ -137,7 +138,7 @@ namespace VectorGame
                     if(actionWeapon?.def.weapon==WeaponKind.Fists&&actionWeapon.rank>=2)ResolveBasic(actionWeapon,activeCard,actionTarget,actionItem.mount==1,true);
                     if(PairSlot>=0&&!Deck.TwoHanded&&pairWeapon?.def.weapon==WeaponKind.Fists&&pairWeapon.rank>=2){currentCredit=new KillCredit{item=pairItem,weapon=pairWeapon,action=actionSerial};ResolveBasic(pairWeapon,pairCard,pairTarget,pairItem.mount==1,true);}
                 }
-                AdvanceExtension();StepBackwash(dt);
+                AdvanceBladePulses();AdvanceExtension();StepBackwash(dt);
                 hero.Pose(clock,finaleActive?0:.7f,activeCard.pose,actionAge/actionDuration,heroReact,activeCard.pose<0,actionAge/actionDuration,
                     actionWeapon==null?-1:Deck.TwoHanded?0:actionItem.mount,PairSlot>=0&&!Deck.TwoHanded,actionWeapon!=null&&Deck.TwoHanded);
                 if(actionAge>=actionDuration)
@@ -159,7 +160,7 @@ namespace VectorGame
             damage=JourneyBossDamage(e,ChampionDamage(e,ForemanDamage(e,CrewProtection(e,damage))));
             bool staggered=e.stun>0;float dealt=Mathf.Min(e.health,Mathf.Max(0,damage));var c=ContributionFor(Owner);if((currentCredit?.hop??0)>0)c.collision+=dealt;else c.direct+=dealt;if(currentCredit?.augment==true)c.augment+=dealt;
             if(dealt>0&&(currentCredit?.hop??0)>0)SynergyCue("collision","COLLISION CHAIN","Launched body → impact damage");
-            ObserveDurabilityHit(e,dealt);ObserveControlledDrain(e,dealt);ApplyLifesteal(e,dealt);e.health-=damage;Control(e,stun,Vector3.zero);e.react=1;if(!ChampionBraced(e))e.engaged=false;if(stun>0&&!ResistsInterrupt(e))e.attack=-1;
+            ObserveBladeContact(dealt);ObserveDurabilityHit(e,dealt);ObserveControlledDrain(e,dealt);ApplyLifesteal(e,dealt);e.health-=damage;Control(e,stun,Vector3.zero);e.react=1;if(!ChampionBraced(e))e.engaged=false;if(stun>0&&!ResistsInterrupt(e))e.attack=-1;
             RememberDisplacement(e,impulse);
             var impact=DescribeImpact(e,impulse,sever,reactionKind);e.reaction=impact;
             if(e.health<=0)KillEnemy(e,impulse,sever);

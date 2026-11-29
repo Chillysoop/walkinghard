@@ -38,7 +38,7 @@ namespace VectorGame
         public float BarrierAmount=>barriers.Sum(b=>b.left);
         public string ArmedState=>string.Join(" Ã‚Â· ",new[]{RecoilState,DuelistHitsRemaining>0?"DUELIST "+DuelistHitsRemaining+" HITS":"",predatorReady?"PREDATOR READY":"",guardArmed?"GUARD READY":"",FollowThroughReady,counterBank>0?"COUNTER BANK":"",amplifierBank>0?"AMPLIFIED":"",tempo>0?"TEMPO +"+(tempo*100).ToString("0")+"%":"",redlineTurns>0?"REDLINE "+redlineTurns:"",momentumUntil>Elapsed?"QUICK ABILITY":"",salvagerOwner!=null?"RETRIEVAL READY":""}.Where(s=>s.Length>0));
         public bool BreachArmed(LoadoutItem host)=>host!=null&&breachArmed.Contains(host);
-        void ResetSignatures(){diagnosticItems.Clear();ResetDeadeye();ResetSynergyCues();ResetSiphon();contributions.Clear();InteractionNotes.Clear();RecentPayoff="";payoffUntil=0;turns.Clear();marks.Clear();setups.Clear();barriers.Clear();fields.Clear();anchors.Clear();motes.Clear();breachArmed.Clear();followBank=counterBank=amplifierBank=tempo=momentumUntil=reactiveDue=duelistUntil=0;followOwner=counterOwner=salvagerOwner=null;followMarks=0;guardArmed=false;redlineTurns=0;duelistHits=0;duelistStaggerReady=false;}
+        void ResetSignatures(){ResetBladeDancer();diagnosticItems.Clear();ResetDeadeye();ResetSynergyCues();ResetSiphon();contributions.Clear();InteractionNotes.Clear();RecentPayoff="";payoffUntil=0;turns.Clear();marks.Clear();setups.Clear();barriers.Clear();fields.Clear();anchors.Clear();motes.Clear();breachArmed.Clear();followBank=counterBank=amplifierBank=tempo=momentumUntil=reactiveDue=duelistUntil=0;followOwner=counterOwner=salvagerOwner=null;followMarks=0;guardArmed=false;redlineTurns=0;duelistHits=0;duelistStaggerReady=false;}
         float Effect(LoadoutItem item)=>LoadoutCatalog.EffectScale(item);
         float ControlResistance(Enemy e)=>e.journeyBoss?.kind>0?(JourneyBossOpen(e)?1:.22f):e.foreman!=null?(ForemanBraced(e)?.35f:.65f):e.boss?(WaveElapsed%8<2.5f?1:.22f):e.heavy?.65f:1;
         void Control(Enemy e,float seconds,Vector3 impulse)
@@ -183,6 +183,7 @@ namespace VectorGame
         void FinishTurn()
         {
             if(ActiveSlot==5)return;
+            FinishBladeTurn();
             currentCredit=new KillCredit{item=actionItem,weapon=actionWeapon,action=actionSerial};
             if(actionWeapon==null&&Deck.Equipped(Signature.Amplifier) is LoadoutItem amp){amplifierBank=Mathf.Min(amp.def.effect.Power(amp.rank)*3,amplifierBank+amp.def.effect.Power(amp.rank));ObservePassive(amp,"Weapon burst charge stored.");}
             SurveyorEcho();

@@ -23,6 +23,7 @@ namespace VectorGame
             bool alive=e.deathAge<0&&e.health>0;var weapon=currentCredit.weapon;
             if(weapon!=null)
             {
+                KatanaCrescent(weapon,e);
                 string key="pattern-weapon:"+Deck.Items.IndexOf(weapon);float s=Effect(weapon);
                 if(weapon.def.id=="pileknuckles"&&alive&&wasStaggered&&Once(key)){Launch(e,null,0,.6f*s);ConstellationCue(weapon,"launch","Prior stagger -> punch launch");}
                 if(weapon.def.id=="arccarbine"&&alive&&marks.TryGetValue(e.id,out var mark)&&mark.until>Elapsed&&Once(key)){float before=e.health;if(ConsumeMark(e)&&Deck.Equipped(Signature.Grounding) is LoadoutItem ground&&Once("ground"))AddBarrier(ground,Mathf.Min(ground.def.effect.Power(ground.rank),Mathf.Max(0,before-e.health)*.2f*Effect(ground)),4);fx.Lightning(hero.RightHand.position,e.physics.Center,Color.cyan);ConstellationCue(weapon,"mark","Piercing shot -> Conductive spent");}
@@ -111,6 +112,7 @@ namespace VectorGame
         bool ResolveConstellationUltimate(LoadoutItem host)
         {
             if(!ConstellationContent.IsNew(host.def.id))return false;var card=LoadoutCatalog.Action(host);float damage=card.damage*Deck.Damage,s=Effect(host);var aim=hero.Root.forward;var color=ConstellationContent.ColorFor(ConstellationContent.Branch(host.def.id));
+            if(host.def.id=="thousandcuts"){BeginBladePulses(host,card,damage,4);return true;}
             if(host.def.id=="lastbastion"){barriers.RemoveAll(b=>b.host==host);AddBarrier(host,45*ItemRarity.Power[host.rank],5*s,false,true);fx.Ring(HeroPosition,3,color,.7f);return true;}
             if(host.def.id=="bloodcircuit")
             {
@@ -135,6 +137,7 @@ namespace VectorGame
             string power=d.effect.Power(item.rank).ToString("0.##"),reach=d.effect.Radius(item.rank).ToString("0.##"),seconds=d.effect.Seconds(item.rank).ToString("0.##");
             switch(d.signature)
             {
+                case Signature.BladeDancer:rules+="\nAt this rarity: "+power+" cutting damage to five targets within "+reach+"m. Chain: "+game.BladeChain+"/3 (equipped rig).";break;
                 case Signature.ImpactLens:case Signature.ExecutionHood:case Signature.Rangefinder:rules+="\nAt this rarity: +"+power+" damage, once per action.";break;
                 case Signature.Counterweight:case Signature.BallisticVest:rules+="\nAt this rarity: "+power+" barrier for "+seconds+"s; refreshes this item's barrier.";break;
                 case Signature.Switchboard:rules+="\nOne neighbor within "+reach+"m; "+(10*ItemRarity.Power[item.rank]).ToString("0.#")+" discharge damage, "+(4*s).ToString("0.#")+"s mark.";break;
@@ -146,10 +149,13 @@ namespace VectorGame
                 case Signature.WardenVisor:rules+="\nAt this rarity: "+seconds+"s attacker stagger; heavy enemies resist control.";break;
                 case Signature.ReturnSpring:rules+="\nAt this rarity: "+power+" shove force; heavy enemies resist control.";break;
             }
+            if(d.id=="windkatana")rules+="\nCrescent: "+(8*s).ToString("0.#")+" damage to two other foes within "+(4.2f+.15f*(item.rank-1)).ToString("0.#")+"m, in a 64-degree arc.";
+            if(d.id=="PetalFlurry"||d.id=="thousandcuts")rules+="\nEach beat deals "+(LoadoutCatalog.Action(item).damage/(d.id=="PetalFlurry"?3:4)).ToString("0.#")+" damage before equipped bonuses.";
             if(d.id=="RepulsorGuard")rules+="\n"+(18*ItemRarity.Power[item.rank]).ToString("0.#")+" barrier / "+(3*s).ToString("0.#")+"s. Total barriers capped at 90.";
             if(d.id=="StormLash")rules+="\nConductive: "+(10*ItemRarity.Power[item.rank]*(item.HasAugment(AugmentId.Focused)?1.4f:1)).ToString("0.#")+" discharge damage for "+(4*s).ToString("0.#")+"s. Corridor is 2.5m wide.";
             if(d.id=="VectorSling")rules+="\nPrimary launch impulse "+(.75f*s*(item.HasAugment(AugmentId.Focused)?1.4f:1)).ToString("0.00")+"x; gathering alone does not satisfy prior stagger.";
             if(d.id=="BreachSalvo")rules+="\nCorridor is 2.5m wide. +50% damage while staggered or within 1.5s of a confirmed stagger. Does not extend stun.";
+            if(d.id=="PetalFlurry"&&item.HasAugment(AugmentId.Echo))rules+="\nECHO: original three cuts deal 80% total; one later primary cut deals "+(35*s).ToString("0.#")+"% of the listed total.";
             if(d.kind==ItemKind.Ability&&item.HasAugment(AugmentId.Focused))rules+="\nFOCUSED: one target, 40% more opening damage; 40% stronger Sling launch or Lash mark where applicable.";
             if(d.id=="lastbastion")rules+="\n"+Mathf.Min(90,45*ItemRarity.Power[item.rank]).ToString("0.#")+" barrier / "+(5*s).ToString("0.#")+"s. Total barriers capped at 90.";
             if(d.id=="pileknuckles")rules+="\nLaunch impulse "+(.6f*s).ToString("0.00")+"x, once per owned host per action.";
