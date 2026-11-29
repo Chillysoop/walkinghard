@@ -1,4 +1,8 @@
-# Walking Hard 0.11.3 - Human Pinball
+# Walking Hard 0.12.0 - Challenge Contracts
+
+Choose **Challenge Contracts** on the main menu for a full journey with one modifier: **Rush Hour** groups arrivals into bursts, **Heavy Freight** brings fewer arrivals with more heavies, and **Live Cargo** adds explosive carriers. Bosses, rewards, and the checkpoint-three ultimate draft keep their usual rules. Each contract has a separate best score and deepest encounter, saved locally for this game version. Retry and checkpoint resume retain your contract.
+
+[Contract comparisons and verification](QA/contracts/verification.md) record the tests and pending balance recommendations. Ricochet Core remains at its authored 8-point Common bonus; the 10-point candidate exists only in the review harness.
 
 **Ricochet Core** turns a body impact into one aimed rebound per action. The redirected body can earn bonus damage on its next contact; it retains the original collision budget and flight lifetime. A white trajectory streak and **REBOUND** cue show the redirect.
 
@@ -26,7 +30,7 @@ Start a new Journey for **Freight Crossing**, **Split Procession** and **Broken 
 
 **Static Shroud** now grants an 8-point barrier at Common, scaling with rarity, after a loop successfully marks a nearby foe. It still lasts three seconds, refreshes without stacking and shares the 90-point cap. **Breach Salvo** keeps 28 base damage and its 50% stagger bonus; that bonus now also recognizes a confirmed stagger within the last 1.5 combat seconds. Stun duration and your sequence order are unchanged. Older checkpoints migrate without inventing previous staggers.
 
-[Matched comparisons and verification](QA/combo-reliability/verification.md) include Common/Rare/Legendary and mixed-build cases. [The updated expansion roadmap](EXPANSION_DESIGN.md#current-position-and-next-expansion-stages--november-28) proposes encounter variety, build-defining items, optional contracts and an alternate district. Those larger features are proposals.
+[Matched comparisons and verification](QA/combo-reliability/verification.md) include Common/Rare/Legendary and mixed-build cases. [The updated expansion roadmap](EXPANSION_DESIGN.md#current-position-and-next-expansion-stages--november-28) proposes encounter variety, build-defining items, optional contracts and an alternate district. The initial encounter additions, two build-defining archetype additions and three optional contracts are now implemented; the alternate district remains a proposal.
 
 Pin any astral-chart node as your next goal. Its prerequisite path stays highlighted, and the chart and run recap show the Sparks still needed for the whole path. **View Goal** returns directly to that node. Branch details include a short example combination. **New pattern** labels identify unlocked equipment and abilities until you claim one, including into storage; old saves retain ownership without fabricated discovery badges. Checkpoints show the actual banked Spark wallet.
 

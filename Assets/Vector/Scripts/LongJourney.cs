@@ -89,6 +89,7 @@ namespace VectorGame
         {
             if(!game.JourneyActive||game.ShowForkSigns||game.ForemanPresent||game.FinaleActive)return;
             var r=new Rect(w/2-250,20,500,63);Panel(r);
+            if(game.ActiveContract!=null)Label(new Rect(r.x,r.yMax+4,500,18),game.ActiveContract.name.ToUpperInvariant()+" CONTRACT",11,white,true,TextAnchor.MiddleCenter);
             Label(new Rect(r.x+10,r.y+6,480,20),game.CurrentFormation!=null?"DISTRICT "+(game.District+1)+" / 3 \u00b7 "+game.CurrentFormation.name:game.JourneyHeading,13,Accent,true,TextAnchor.MiddleCenter);
             for(int i=0;i<7;i++)
             {

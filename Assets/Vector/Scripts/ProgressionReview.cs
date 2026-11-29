@@ -17,7 +17,7 @@ namespace VectorGame
         [Serializable] sealed class ProgressionSample
         {
             public BuildDiagnostic[] diagnostics;public string bladeDraft,defenseDraft;public int encounterLimit;
-            public string version,policy,drafter,pool,result,loadout,weaponOffers;public int seed,wave,kills,fusions,orderErrors,visibleSpawns;public bool committed;
+            public string version,policy,drafter,pool,result,loadout,weaponOffers,contract;public int seed,wave,kills,fusions,orderErrors,visibleSpawns;public bool committed;
             public float seconds,health;public bool valid;public string[] errors;
             public WaveReport[] encounters;public DraftOpportunity[] drafts;public RunHistoryData integrity;public ContributionReport[] items;public WeaponJourneyEncounter[] weaponEncounters;
             public JourneyBossObservation[] bosses;public JourneyPacingLog pacing;public bool originalBell,originalArrivals,originalChampionTypes;public ChampionObservation[] champions;public bool originalEventTypes;public int salvage;public EventAudit[] events;
@@ -74,7 +74,7 @@ namespace VectorGame
             {
                 office=new OfficeProfile{seal=unlocked,unlocks=unlocked?ReviewPool(pool).ToList():new List<string>()};
                 tuning.seed=seed;simulationPolicy=policy;policyRandom=null;progressionDrafts=new List<DraftOpportunity>();weaponJourneyEncounters=new List<WeaponJourneyEncounter>();
-                if(args.Contains("-progressionResume")){if(seeds.Length!=1||policies.Length!=1||!ResumeExpedition())throw new InvalidOperationException("Diagnostic replay requires one seed, one policy and a valid checkpoint");}else StartChapter();
+                if(args.Contains("-progressionResume")){if(seeds.Length!=1||policies.Length!=1||!ResumeExpedition())throw new InvalidOperationException("Diagnostic replay requires one seed, one policy and a valid checkpoint");}else if(!StartChapter(Arg("-contract",null)))throw new InvalidOperationException("Could not start requested journey");
                 float seconds=0,start=Time.realtimeSinceStartup;bool timeout=false;int heartbeat=0;
                 while(State!=RunState.Complete&&State!=RunState.Defeated)
                 {
@@ -95,7 +95,7 @@ namespace VectorGame
                 if(State==RunState.Complete&&(Wave!=21||Waves.Count!=21||ItemChoices!=20||AugmentChoices!=5))errors.Add("journey completion contract");
                 if(!float.IsFinite(Health)||!float.IsFinite(HeroPosition.z))errors.Add("non-finite state");
                 var result=new ProgressionSample{version=Application.version,policy=policy,drafter=legacyDraftPolicy?"legacy":"projected",pool=pool,seed=seed,result=timeout?"TimedOut":State.ToString(),wave=Wave,kills=Kills,fusions=Deck.Fusions,health=Health,seconds=seconds,loadout=Deck.Loadout,valid=errors.Count==0,errors=errors.ToArray(),orderErrors=OrderErrors,visibleSpawns=VisibleSpawns,encounters=Waves.ToArray(),drafts=progressionDrafts.ToArray(),integrity=RunHistory,items=ContributionReports()};
-                result.diagnostics=BuildDiagnostics();result.committed=reviewCommittedWeapons;result.weaponOffers=reviewOriginalWeaponOffers?"original":"discovery";result.weaponEncounters=weaponJourneyEncounters.ToArray();result.bosses=ObserveJourneyBosses();result.pacing=JourneyPacing;result.originalBell=originalBellThreshold;result.originalArrivals=originalArrivalPacing;result.originalChampionTypes=originalChampions;result.champions=ObserveChampions();result.originalEventTypes=originalEvents;result.salvage=Salvage;result.events=eventAudits.ToArray();
+                result.contract=ActiveContract?.id??"standard";result.diagnostics=BuildDiagnostics();result.committed=reviewCommittedWeapons;result.weaponOffers=reviewOriginalWeaponOffers?"original":"discovery";result.weaponEncounters=weaponJourneyEncounters.ToArray();result.bosses=ObserveJourneyBosses();result.pacing=JourneyPacing;result.originalBell=originalBellThreshold;result.originalArrivals=originalArrivalPacing;result.originalChampionTypes=originalChampions;result.champions=ObserveChampions();result.originalEventTypes=originalEvents;result.salvage=Salvage;result.events=eventAudits.ToArray();
                 result.bladeDraft=AutomatedLoadoutPolicy.OriginalBlades?"v0.11":"sequence-aware";
                 result.defenseDraft=AutomatedLoadoutPolicy.OriginalDefense?"v0.11.1":"defense-aware";result.encounterLimit=encounterLimit;
                 File.AppendAllText(samples,JsonUtility.ToJson(result)+Environment.NewLine);Debug.Log("PROGRESSION_RESULT "+policy+" seed="+seed+" "+result.result+" wave="+Wave+" valid="+result.valid);

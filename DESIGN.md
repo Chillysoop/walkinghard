@@ -655,3 +655,20 @@ Initial authored values (not follow-up tuning):
 The white directional streak and REBOUND cue explain the trigger. The Impact chart, pick cards, equipment and tooltips share its etched rebound glyph. Combat Preview's HUMAN PINBALL preset equips Gravity Well, Impact Hammer, Mass Driver, Breaker, Ricochet Core, Impact Lens, Counterweight Boots, Bulwark Plate and Freight Train at Rare. Preview is isolated from purchases and saves.
 
 Checkpoint schema 16 retains pending rebound ownership, amount and eligibility time. Schema 15 and earlier migrate with no invented rebound bonus. Existing journey unlock snapshots, rarity odds, reward counts, enemy balance and player sequence order remain intact.
+
+
+## Optional challenge contracts — v0.12
+
+The main menu offers three optional modifiers for the existing 21-encounter journey. The ordinary Journey remains available. Contracts preserve the run's unlocked-pattern snapshot, routes, reward counts, checkpoint-three ultimate, five ordered actions, and separate ultimate control. Boss encounters and their reinforcements use their normal rules.
+
+| Contract | Ordinary-encounter rule | Build opportunity |
+| --- | --- | --- |
+| Rush Hour | Three 0.2× gaps followed by one 3.4× gap, using the base arrival interval and district arrival scale. Replaces formation-specific gap timing and early bonus arrivals; it does not replace the formation's roles or entrances. | Group control and area attacks. |
+| Heavy Freight | Normal arrival intervals ×1.55; suppress early bonus arrivals. Every second eligible ordinary frontliner becomes a heavy. Ranged units, champions, specialist crew and authored shield/carrier roles are retained; normal route equipment still applies after role selection. | Focused damage, stagger and sustained defense. |
+| Live Cargo | Normal arrival cadence. Every third eligible frontliner becomes an existing volatile carrier. Ranged units, champions, shields, crew and already-carriers are excluded from the count. | Launch carriers into crowds; explosions retain existing bounded budgets. |
+
+Contracts add no raw enemy damage multiplier, new explosion recursion, or reward multiplier. This first version uses separate personal records, not a claim that the three challenges are equally difficult.
+
+Checkpoint schema 17 stores the contract ID, rule revision, starting game version, and per-encounter counters. Older saves remain standard journeys. Unknown contract data is rejected before replacing the current run; Unity's empty nested-record representation is normalized explicitly. Retry retains the chosen contract; starting an ordinary journey clears it.
+
+`contracts.json` stores separate best score, deepest cleared encounter and completion for each contract/rule/game version. Best-score provenance includes seed, run ID and frozen unlock snapshot. Depth may come from a different run than the best score. Recording the same result is idempotent. Atomic writes retain a backup; unreadable records are preserved. Cross-version resumes are recorded separately and excluded from the current version's best. Normal Sparks and unlock purchases are unchanged.

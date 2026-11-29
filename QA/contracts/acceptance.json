@@ -1,0 +1,20 @@
+{
+  "finalAssemblySha256": "642e3d94a8db5c2f36419f6e065e403eae6fa06323d01f4e1b75f8d09ff059af",
+  "comparedAssemblySha256": "1f651b69fe17de41ec28432ec633c3aa6fb511afb775c2c37fab1dc1f78d406b",
+  "controlledEncounters": 192,
+  "fullJourneys": 8,
+  "coreScenariosPassed": 14,
+  "coreScenariosTotal": 15,
+  "knownNegative": "scripted reroll / seed 1741: defeated; projected legal drafter clears",
+  "varietyScenariosPassed": 50,
+  "fullVarietyPassed": true,
+  "constellationAssertions": 2705,
+  "progressionAssertions": 163,
+  "contractModelAssertions": 52,
+  "nativeContractAssertions": 85,
+  "nativeTutorialAssertions": 2092,
+  "nativeWorkbenchAssertions": 2564,
+  "formationAssertions": 829,
+  "nativeAllPassed": true,
+  "assemblyEquivalence": "Only UI/copy, score-exit protection and contract review assertions changed after the combat comparisons; see assembly-equivalence.json."
+}
