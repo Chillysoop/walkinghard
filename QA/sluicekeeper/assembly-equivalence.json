@@ -1,0 +1,13 @@
+{
+  "methodCount": 4077,
+  "beforeSha256": "73CB08839B10A226C261FE386A64071204DF06D991D204D4CD43ED29857E194B",
+  "afterSha256": "7D04A9A6431A4FA9CC454C15593393E5498FD55B3E8FD24FC9642803A9B51EAE",
+  "removedMethods": [],
+  "changedMethods": [
+    "System.Boolean VectorGame.VectorEncounter/<ReviewSluicekeeper>d__1237::MoveNext()"
+  ],
+  "addedMethods": [
+    "System.Boolean VectorGame.VectorEncounter/<>c__DisplayClass1237_1::<ReviewSluicekeeper>b__18(VectorGame.VectorEncounter/Flight)",
+    "System.Boolean VectorGame.VectorEncounter/<>c__DisplayClass1237_1::<ReviewSluicekeeper>b__19(VectorGame.VectorEncounter/Flight)"
+  ]
+}

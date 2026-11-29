@@ -72,7 +72,7 @@ namespace VectorGame
     {
         // Only new itineraries use this switch; a resumed journey keeps its saved IDs.
         bool originalFormations;
-        internal AuthoredFormation CurrentFormation=>FloodworksActive?(floodBaseline?AuthoredFormations.Procession:Floodworks.Fights[Mathf.Clamp(Wave-1,0,2)]):JourneyActive&&!ChapterEncounter.boss?AuthoredFormations.Find(RegionalRoute(Wave)):null;
+        internal AuthoredFormation CurrentFormation=>SluicekeeperActive?null:FloodworksActive?(floodBaseline?AuthoredFormations.Procession:Floodworks.Fights[Mathf.Clamp(Wave-1,0,2)]):JourneyActive&&!ChapterEncounter.boss?AuthoredFormations.Find(RegionalRoute(Wave)):null;
         [Serializable] sealed class FormationCrossing
         {public Vector3 goal;public float remaining=6;}
         CrewRole FormationCrew(FormationBeat beat)

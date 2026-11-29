@@ -1,0 +1,63 @@
+{
+  "version": "0.13.1",
+  "assemblySha256": "7d04a9a6431a4fa9cc454c15593393e5498fd55b3e8fd24fc9642803a9b51eae",
+  "comparisonCourses": 40,
+  "bossEncounters": 64,
+  "bossClears": 64,
+  "bossMechanicAssertions": 26,
+  "nativeBossAssertions": 46,
+  "nativeBossEncounters": 8,
+  "nativePerformance": [
+    {
+      "speed": 1.0,
+      "medianMs": 16.66680145263672,
+      "p95Ms": 16.668907165527344,
+      "frames": 240,
+      "enemies": 7,
+      "bodies": 6
+    },
+    {
+      "speed": 4.0,
+      "medianMs": 16.66680145263672,
+      "p95Ms": 16.673200607299805,
+      "frames": 240,
+      "enemies": 8,
+      "bodies": 9
+    }
+  ],
+  "regression": {
+    "passed": 68,
+    "total": 69,
+    "knownNegative": "core-reroll-1741",
+    "mechanicAssertionsInNegative": 973,
+    "orderErrors": 0,
+    "visibleSpawns": 0
+  },
+  "nativeTutorialAssertions": 2092,
+  "nativeLoadoutAssertions": 2564,
+  "districtAssertions": 713,
+  "districtBalanceEncounters": 24,
+  "nativeCombatFeelAssertions": 76,
+  "stress": {
+    "fixtures": 56,
+    "maxSpeed": 64.13243865966797,
+    "maxJointGap": 3.1660101413726807
+  },
+  "ordinaryJourney": {
+    "result": "Complete",
+    "wave": 21,
+    "health": 320.0,
+    "valid": true,
+    "seed": 1741,
+    "policy": "gun",
+    "pool": "unlocked"
+  },
+  "journeyAssemblySha256": "73cb08839b10a226c261fe386a64071204df06d991d204d4cd43ed29857e194b",
+  "journeyEquivalence": "Only the new review-only duplicate-launch assertions differ; all production methods identical. See assembly-equivalence.json.",
+  "limits": [
+    "Authored fixed kits do not estimate human or natural-loot win rates.",
+    "Native performance is a short low-crowd boss sample.",
+    "Stress diagnostics retain transient joint separation; finite completion is not perfect anatomical rigidity.",
+    "Initial failures and the rejected transform experiment remain in evidence.zip."
+  ]
+}

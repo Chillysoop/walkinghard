@@ -16,7 +16,7 @@ namespace VectorGame
         }
         Enemy Foreman=>enemies.FirstOrDefault(e=>e.foreman!=null);
         public bool ForemanPractice=>CombatPreviewActive&&!FloodworksActive&&CombatPreviewPreset==7;
-        bool ForemanWave=>(ExpeditionActive&&!CombatPreviewActive&&(ChapterActive?ChapterEncounter.boss&&!PursuerWave:Wave==6))||ForemanPractice;
+        bool ForemanWave=>SluicekeeperActive||(ExpeditionActive&&!CombatPreviewActive&&(ChapterActive?ChapterEncounter.boss&&!PursuerWave:Wave==6))||ForemanPractice;
         public bool ForemanPresent=>Foreman!=null;
         public float ForemanPressureFraction=>Foreman?.foreman.pressure??0;
         public float ForemanVentRemaining=>Foreman is Enemy e&&e.foreman.stage==2?e.foreman.ventLeft:0;
@@ -25,6 +25,7 @@ namespace VectorGame
         static bool ForemanBraced(Enemy e)=>e.foreman!=null&&e.foreman.stage==1;
         void StartForeman()
         {
+            if(SluicekeeperActive){StartSluicekeeper();return;}
             var position=roads.Point(roads.Progress(HeroPosition)+32)+Vector3.up*.04f;
             var planes=GeometryUtility.CalculateFrustumPlanes(cameraRig);
             for(int i=0;i<70&&GeometryUtility.TestPlanesAABB(planes,new Bounds(position+Vector3.up*2.7f,new Vector3(5,6,5)));i++)position+=RoadForward*3;
@@ -39,6 +40,7 @@ namespace VectorGame
         }
         void OpenForemanVent(Enemy e,bool forced)
         {
+            if(e.sluice!=null){BreakSluicekeeper(e);return;}
             var f=e.foreman;if(f==null||f.stage!=1)return;
             if(EnemyCanAttack(e))fx.Cue("exposed");f.stage=2;f.pressure=0;f.ventLeft=4;f.vents++;if(forced)f.forcedVents++;
             e.attack=-1;e.delivered=false;e.cooldown=2;e.stun=0;
@@ -68,6 +70,7 @@ namespace VectorGame
         }
         void ForemanReinforcements()
         {
+            if(SluicekeeperActive){SluiceReinforcements();return;}
             var boss=Foreman;if(boss==null||spawnTimer>0||WaveElapsed>=(JourneyActive?45:30)||enemies.Count>=12)return;
             var f=boss.foreman;var role=CrewRole.None;
             if(!crewBaseline&&f.crewCalls<3&&WaveElapsed>=4+f.crewCalls*8&&enemies.Count(e=>e.crew!=CrewRole.None)<3){role=RegionalWave?.crew??(CrewRole)(1+f.crewCalls);if(role==CrewRole.None)role=(CrewRole)(1+f.crewCalls);f.crewCalls++;}
@@ -76,6 +79,7 @@ namespace VectorGame
         }
         void StepForeman(Enemy e,float dt)
         {
+            if(e.sluice!=null){StepSluicekeeper(e,dt);return;}
             if(e.journeyBoss?.kind==1){StepBellForeman(e,dt);return;}
             var f=e.foreman;var delta=HeroPosition-e.rig.Root.position;delta.y=0;float distance=delta.magnitude;
             e.cooldown-=dt;e.stun=Mathf.Max(0,e.stun-dt);e.react=Mathf.Max(0,e.react-dt*3);f.vfx-=dt;
@@ -124,6 +128,7 @@ namespace VectorGame
     {
         void ForemanPanel(float w)
         {
+            if(game.SluicekeeperActive){SluicekeeperPanel(w);return;}
             var r=game.CombatPreviewActive?new Rect(w-330,330,310,132):new Rect(w/2-245,18,490,122);Panel(r);
             var color=game.ForemanVentRemaining>0?Accent:new Color(1,.64f,.3f);
             Label(new Rect(r.x+12,r.y+8,r.width-24,20),game.JourneyBossName,16,white,true,TextAnchor.MiddleCenter);

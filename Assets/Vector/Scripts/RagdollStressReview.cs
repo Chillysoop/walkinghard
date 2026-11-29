@@ -11,7 +11,7 @@ namespace VectorGame
         [Serializable] sealed class RagdollStressSample
         {
             public int seed,bodies,bones,cuts,launches,worldContacts,collisionHits,steps;
-            public string fixture,error="";public bool passed;public float maxSpeed,minY=999;
+            public string fixture,error="";public bool passed;public float maxSpeed,maxJointGap,minY=999;
         }
         IEnumerator ReviewRagdollStress(string output)
         {
@@ -55,13 +55,15 @@ namespace VectorGame
                             }
                         }
                         Elapsed+=1f/60;Physics.SyncTransforms();Physics.Simulate(1f/60);ProcessContacts();StepBodies(1f/60);fx.Step(1f/60);sample.steps++;
-                        foreach(var e in corpses){e.physics.SampleBoneMotion(out float speed,out float y);sample.maxSpeed=Mathf.Max(sample.maxSpeed,speed);sample.minY=Mathf.Min(sample.minY,y);}
+                        foreach(var e in corpses){e.physics.SampleBoneMotion(out float speed,out float y);sample.maxSpeed=Mathf.Max(sample.maxSpeed,speed);sample.minY=Mathf.Min(sample.minY,y);sample.maxJointGap=Mathf.Max(sample.maxJointGap,e.physics.MaxJointGap());}
                     }
                     catch(Exception e){sample.error=e.Message;break;}
                     if(frame%120==119)yield return null;
                 }
                 sample.bodies=corpses.Count;sample.bones=corpses.Sum(e=>e.rig.PhysicsBones.Length);sample.cuts=corpses.Sum(e=>e.physics.DetachedParts);
                 sample.launches=Launches-launches;sample.worldContacts=WorldContacts-worlds;sample.collisionHits=CollisionHits-collisions;
+                // Record transient joint separation diagnostically. A momentary gap
+                // under wall/contact projection is not itself an unstable simulation.
                 sample.passed=sample.error.Length==0&&sample.steps==720&&enemies.Count+corpses.Count==12&&corpses.All(e=>e.physics.Finite());
                 File.AppendAllText(path,JsonUtility.ToJson(sample)+Environment.NewLine);
                 if(!sample.passed)throw new InvalidOperationException("RAGDOLL_STRESS "+fixture+" seed="+seed+" "+sample.error);
@@ -73,5 +75,9 @@ namespace VectorGame
     {
         internal void SampleBoneMotion(out float maxSpeed,out float minY)
         {maxSpeed=0;minY=999;foreach(var b in bodies){maxSpeed=Mathf.Max(maxSpeed,b.linearVelocity.magnitude);minY=Mathf.Min(minY,b.position.y);}}
+        internal float MaxJointGap()
+        {
+            float gap=0;foreach(var body in bodies){var joint=body.GetComponent<CharacterJoint>();if(joint!=null&&joint.connectedBody!=null)gap=Mathf.Max(gap,Vector3.Distance(body.transform.TransformPoint(joint.anchor),joint.connectedBody.transform.TransformPoint(joint.connectedAnchor)));}return gap;
+        }
     }
 }

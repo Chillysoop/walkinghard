@@ -8,7 +8,7 @@ namespace VectorGame
     {
         bool legacyReviewAccess,retiredCheckpoint;
         public void Play()=>OpenOffice();
-        public void RestartJourney(){if(FloodworksActive){BeginFloodworks(FloodworksBuild);return;}if(CombatPreviewActive){Begin();return;}StartChapter(ActiveContract?.id);}
+        public void RestartJourney(){if(FloodworksActive){RestartFloodworks();return;}if(CombatPreviewActive){Begin();return;}StartChapter(ActiveContract?.id);}
         public void HandleJourneyKey(KeyCode key)
         {
             if(ContractsOpen){if(key==KeyCode.Return)StartSelectedContract();else if(key==KeyCode.Escape)CloseContracts();else if(key==KeyCode.LeftArrow)SelectContract(ContractSelection-1);else if(key==KeyCode.RightArrow)SelectContract(ContractSelection+1);return;}

@@ -10,7 +10,10 @@ namespace VectorGame
         {
             var chain=shared??new Cascade();int count=0;
             foreach(var e in corpses)
-                if(count<6&&Vector3.Distance(e.physics.Center,HeroPosition)<range&&Vector3.Angle(hero.Root.forward,e.rig.Root.position-HeroPosition)<=halfArc){Launch(e,chain,0,force);count++;}
+                // A newly killed target may already have been launched by this burst.
+                // AddForce is pending until PhysX steps, so launching it again would
+                // add a second impulse and repeat on-launch effects for one action.
+                if(count<6&&!chain.hit.Contains(e.id)&&Vector3.Distance(e.physics.Center,HeroPosition)<range&&Vector3.Angle(hero.Root.forward,e.rig.Root.position-HeroPosition)<=halfArc){Launch(e,chain,0,force);count++;}
         }
         void ResolveUltimate()
         {

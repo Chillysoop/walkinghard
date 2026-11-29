@@ -107,7 +107,7 @@ namespace VectorGame
             Segments(new Rect(38,343,202,5),game.Score.Remaining/ComboScore.Window,Strong,10);
             float x=w-330;
             Panel(new Rect(x,18,310,108));
-            Label(new Rect(x+20,34,190,23),game.FinaleActive?"FINAL STAND":game.ForemanPresent?"FOREMAN":game.CombatPreviewActive?"PRACTICE":game.CleaningUp?"CLEANUP":(game.ChapterActive?"FIGHT  ":"WAVE  ")+game.Wave.ToString("00")+" / "+game.WaveCount.ToString("00"),17,white,true);
+            Label(new Rect(x+20,34,190,23),game.SluicekeeperActive?"BOSS PREVIEW":game.FinaleActive?"FINAL STAND":game.ForemanPresent?"FOREMAN":game.CombatPreviewActive?"PRACTICE":game.CleaningUp?"CLEANUP":(game.ChapterActive?"FIGHT  ":"WAVE  ")+game.Wave.ToString("00")+" / "+game.WaveCount.ToString("00"),17,white,true);
             Label(new Rect(x+212,29,80,40),game.FinaleActive||game.ForemanPresent?Mathf.CeilToInt(game.BossFraction*100)+"%":Mathf.CeilToInt(game.WaveRemaining)+"s",game.FinaleActive||game.ForemanPresent?24:31,white,true,TextAnchor.UpperRight);
             Stroke(new Vector2(x+20,64),new Vector2(x+290,64),line,1);
             string[] values={game.Kills.ToString(),game.EnemyCount.ToString(),game.CollisionHits.ToString()};
@@ -198,7 +198,7 @@ namespace VectorGame
         {
             Box(new Rect(0,0,w,h),new Color(.015f,.035f,.045f,.87f));float x=w/2-480,y=h/2-305;Panel(new Rect(x,y,960,610));
             bool win=game.State==VectorEncounter.RunState.Complete;
-            Label(new Rect(x+32,y+24,896,22),game.FloodworksActive?(win?"FLOODWORKS COMPLETE":"OVERRUN IN FLOODWORKS"):game.CombatPreviewActive?(win?"PRACTICE COMPLETE":"PRACTICE ENDED"):win?(game.ChapterActive?"JOURNEY COMPLETE · THE FINAL ORDER DELIVERED":game.WaveCount+" WAVES SURVIVED"):"OVERRUN IN WAVE "+game.Wave,15,Accent,true);
+            Label(new Rect(x+32,y+24,896,22),game.SluicekeeperActive?(win?"SLUICEKEEPER DEFEATED":"SLUICEKEEPER / PRACTICE ENDED"):game.FloodworksActive?(win?"FLOODWORKS COMPLETE":"OVERRUN IN FLOODWORKS"):game.CombatPreviewActive?(win?"PRACTICE COMPLETE":"PRACTICE ENDED"):win?(game.ChapterActive?"JOURNEY COMPLETE · THE FINAL ORDER DELIVERED":game.WaveCount+" WAVES SURVIVED"):"OVERRUN IN WAVE "+game.Wave,15,Accent,true);
             if(game.ChapterActive)DrawGoalRecap(new Rect(x+32,y+57,896,75));
             else Label(new Rect(x+32,y+66,896,60),"YOUR ORDER. YOUR FIGHT.",40,white,true);
             Label(new Rect(x+32,y+137,896,40),game.Deck.Loadout,17,muted);
@@ -214,7 +214,7 @@ namespace VectorGame
             foreach(var note in game.InteractionNotes){Label(new Rect(4,rowY,870,18),note.Key+" × "+note.Value,11,Accent);rowY+=19;}
             GUI.EndScrollView();
             if(Button(new Rect(x+32,y+534,430,46),game.FloodworksActive?"CHOOSE ANOTHER BUILD":game.ChapterActive?"RETURN TO OFFICE · "+game.ChapterSparks+" SPARKS EARNED":"DEAD LETTER OFFICE",true)){if(game.FloodworksActive){game.MainMenu();game.OpenFloodworksMenu();}else game.Play();}
-            if(Button(new Rect(x+478,y+534,290,46),game.FloodworksActive?"RETRY PREVIEW":game.ActiveContract==null?"NEW JOURNEY":"RETRY CONTRACT")){if(game.FloodworksActive)game.BeginFloodworks(game.FloodworksBuild);else game.StartChapter(game.ActiveContract?.id);}
+            if(Button(new Rect(x+478,y+534,290,46),game.FloodworksActive?"RETRY PREVIEW":game.ActiveContract==null?"NEW JOURNEY":"RETRY CONTRACT")){if(game.FloodworksActive)game.RestartFloodworks();else game.StartChapter(game.ActiveContract?.id);}
             if(Button(new Rect(x+784,y+534,144,46),"MAIN MENU"))game.MainMenu();
             if(game.ActiveContract!=null)Label(new Rect(x+32,y+585,896,18),game.ContractMessage,11,muted);
         }

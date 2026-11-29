@@ -10,7 +10,7 @@ namespace VectorGame
         readonly Queue<DraftKind> pendingDrafts=new Queue<DraftKind>();
         public int ItemChoices {get;private set;}
         public int AugmentChoices {get;private set;}
-        public int WaveCount=>FloodworksActive?3:ChapterActive?ChapterEncounters.Length:tuning.waveCount;
+        public int WaveCount=>SluicekeeperActive?1:FloodworksActive?3:ChapterActive?ChapterEncounters.Length:tuning.waveCount;
         public string PendingDraft=>pendingDrafts.Count>0?"NEXT: "+pendingDrafts.Peek().ToString().ToUpperInvariant()+" PICK":"LET'S FIGHT";
         bool bossSpawned;
         public float BossFraction=>enemies.FirstOrDefault(e=>e.boss) is Enemy boss?Mathf.Clamp01(boss.health/boss.maxHealth):0;

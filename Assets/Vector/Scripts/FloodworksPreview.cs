@@ -26,7 +26,7 @@ namespace VectorGame
         public bool FloodworksActive {get;private set;}
         public bool FloodworksMenuOpen {get;private set;}
         public int FloodworksBuild {get;private set;}
-        public string FloodworksNext=>Floodworks.Fights[Mathf.Clamp(floodStarted?Wave:0,0,2)].name;
+        public string FloodworksNext=>SluicekeeperActive?"THE SLUICEKEEPER":Floodworks.Fights[Mathf.Clamp(floodStarted?Wave:0,0,2)].name;
         bool floodStarted;
         internal bool floodBaseline;
         FloodworksWorld floodWorld;
@@ -71,14 +71,14 @@ namespace VectorGame
                 if(Input.GetKeyDown(KeyCode.Return)&&State==RunState.Drafting)ContinueFloodworks();
                 if(Input.GetKeyDown(KeyCode.Space)||Input.GetKeyDown(KeyCode.Escape))TogglePause();
                 if(Input.GetKeyDown(KeyCode.F))RequestUltimate();if(Input.GetKeyDown(KeyCode.U))ToggleUltimate();
-                if(Input.GetKeyDown(KeyCode.M))ToggleSound();if(Input.GetKeyDown(KeyCode.R))BeginFloodworks(FloodworksBuild);
+                if(Input.GetKeyDown(KeyCode.M))ToggleSound();if(Input.GetKeyDown(KeyCode.R))RestartFloodworks();
                 if(Input.GetKeyDown(KeyCode.I)&&State==RunState.Running)hud?.ToggleLiveStats();
             }
             if(State==RunState.Running)AdvanceCombat(dt);
         }
         void EndFloodworks()
         {
-            FloodworksActive=FloodworksMenuOpen=false;floodBaseline=false;floodWorld?.SetVisible(false);fx.Floodworks=false;floodVisuals.Clear();
+            FloodworksActive=FloodworksMenuOpen=SluicekeeperActive=false;floodBaseline=false;floodWorld?.SetVisible(false);fx.Floodworks=false;floodVisuals.Clear();
         }
     }
 }
