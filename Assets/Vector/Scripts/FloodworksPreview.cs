@@ -9,19 +9,19 @@ namespace VectorGame
         public static readonly string[] Builds={"SAMURAI","HUMAN PINBALL","DEADEYE","SIPHON"};
         public static readonly string[] BuildHints={"Chain blade actions into a circular slash.","Gather a crowd. Turn bodies into projectiles.","Line up targets and exploit stagger with gunfire.","Mark foes and recover health through damage."};
         static FormationBeat B(int entry,float lane,FormationRole role,float gap)=>new FormationBeat(entry,lane,role,gap);
-        static AuthoredFormation F(string name,string cue,params FormationBeat[] beats)=>new AuthoredFormation(EncounterRoute.Standard,EncounterRoute.Standard,1,name,cue,beats);
-        public static readonly AuthoredFormation Drainage=F("DRAINAGE RUN","Long approach / pierce the lanes or gather at the merge",
+        static AuthoredFormation F(EncounterRoute id,string name,string cue,params FormationBeat[] beats)=>new AuthoredFormation(id,EncounterRoute.Standard,1,name,cue,beats);
+        public static readonly AuthoredFormation Drainage=F(EncounterRoute.DrainageRun,"DRAINAGE RUN","Long approach / pierce the lanes or gather at the merge",
             B(2,-4,FormationRole.Raider,.6f),B(2,-4,FormationRole.Heavy,.6f),B(2,-4,FormationRole.Raider,1.8f),
             B(2,4,FormationRole.Raider,.6f),B(2,4,FormationRole.Shield,.6f),B(2,4,FormationRole.Raider,1.8f),
             B(2,0,FormationRole.Raider,.6f),B(2,0,FormationRole.Gunner,1.4f));
         public static readonly AuthoredFormation[] Fights={
-            F("LOCK GATES","Alternating packs / stagger the front line",
+            F(EncounterRoute.LockGates,"LOCK GATES","Alternating packs / stagger the front line",
                 B(0,0,FormationRole.Heavy,.3f),B(0,0,FormationRole.Raider,.3f),B(0,0,FormationRole.Raider,.4f),B(2,0,FormationRole.Raider,3),
                 B(1,0,FormationRole.Heavy,.3f),B(1,0,FormationRole.Raider,.3f),B(1,0,FormationRole.Raider,.4f),B(2,0,FormationRole.Raider,3)),
-            F("PUMP CREW","Shielded repair crews / interrupt the link",
+            F(EncounterRoute.PumpCrew,"PUMP CREW","Shielded repair crews / interrupt the link",
                 B(2,-3,FormationRole.Shield,.5f),B(2,3,FormationRole.Heavy,.5f),B(2,0,FormationRole.Repair,1),B(0,0,FormationRole.Raider,2),
                 B(2,3,FormationRole.Shield,.5f),B(2,-3,FormationRole.Raider,.5f),B(2,0,FormationRole.Gunner,1),B(1,0,FormationRole.Raider,2)),
-            F("SPILLWAY RUSH","Dense waves / cut, launch or drain the pack",
+            F(EncounterRoute.SpillwayRush,"SPILLWAY RUSH","Dense waves / cut, launch or drain the pack",
                 B(2,-4,FormationRole.Raider,.25f),B(2,-2,FormationRole.Raider,.25f),B(2,0,FormationRole.Raider,.25f),B(2,2,FormationRole.Raider,.25f),
                 B(2,4,FormationRole.Heavy,.5f),B(0,0,FormationRole.Raider,.5f),B(1,0,FormationRole.Raider,.5f),B(2,0,FormationRole.Raider,3.5f))};
     }
@@ -36,7 +36,7 @@ namespace VectorGame
         internal AuthoredFormation FloodFormation=>DrainageActive?Floodworks.Drainage:Floodworks.Fights[Mathf.Clamp(Wave-1,0,2)];
         internal AuthoredFormation FloodNextFormation=>DrainageActive?Floodworks.Drainage:Floodworks.Fights[Mathf.Clamp(floodStarted?Wave:0,0,2)];
         // Review-only candidates. No menu, saved preference or default tuning enables these.
-        bool reviewLockGap,reviewSurgeDamage;
+        bool reviewLockGap,reviewLegacySurgeDamage; // Legacy boss comparison marker; surge 16 is now the live rule.
         bool floodStarted;
         internal bool floodBaseline;
         FloodworksWorld floodWorld;
@@ -94,7 +94,7 @@ namespace VectorGame
         }
         void EndFloodworks()
         {
-            FloodworksActive=FloodworksMenuOpen=SluicekeeperActive=DrainageActive=false;FloodEvent=null;reviewLockGap=reviewSurgeDamage=false;floodBaseline=false;floodWorld?.SetVisible(false);fx.Floodworks=false;floodVisuals.Clear();
+            FloodworksActive=FloodworksMenuOpen=SluicekeeperActive=DrainageActive=false;FloodEvent=null;reviewLockGap=reviewLegacySurgeDamage=false;floodBaseline=false;floodWorld?.SetVisible(false);fx.Floodworks=false;floodVisuals.Clear();
         }
     }
 }

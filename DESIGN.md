@@ -720,4 +720,30 @@ Event Previews starts with 30 temporary salvage and the selected Rare kit. It op
 
 Both events freeze combat, label the category and rarity, give a short effect description, and preview final fusion stats and any second hand consumed. Matching requires identical identity and rarity; equipped items retain kill history through fusion. The preview does not claim Office discovery, write a checkpoint, grant Sparks or change the normal ultimate gate. Its wallet, items and event state are discarded when leaving practice. These are prototypes, not new reward opportunities in the 21-fight journey.
 
-Two comparison-only switches test Lock Gates' long gaps at 3.5× instead of 3× and Sluicekeeper surge at 5× instead of 3× enemy damage (16 versus 9.6). They are disabled for normal play and cleared when beginning another preview. Neither candidate changes the rifle, item stats, sequence order or existing district events. See [comparison evidence](QA/floodworks-variety/verification.md) before adopting any tuning.
+Two comparison-only switches test Lock Gates' long gaps at 3.5× instead of 3× and Sluicekeeper surge at 5× instead of 3× enemy damage (16 versus 9.6). In v0.13.2 both were disabled for normal play. v0.14 adopts the 16-damage surge; the gap candidate remains review-only and clears on restart. Neither comparison changes the rifle, item stats, sequence order or existing district events. See [comparison evidence](QA/floodworks-variety/verification.md) before adopting any tuning.
+
+
+## Floodworks as an alternate district — v0.14
+
+After fight 7, an explicit district screen pauses the checkpoint before its service and reward picks. Choose Bell Foundry or Floodworks once. The cards describe threats and possible events. Both use the existing six ordinary fights plus guardian, three physical forks, checkpoint reward schedule, 25% district-clear healing and continuation to the Last Dispatch. The first ultimate remains the fight-three draft; the Pursuer reveal remains fight 21. No new items, permanent stats or reward picks are added.
+
+Floodworks shuffles six authored formations into fights 8–13. Combat forks can substitute a formation; the middle fork offers an event versus a Dredger encounter. The final fork offers a salvage bench versus a shield escort for the Sluicekeeper. Route reward emphasis steers existing rewards. Environment modules follow the actual branching roads; decorative gates and pumps add no collision geometry.
+
+| Formation | Threat | Useful answers |
+| --- | --- | --- |
+| Lock Gates | Alternating side-door packs behind heavies | Stagger the lead, cleave the group, launch into the pack |
+| Pump Crew | Shield/repair screen with limited gun support | Interrupt repair, pierce or gather the screen |
+| Spillway Rush | Closely spaced arrivals followed by a breathing gap | AoE slashes, chain kills, collision cascades, Siphon |
+| Drainage Run | Two long horizon lanes merging into melee | Ranged reach and piercing, gather at the merge |
+| Drowned Convoy | Shields and heavies protect a freight thrower | Disrupt the thrower, steal its payload, pierce the screen |
+| Pressure Runners | Two short volatile-carrier rushes per cycle | Launch carriers, control the rush, chain kills |
+
+Dredger uses the existing champion health, brace/pressure, launch and +6 salvage rules. It reserves a visible nearby corpse, spends two seconds retrieving it, then marks a fixed 1.3-second throw lane. Taking the body away with a player launch cancels the attack and opens its existing three-second +25% damage window. A completed throw uses the shared hostile freight-body sweep: one hero hit, at most two enemy contacts, no player kill or lifesteal credit. Offscreen or obstructed pickups cancel; post-throw recovery opens the champion. Saved pickup targets and phases retain their identity.
+
+The Sluicekeeper replaces the Bell Foreman at fight 14 on this route. It retains its tested 1,600 base health, concealed approach, horizon escorts, 7-second pressure charge, 1.8-second visible surge warning and four-second exposed recovery. The approved surge rises from 9.6 to **16 base damage**. Closed shutters reduce damage 35%; exposed valves increase it 35%. Stagger and body impacts share the existing per-action disruption budget. The live rifle remains 42; preview Deadeye ordering and Lock Gates' three-unit long gaps remain unchanged.
+
+Recovered Cargo offers one guaranteed purchase: an eligible owned copy at matching rarity (Common weapon fallback if none), or unfamiliar weapon/gear/rig rolled with ordinary rarity odds. Prices use existing copy costs. Pressure Tap freezes one eligible item and rarity, 75% success, and a failure cost of **ceil(8% maximum integrity)**. Success costs no integrity or salvage; failure yields no item. The player may leave freely and cannot take a potentially lethal risk. Both use production acquisition, fusion and reward gating. Event rewards enter storage unless fusion updates an equipped item, and fusion may consume a second mounted copy.
+
+Schema 18 saves the district in the itinerary; existing saved event records retain their shown terms. Pre-18 journeys keep Bell Foundry without regenerating their waves, forks, loot or outcomes. Pending district selection and selected-but-unfinished checkpoints can be resumed. Practice state remains separate from journey state.
+
+Pressure Tap's 16% failure cost is a **tested candidate only**. Matching fight-11 continuations showed temporary damage differences but no changed clears or final checkpoint resources. Keep 8% pending injured-entry comparisons; no candidate becomes a live default without approval. Evidence: [v0.14 verification](QA/floodworks-district/verification.md).

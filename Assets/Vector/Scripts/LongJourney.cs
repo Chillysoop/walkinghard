@@ -61,15 +61,16 @@ namespace VectorGame
         public bool JourneyActive=>ChapterActive&&chapterRun.definition==LongJourney.Id;
         ChapterEncounter[] ChapterEncounters=>chapterRun?.definition==LongJourney.Id?LongJourney.Encounters:CinderworksChapter.Encounters;
         public int District=>JourneyActive?Mathf.Clamp((Wave-1)/7,0,2):0;
-        public string JourneyHeading=>JourneyActive?"DISTRICT "+(District+1)+" / 3 · "+LongJourney.Districts[District]:"CINDERWORKS";
-        public string JourneyStory=>LongJourney.Stories[Mathf.Clamp(District+(State==RunState.Drafting&&Wave%7==0?1:0),0,2)];
-        public string JourneyBossName=>SluicekeeperActive?"THE SLUICEKEEPER":JourneyActive?LongJourney.Encounters[District*7+6].name.ToUpperInvariant():"SHIFT FOREMAN";
+        public string JourneyHeading=>JourneyActive?"DISTRICT "+(District+1)+" / 3 · "+DistrictName(District):"CINDERWORKS";
+        public string JourneyStory=>FloodworksJourney?"The reservoirs have reclaimed the road. Break the Sluicekeeper and carry the final order to Dispatch.":LongJourney.Stories[Mathf.Clamp(District+(State==RunState.Drafting&&Wave%7==0?1:0),0,2)];
+        public string JourneyBossName=>SluicekeeperEncounter?"THE SLUICEKEEPER":JourneyActive?LongJourney.Encounters[District*7+6].name.ToUpperInvariant():"SHIFT FOREMAN";
         bool PursuerWave=>JourneyActive?Wave==LongJourney.Count:!ChapterActive&&Wave==8;
         float ArrivalDuration=>FloodworksActive?36:JourneyActive?40+District*5:tuning.waveArrivals;
         float EnemyHealthScale=>FloodworksActive?1.2f+(Wave-1)*.025f:JourneyActive?1+District*.2f+(Wave-1)%7*.025f:1+.035f*(Wave-1);
         string JourneyPreview(int wave)
         {
             int district=Mathf.Clamp((wave-1)/7,0,2);var encounter=LongJourney.Encounters[Mathf.Clamp(wave-1,0,20)];
+            if(encounter.boss&&wave==14&&expeditionPlan?.middleDistrict==2)return "THE SLUICEKEEPER · disrupt the surge / strike exposed valves";
             if(encounter.boss)return encounter.name.ToUpperInvariant()+" · "+(wave==21?"committed sweep → exposed recovery":wave==14?"break the rally or clear linked escorts":"pressure opens the furnace · interrupt double presses");
             if(RegionalRoute(wave)==EncounterRoute.EliteShift)return ChampionEncounterPreview(wave);
             var formation=AuthoredFormations.Find(RegionalRoute(wave));if(formation!=null)return formation.name+" · "+formation.cue;

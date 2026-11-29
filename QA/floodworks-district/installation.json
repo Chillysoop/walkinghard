@@ -1,0 +1,13 @@
+{
+  "version": "0.14.0",
+  "sourceCommit": "c447e5fab540fdff5057c75e99379af81d1f3475",
+  "installedAt": "2026-11-29T03:15:34",
+  "player": "C:\\Users\\conne\\Games\\WalkingHard\\Current\\WalkingHard.exe",
+  "assemblySha256": "c99b659f68806a057fd7f23a58a3fc94a7abaa822cb09aa14d3a54eab9dc3eff",
+  "shortcut": "C:\\Users\\conne\\OneDrive\\Desktop\\Walking Hard.lnk",
+  "shortcutTarget": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "shortcutArguments": "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\conne\\Games\\WalkingHard\\Launcher\\Launch Main.ps1\" -CacheRoot \"C:\\Users\\conne\\Games\\WalkingHard\"",
+  "stagedPlayerRemoved": true,
+  "pullRequest": "https://github.com/Chillysoop/walkinghard/pull/64",
+  "status": "Installed and hash verified; native checks were run on this exact assembly before installation"
+}

@@ -75,7 +75,7 @@ namespace VectorGame
             {
                 if(encounter=="boss")BeginSluicekeeper(Mathf.Min(build,3),rank,seed);else if(encounter=="drainage")BeginDrainage(Mathf.Min(build,3),rank,seed);else BeginFloodworks(Mathf.Min(build,3),rank,seed);
                 if(build>=4){Deck=new AbilityDeck(seed);Deck.Fused+=MergeKillCounts;EquipDistrictComparison(SluiceMixedKit(build,rank));Deck.OpenWorkbench();}
-                reviewLockGap=candidate&&encounter=="course";reviewSurgeDamage=candidate&&encounter=="boss";
+                reviewLockGap=candidate&&encounter=="course";reviewLegacySurgeDamage=!candidate&&encounter=="boss";
             }
             QualitySettings.vSyncCount=0;Application.targetFrameRate=render?60:-1;for(int i=0;i<5;i++)yield return null;
             if(mode=="balance")
@@ -84,7 +84,7 @@ namespace VectorGame
                 {
                     SetupKit(build,encounter,candidate);float initial=Health;Enemy boss=null;
                     for(int fight=0;fight<(encounter=="course"?3:1);fight++){ContinueFloodworks();if(SluicekeeperActive)boss=Sluicekeeper;yield return Fight();if(State!=RunState.Drafting)break;}
-                    Record(SluiceBuilds[build],encounter,candidate?"candidate":"default",initial,boss);
+                    Record(SluiceBuilds[build],encounter,encounter=="boss"?(candidate?"live-16":"legacy-9.6"):(candidate?"candidate":"default"),initial,boss);
                 }
             }
             else if(mode=="natural")
@@ -138,7 +138,7 @@ namespace VectorGame
                 ContinueFloodworks();Require(Spawned==0,"no visible opening formation");for(int i=0;i<1800&&State==RunState.Running;i++)AdvanceCombat(1f/60);
                 Require(LeftEntries==0&&RightEntries==0&&HorizonEntries>5&&VisibleSpawns==0,"staggered lanes use only concealed horizon entrances");
                 Require(RangedSpawned<=Mathf.CeilToInt(Spawned/8f)&&Integrity(),"bounded ranged roster and body accounting");yield return Shot("drainage-combat");
-                BeginFloodworks();reviewLockGap=true;routeSpawn=4;Require(Mathf.Abs(FormationInterval()-3.5f)<.001f,"candidate changes only long Lock Gates gaps");routeSpawn=1;Require(Mathf.Abs(FormationInterval()-.3f)<.001f,"candidate retains intrapack spacing");BeginFloodworks();routeSpawn=4;Require(FormationInterval()==3&&!reviewSurgeDamage,"normal restart clears tuning candidates");
+                BeginFloodworks();reviewLockGap=true;routeSpawn=4;Require(Mathf.Abs(FormationInterval()-3.5f)<.001f,"candidate changes only long Lock Gates gaps");routeSpawn=1;Require(Mathf.Abs(FormationInterval()-.3f)<.001f,"candidate retains intrapack spacing");BeginFloodworks();routeSpawn=4;Require(FormationInterval()==3&&!reviewLegacySurgeDamage,"normal restart clears tuning candidates");
                 BeginFloodEvents();Require(FloodEventOpen&&Salvage==30&&!ExpeditionActive&&WaveCount==1,"temporary event wallet and separate practice mode");
                 var lot=FloodLot;string offered=lot.first.def.id+"/"+lot.first.rank;for(int i=0;i<20;i++){SelectFloodLot(1);SelectFloodLot(0);}Require(offered==FloodLot.first.def.id+"/"+FloodLot.first.rank,"browsing never rerolls terms");
                 int wallet=Salvage;float hp=Health,elapsed=Elapsed;ContinueFloodworks();for(int i=0;i<60;i++)StepFloodworks(1f/60);Require(State==RunState.Drafting&&Elapsed==elapsed&&Health==hp,"event blocks fight start and freezes combat");

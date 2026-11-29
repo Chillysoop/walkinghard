@@ -58,10 +58,10 @@ namespace VectorGame
                 gates[d]=(gate,0);
             }
         }
-        static void Bay(Transform parent,int z)
+        internal static Transform Bay(Transform parent,int z)
         {
             var bay=VisualFactory.Node("Reservoir module",parent,new Vector3(0,0,z));
-            if(bayMeshes!=null){foreach(var m in bayMeshes){var t=VisualFactory.Node("Batched reservoir",bay,Vector3.zero);t.gameObject.AddComponent<MeshFilter>().sharedMesh=m.mesh;t.gameObject.AddComponent<MeshRenderer>().sharedMaterial=m.material;}return;}
+            if(bayMeshes!=null){foreach(var m in bayMeshes){var t=VisualFactory.Node("Batched reservoir",bay,Vector3.zero);t.gameObject.AddComponent<MeshFilter>().sharedMesh=m.mesh;t.gameObject.AddComponent<MeshRenderer>().sharedMaterial=m.material;}return bay;}
             void Box(string n,Vector3 p,Vector3 size,Material m)=>VisualFactory.Part(n,bay,PrimitiveType.Cube,p,size,m);
             Transform Drum(string n,Vector3 p,Vector3 size,Material m)=>VisualFactory.Part(n,bay,PrimitiveType.Cylinder,p,size,m);
             for(int side=-1;side<=1;side+=2)
@@ -81,17 +81,39 @@ namespace VectorGame
             }
             PresentationGeometry.CompactBone(bay,"floodworks/bay/v1");bayMeshes=new List<(Mesh,Material)>();
             foreach(var m in bay.GetComponentsInChildren<MeshFilter>())if(m.gameObject.activeSelf)bayMeshes.Add((m.sharedMesh,m.GetComponent<MeshRenderer>().sharedMaterial));
+            return bay;
+        }
+        Transform journeyGates;
+        readonly Dictionary<EntryLayout.Door,(Transform gate,float until)> riverGates=new Dictionary<EntryLayout.Door,(Transform,float)>();
+        public void SetJourneyVisible(bool visible)
+        {
+            if(visible){if(journeyGates!=null)journeyGates.gameObject.SetActive(true);return;}
+            riverGates.Clear();if(journeyGates!=null){journeyGates.gameObject.SetActive(false);Destroy(journeyGates.gameObject);journeyGates=null;}
+        }
+        public void RefreshJourney(PhysicalRoads roads)
+        {
+            if(!Rendered)return;Materials();
+            if(journeyGates==null)journeyGates=VisualFactory.Node("Floodworks / journey gates",transform,Vector3.zero);
+            foreach(var d in EntryLayout.Doors)
+            {
+                if(riverGates.ContainsKey(d)||!roads.Pieces.Contains(d.road)||d.localZ>=d.road.End-3)continue;
+                var gate=VisualFactory.Node("Lifting reservoir gate",journeyGates,d.road.Point(d.localZ,d.side*9.12f)+Vector3.up*1.7f);gate.rotation=d.road.Rotation;
+                VisualFactory.Part("Gate panel",gate,PrimitiveType.Cube,Vector3.zero,new Vector3(.11f,3.3f,3.5f),Stone);
+                for(int i=-1;i<=1;i++)VisualFactory.Part("Gate ribs",gate,PrimitiveType.Cube,new Vector3(-d.side*.08f,i,0),new Vector3(.16f,.15f,3.5f),Bronze);
+                riverGates[d]=(gate,0);
+            }
+            foreach(var d in riverGates.Keys)riverGates[d].gate.gameObject.SetActive(d.localZ<d.road.End-3);
         }
         public bool Open(EntryLayout.Door door,float time)
         {
-            if(door==null||!gates.TryGetValue(door,out var g))return false;
-            bool fresh=g.until<time;gates[door]=(g.gate,time+8);if(fresh)GateLifts++;return fresh;
+            if(door==null)return false;var map=riverGates.ContainsKey(door)?riverGates:gates;if(!map.TryGetValue(door,out var g))return false;
+            bool fresh=g.until<time;map[door]=(g.gate,time+8);if(fresh)GateLifts++;return fresh;
         }
         public void KeepOpen(Vector3 position,float time)
-        {foreach(var d in gates.Keys)if(Mathf.Abs(position.z-d.z)<2.3f&&position.x*d.side>7.5f&&position.x*d.side<16){Open(d,time);break;}}
+        {foreach(var map in new[]{gates,riverGates})foreach(var d in map.Keys){var p=d.road.Local(position);if(Mathf.Abs(p.z-d.localZ)<2.3f&&p.x*d.side>7.5f&&p.x*d.side<16){Open(d,time);break;}}}
         public void Step(float time,float dt,bool reducedMotion)
         {
-            foreach(var d in gates.Keys){var g=gates[d];var p=g.gate.localPosition;p.y=Mathf.MoveTowards(p.y,g.until>time?5.3f:1.7f,dt*8);g.gate.localPosition=p;}
+            foreach(var map in new[]{gates,riverGates})foreach(var d in map.Keys){var g=map[d];var p=g.gate.localPosition;p.y=Mathf.MoveTowards(p.y,g.until>time?5.3f:1.7f,dt*8);g.gate.localPosition=p;}
             foreach(var w in wheels)w.localRotation=Quaternion.Euler(reducedMotion?0:time*24,0,0);
         }
     }

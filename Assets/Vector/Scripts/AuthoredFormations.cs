@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace VectorGame
 {
-    public enum FormationRole { Raider, Heavy, Shield, Gunner, Freight, Repair }
+    public enum FormationRole { Raider, Heavy, Shield, Gunner, Freight, Repair, Volatile }
     public sealed class FormationBeat
     {
         public readonly int entry;
@@ -60,7 +60,7 @@ namespace VectorGame
             new FormationBeat(2,0,FormationRole.Raider,1.25f),
             new FormationBeat(1,0,FormationRole.Raider,1.65f));
         public static readonly AuthoredFormation[] All={Freight,Procession,Convoy};
-        public static AuthoredFormation Find(EncounterRoute id)=>All.FirstOrDefault(f=>f.id==id);
+        public static AuthoredFormation Find(EncounterRoute id)=>All.FirstOrDefault(f=>f.id==id)??FloodworksDistrict.Formations.FirstOrDefault(f=>f.id==id);
         public static EncounterRoute[] Roster(int district,bool original)
         {
             var roster=(EncounterRoute[])DistrictEncounters.Rosters[district].Clone();
@@ -72,7 +72,7 @@ namespace VectorGame
     {
         // Only new itineraries use this switch; a resumed journey keeps its saved IDs.
         bool originalFormations;
-        internal AuthoredFormation CurrentFormation=>SluicekeeperActive?null:FloodworksActive?(floodBaseline?AuthoredFormations.Procession:FloodFormation):JourneyActive&&!ChapterEncounter.boss?AuthoredFormations.Find(RegionalRoute(Wave)):null;
+        internal AuthoredFormation CurrentFormation=>SluicekeeperEncounter?null:FloodworksActive?(floodBaseline?AuthoredFormations.Procession:FloodFormation):JourneyActive&&!ChapterEncounter.boss?AuthoredFormations.Find(RegionalRoute(Wave)):null;
         [Serializable] sealed class FormationCrossing
         {public Vector3 goal;public float remaining=6;}
         CrewRole FormationCrew(FormationBeat beat)
@@ -83,6 +83,7 @@ namespace VectorGame
         void ConfigureFormationActor(Enemy e,FormationBeat beat,EntryLayout.Door door)
         {
             if(beat==null)return;
+            if(beat.role==FormationRole.Volatile){e.volatileCarrier=true;VolatileCarriersSpawned++;e.rig.EncounterEquipment(false,true);}
             if(beat.role==FormationRole.Shield)
             {e.shieldBearer=true;ShieldBearersSpawned++;e.rig.EncounterEquipment(true,false);}
             if(beat.crossing&&door!=null)

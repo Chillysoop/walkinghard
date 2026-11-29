@@ -77,3 +77,4 @@ __pycache__/
 
 # Floodworks variety isolated profiles; curated evidence is tracked.
 /QA/floodworks-variety/work-*/
+/QA/floodworks-district/work-*/

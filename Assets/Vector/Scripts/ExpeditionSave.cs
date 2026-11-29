@@ -9,7 +9,7 @@ namespace VectorGame
     [Serializable] public sealed class SavedRoadFork {public Vector3 origin;public int side;}
     [Serializable] public sealed class ExpeditionCheckpoint
     {
-        public int schema=17;
+        public int schema=18;
         public JourneyPacingLog pacing;
         public string rules="continuance-1",tuning;
         public bool chapterMode;public ChapterRun chapter;
@@ -88,10 +88,11 @@ ExpeditionActive Salvage Stop eventRandom salvageWave RunHistory";
         {
             var info=new FileInfo(SavePath);if(info.Length>64000000)throw new InvalidOperationException("Checkpoint too large");
             var data=JsonUtility.FromJson<ExpeditionCheckpoint>(File.ReadAllText(SavePath));
-            if(data==null||!(data.schema==1&&data.rules=="expedition-stops-1"||data.schema==2&&data.rules=="cinderworks-crews-1"||data.schema==3&&data.rules=="shift-foreman-1"||data.schema==4&&data.rules=="cinderworks-variety-1"||data.schema==5&&data.rules=="cinderworks-chapter-1"||(data.schema>=6&&data.schema<=17)&&data.rules=="continuance-1")||data.wave<1||data.wave>(data.schema>=6?21:7)||data.actors.Count>3000||data.roads.Count>(data.schema>=6?9:2))throw new InvalidOperationException("Unsupported checkpoint");
+            if(data==null||!(data.schema==1&&data.rules=="expedition-stops-1"||data.schema==2&&data.rules=="cinderworks-crews-1"||data.schema==3&&data.rules=="shift-foreman-1"||data.schema==4&&data.rules=="cinderworks-variety-1"||data.schema==5&&data.rules=="cinderworks-chapter-1"||(data.schema>=6&&data.schema<=18)&&data.rules=="continuance-1")||data.wave<1||data.wave>(data.schema>=6?21:7)||data.actors.Count>3000||data.roads.Count>(data.schema>=6?9:2))throw new InvalidOperationException("Unsupported checkpoint");
             // Unity serializes null nested records as empty objects; normalize only that exact sentinel.
             if(data.chapter?.contract?.Empty==true)data.chapter.contract=null;
             if(data.schema<17&&data.chapter?.contract!=null)throw new InvalidOperationException("Contract in legacy checkpoint");
+            if(data.schema<18&&data.itinerary!=null)data.itinerary.middleDistrict=1;
             if(data.schema>=4&&(data.itinerary==null||!data.itinerary.Valid()))throw new InvalidOperationException("Invalid expedition itinerary");
             if(!data.chapterMode)data.chapter=null;
             if(data.chapterMode&&(data.chapter==null||!data.chapter.Valid()||data.wave>(data.chapter.definition==LongJourney.Id?21:6)))throw new InvalidOperationException("Invalid chapter checkpoint");
@@ -148,12 +149,13 @@ ExpeditionActive Salvage Stop eventRandom salvageWave RunHistory";
                     e.rig.CrewEquipment(e.crew);
                     if(e.durability?.champion==true){if(e.districtChampion!=null){e.rig.DistrictChampionEquipment(e.districtChampion.kind);e.rig.DistrictChampionPose(e.districtChampion.kind,e.districtChampion.phase,e.durability.pressure,!ChampionBraced(e));}else{e.rig.ChampionEquipment();e.rig.ChampionPose(ChampionBraced(e),e.durability.pressure);}}
                     if(e.journeyBoss?.kind>0){var b=e.journeyBoss;e.rig.JourneyBossEquipment(b.kind);e.rig.JourneyBossPose(b.kind,b.links.Count,JourneyBossCommitted(e),b.phase==3&&(b.kind==2||b.broken));}
+                    else if(e.sluice!=null){e.rig.SluicekeeperEquipment();e.rig.SluicekeeperPose(e.sluice.phase==3,e.foreman.pressure,e.sluice.phase==2?Mathf.Clamp01(e.sluice.age/1.8f):0);}
                     else if(e.foreman!=null){e.rig.ForemanEquipment();if(e.rig.Root.name.Contains("BELL FOREMAN"))e.rig.SpecialistEquipment(CrewRole.Bellkeeper);e.rig.ForemanPose(e.foreman.stage==1,e.foreman.stage==2,e.foreman.pressure);}
-                    e.physics=new FighterPhysics(e.rig,e.id,this,false,e.heavy);e.physics.RestoreBody(body);
+                    e.physics=new FighterPhysics(e.rig,e.id,this,false,e.heavy);e.physics.RestoreBody(body);if(FloodworksJourney)ConfigureFloodworksActor(e,null);
                 }
                 foreach(var body in corpses)if(body.rig.Root.gameObject.activeSelf)SetBodyWalkCollision(body,body.freightLeft>0||flights.Any(f=>f.body==body));
                 cameraRig.transform.position=saved.cameraPosition;cameraRig.transform.rotation=saved.cameraRotation;cameraRig.fieldOfView=saved.cameraFov;fx.muted=saved.muted;fx.SetReducedMotion(ReducedMotion);
-                ShowStopProp();Physics.SyncTransforms();checkpointEnded=false;loadingCheckpoint=false;RestoreJourneyPacing(saved.schema>=10?saved.pacing:null);hud?.RestoreFusionFeedback();SaveMessage="Checkpoint restored";return true;
+                RefreshFloodworksAppearance();ShowStopProp();Physics.SyncTransforms();checkpointEnded=false;loadingCheckpoint=false;RestoreJourneyPacing(saved.schema>=10?saved.pacing:null);hud?.RestoreFusionFeedback();SaveMessage="Checkpoint restored";return true;
             }
             catch(Exception e){loadingCheckpoint=false;if(replacing){ExpeditionActive=false;State=RunState.Ready;}SaveMessage="Could not load this checkpoint. The save and backup are kept.";Debug.LogWarning("CHECKPOINT_LOAD: "+e.Message);return false;}
         }

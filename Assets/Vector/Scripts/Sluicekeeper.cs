@@ -60,7 +60,7 @@ namespace VectorGame
         void ReleaseSluiceSurge(Enemy boss)
         {
             var s=boss.sluice;if(s.phase!=2)return;SluicePhase(boss,3);s.surges++;
-            if(EnemyCanAttack(boss)&&InsideSluiceSurge(HeroPosition,s))ReceiveDamage(boss,tuning.enemyDamage*(reviewSurgeDamage?5:3));
+            if(EnemyCanAttack(boss)&&InsideSluiceSurge(HeroPosition,s))ReceiveDamage(boss,tuning.enemyDamage*(reviewLegacySurgeDamage?3:5));
             var side=Vector3.Cross(Vector3.up,s.aim);
             foreach(var body in enemies.Concat(corpses).Where(e=>e!=boss&&e.rig.Root.gameObject.activeSelf&&InsideSluiceSurge(e.rig.Root.position,s)).OrderBy(e=>(e.rig.Root.position-s.origin).sqrMagnitude).ThenBy(e=>e.id).Take(24))
             {

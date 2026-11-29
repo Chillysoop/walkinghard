@@ -8,6 +8,8 @@ namespace VectorGame
     [Serializable] public sealed class ExpeditionPlan
     {
         public bool legacy;
+        // 0: choice pending, 1: Bell Foundry, 2: Floodworks. Serialized with the itinerary.
+        public int middleDistrict;
         public EncounterRoute[] waves,left,right,chosen=new EncounterRoute[2];
         public static ExpeditionPlan Create(int seed,bool legacy=false)
         {
@@ -21,7 +23,7 @@ namespace VectorGame
             for(int i=0;i<2;i++)if(random.Next(2)==0){var swap=plan.left[i];plan.left[i]=plan.right[i];plan.right[i]=swap;}
             return plan;
         }
-        public bool Valid()=>waves!=null&&(waves.Length==8||waves.Length==LongJourney.Count)&&left!=null&&right!=null&&left.Length==(waves.Length==8?2:LongJourney.Forks)&&right.Length==left.Length&&chosen!=null&&chosen.Length==left.Length&&waves.Concat(left).Concat(right).Concat(chosen).All(r=>Enum.IsDefined(typeof(EncounterRoute),r))&&left.Zip(right,(a,b)=>a!=b&&a!=EncounterRoute.Standard&&b!=EncounterRoute.Standard).All(v=>v);
+        public bool Valid()=>middleDistrict>=0&&middleDistrict<=2&&waves!=null&&(waves.Length==8||waves.Length==LongJourney.Count)&&left!=null&&right!=null&&left.Length==(waves.Length==8?2:LongJourney.Forks)&&right.Length==left.Length&&chosen!=null&&chosen.Length==left.Length&&waves.Concat(left).Concat(right).Concat(chosen).All(r=>Enum.IsDefined(typeof(EncounterRoute),r))&&left.Zip(right,(a,b)=>a!=b&&a!=EncounterRoute.Standard&&b!=EncounterRoute.Standard).All(v=>v);
     }
     public sealed class RegionalEncounter
     {
@@ -33,6 +35,8 @@ namespace VectorGame
     public static class RegionalEncounters
     {
         public static readonly RegionalEncounter[] All={
+            new RegionalEncounter(EncounterRoute.RecoveredCargo,"RECOVERED CARGO","CARGO","BUY COPY OR GEAR","Buy one matching copy or an unfamiliar piece of gear. Guaranteed item at the displayed salvage price.",null),
+            new RegionalEncounter(EncounterRoute.PressureTap,"PRESSURE TAP","PRESSURE TAP","RISK FOR AN ITEM","One tap: 75% item, 25% injury. Inspect the item and cost before choosing.",null),
             new RegionalEncounter(EncounterRoute.FreightCrossing,"FREIGHT CROSSING","CROSSING","MORE ABILITIES","Escorts cross ahead; freight crews follow from the horizon. Interrupt their body throws.",AuthoredFormations.Freight.Entries,reward:RewardEmphasis.Abilities),
             new RegionalEncounter(EncounterRoute.SplitProcession,"SPLIT PROCESSION","PROCESSION","MORE GEAR","Two shielded groups protect repair crews. Stagger the shields or interrupt repair links.",AuthoredFormations.Procession.Entries,reward:RewardEmphasis.Equipment),
             new RegionalEncounter(EncounterRoute.BrokenConvoy,"BROKEN CONVOY","CONVOY","MORE ABILITIES","Gunners follow a moving screen. Use the gaps between groups to clear the front line.",AuthoredFormations.Convoy.Entries,reward:RewardEmphasis.Abilities),
@@ -48,9 +52,10 @@ namespace VectorGame
             new RegionalEncounter(EncounterRoute.PressureWorks,"THE PRESSURE DIVIDEND","PRESSURE","RISK & SALVAGE","Choose a safer tap or a dangerous override. Bank the haul before a rupture.",null),
             new RegionalEncounter(EncounterRoute.Rescue,"THE LAST ATTENDANCE","RESCUE","SAVE WORKERS","Spend tools or risk injury to free workers. Each success secures salvage and repair.",null)
         };
-        public static RegionalEncounter Find(EncounterRoute id)=>All.FirstOrDefault(e=>e.id==id);
+        static readonly RegionalEncounter[] FloodEncounters=FloodworksDistrict.Formations.Select(f=>new RegionalEncounter(f.id,f.name,f.name,f.id==EncounterRoute.PumpCrew?"MORE GEAR":"MORE ABILITIES",f.cue,f.Entries,reward:f.id==EncounterRoute.PumpCrew?RewardEmphasis.Equipment:RewardEmphasis.Abilities)).ToArray();
+        public static RegionalEncounter Find(EncounterRoute id)=>All.FirstOrDefault(e=>e.id==id)??FloodEncounters.FirstOrDefault(e=>e.id==id);
         public static bool IsNewEvent(EncounterRoute id)=>id==EncounterRoute.Auction||id==EncounterRoute.PressureWorks||id==EncounterRoute.Rescue;
-        public static bool IsStop(EncounterRoute id)=>id==EncounterRoute.Overtime||id==EncounterRoute.SalvageStop||id==EncounterRoute.Reclamation||id==EncounterRoute.DeadLetter||IsNewEvent(id);
+        public static bool IsStop(EncounterRoute id)=>id==EncounterRoute.RecoveredCargo||id==EncounterRoute.PressureTap||id==EncounterRoute.Overtime||id==EncounterRoute.SalvageStop||id==EncounterRoute.Reclamation||id==EncounterRoute.DeadLetter||IsNewEvent(id);
     }
     public sealed partial class VectorEncounter
     {
@@ -88,7 +93,7 @@ namespace VectorGame
         }
         void SimulationExpeditionStop()
         {
-            if(!StopOpen)return;
+            ChooseSimulationDistrict();if(!StopOpen)return;
             if(DistrictEventOpen){SimulationDistrictEvent();if(!legacyDraftPolicy&&Stop.closed)EquipSimulationStorage();return;}
             if(Stop.kind==EncounterRoute.SalvageStop)
             {

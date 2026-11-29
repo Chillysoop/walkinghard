@@ -70,9 +70,7 @@ namespace VectorGame
             {body.crewGuard=18;body.crewGuardUntil=Elapsed+6;fx.Ring(body.physics.Center,1,CrewColor(e.crew),.6f);Note("Enemy repair restored protection");}
             else if(e.crew==CrewRole.Freight)
             {
-                var direction=e.crewAim-body.physics.Center;direction.y=0;
-                body.freightLeft=1.4f;body.freightSource=e.id;body.freightPrevious=body.physics.Center;body.freightHitHero=false;body.freightHits=new List<int>();
-                body.physics.Impulse(direction.normalized*12+Vector3.up*1.1f-body.physics.Velocity);SetBodyWalkCollision(body,true);Note("Freight brute threw a body");
+                ThrowFreightBody(e,body,e.crewAim);
             }
             else Note("Reclaimer retrieved a body");
             return true;

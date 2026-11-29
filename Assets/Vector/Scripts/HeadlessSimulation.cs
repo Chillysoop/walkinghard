@@ -65,6 +65,7 @@ namespace VectorGame
         }
         void SimulationDraft()
         {
+            ChooseSimulationDistrict();
             if(StopOpen){SimulationExpeditionStop();return;}
             if(Controlled!=null){ControlledDraft();return;}
             if(!legacyDraftPolicy&&CurrentPolicy!="random")
