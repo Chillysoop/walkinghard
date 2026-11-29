@@ -195,7 +195,12 @@ namespace VectorGame
         {
             if(Stop.reveal){if(Stop.attempt<2&&(Stop.kind==EncounterRoute.Rescue||Stop.kind==EncounterRoute.PressureWorks)&&!Stop.failed)ContinueDistrictEvent();else CashOutStop();return;}
             if((Stop.kind==EncounterRoute.Auction||Stop.kind==EncounterRoute.RecoveredCargo)&&Stop.districtEvent.lots.Count>1)
-            {int best=Enumerable.Range(0,Stop.districtEvent.lots.Count).OrderByDescending(i=>AutomatedLoadoutPolicy.Evaluate(Deck,Stop.districtEvent.lots[i].first,ProgressionPolicy).score).First();SelectEventLot(best);}
+            {
+                var choices=Enumerable.Range(0,Stop.districtEvent.lots.Count);
+                if(Stop.kind==EncounterRoute.RecoveredCargo)choices=choices.Where(i=>Stop.districtEvent.lots[i].price<=Salvage);
+                if(!choices.Any()){CashOutStop();return;}
+                int best=choices.OrderByDescending(i=>AutomatedLoadoutPolicy.Evaluate(Deck,Stop.districtEvent.lots[i].first,ProgressionPolicy).score).First();SelectEventLot(best);
+            }
             if(Stop.kind==EncounterRoute.Reclamation)
             {
                 var choices=Stop.districtEvent.lots;float baseline=AutomatedLoadoutPolicy.Score(Deck,ProgressionPolicy);int best=-1;float gain=0;

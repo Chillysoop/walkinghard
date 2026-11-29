@@ -1,0 +1,23 @@
+{
+  "beforeSha256": "FBD7C18F333DB19D275B3F485E7FA201F138C871D2B205B58140EC2925853515",
+  "afterSha256": "341489EA943D50524CE393C334AEAA698A14DCC297C424A24787D02E40DCCD55",
+  "methodCount": 4318,
+  "changedMethods": [
+    "System.Boolean VectorGame.VectorEncounter/<>c__DisplayClass729_0/<<ReviewFloodBalance>g__Continue|7>d::MoveNext()",
+    "System.Boolean VectorGame.VectorEncounter/<ReviewFloodBalance>d__729::MoveNext()",
+    "System.Void VectorGame.VectorEncounter::SimulationDistrictEvent()",
+    "System.Void VectorGame.VectorEncounter/<>c__DisplayClass729_0/<<ReviewFloodBalance>g__Continue|7>d::System.IDisposable.Dispose()",
+    "VectorGame.VectorEncounter/CargoSample VectorGame.VectorEncounter/<>c__DisplayClass729_0::<ReviewFloodBalance>g__Buy|11(System.String,System.Int32)"
+  ],
+  "removedMethods": [
+    "System.Single VectorGame.VectorEncounter::<SimulationDistrictEvent>b__468_0(System.Int32)"
+  ],
+  "addedMethods": [
+    "System.Boolean VectorGame.VectorEncounter::<SimulationDistrictEvent>b__468_0(System.Int32)",
+    "System.Single VectorGame.VectorEncounter::<SimulationDistrictEvent>b__468_1(System.Int32)",
+    "System.Void VectorGame.VectorEncounter/<>c__DisplayClass729_0/<<ReviewFloodBalance>g__Continue|7>d::<>m__Finally1()"
+  ],
+  "onlyReviewedChanges": true,
+  "unexpectedMethods": [],
+  "scope": "Normalized method bodies, locals, exception regions and attributes. Only the corrected balance review and automated Cargo buyer may change. Fixed-kit combat and all player-facing economy/offer/tuning methods must match."
+}

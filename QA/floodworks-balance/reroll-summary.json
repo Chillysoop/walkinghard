@@ -1,0 +1,98 @@
+[
+  {
+    "case": "projected-1741-0",
+    "passed": true,
+    "result": "Complete",
+    "waves": 3,
+    "health": 182.99998474121094,
+    "mechanicAssertions": 973,
+    "draftChecks": true,
+    "orderErrors": 0,
+    "visibleSpawns": 0,
+    "loadout": "1: Breaker \u00b7 Rare > 2: Breaker \u00b7 Common > 3: Breaker \u00b7 Rare > 4: Basic 1 \u00b7 Pile Knuckles \u00b7 Common > 5: Basic 2 \u00b7 Kinetic Fists \u00b7 Common"
+  },
+  {
+    "case": "projected-1741-1",
+    "passed": true,
+    "result": "Complete",
+    "waves": 3,
+    "health": 182.99998474121094,
+    "mechanicAssertions": 973,
+    "draftChecks": true,
+    "orderErrors": 0,
+    "visibleSpawns": 0,
+    "loadout": "1: Breaker \u00b7 Rare > 2: Breaker \u00b7 Common > 3: Breaker \u00b7 Rare > 4: Basic 1 \u00b7 Pile Knuckles \u00b7 Common > 5: Basic 2 \u00b7 Kinetic Fists \u00b7 Common"
+  },
+  {
+    "case": "projected-4319-0",
+    "passed": true,
+    "result": "Complete",
+    "waves": 3,
+    "health": 260.7999267578125,
+    "mechanicAssertions": 973,
+    "draftChecks": true,
+    "orderErrors": 0,
+    "visibleSpawns": 0,
+    "loadout": "1: Steel Jab \u00b7 Common > 2: Basic 1 \u00b7 Bastion Maul \u00b7 Epic > 3: Basic 2 \u00b7 Bastion Maul \u00b7 Epic > 4: Mass Driver \u00b7 Rare > 5: Repulsor Guard \u00b7 Uncommon"
+  },
+  {
+    "case": "projected-4319-1",
+    "passed": true,
+    "result": "Complete",
+    "waves": 3,
+    "health": 260.7999267578125,
+    "mechanicAssertions": 973,
+    "draftChecks": true,
+    "orderErrors": 0,
+    "visibleSpawns": 0,
+    "loadout": "1: Steel Jab \u00b7 Common > 2: Basic 1 \u00b7 Bastion Maul \u00b7 Epic > 3: Basic 2 \u00b7 Bastion Maul \u00b7 Epic > 4: Mass Driver \u00b7 Rare > 5: Repulsor Guard \u00b7 Uncommon"
+  },
+  {
+    "case": "scripted-1741-0",
+    "passed": false,
+    "result": "Defeated",
+    "waves": 2,
+    "health": 0.0,
+    "mechanicAssertions": 973,
+    "draftChecks": true,
+    "orderErrors": 0,
+    "visibleSpawns": 0,
+    "loadout": "1: Basic 1 \u00b7 Pile Knuckles \u00b7 Common > 2: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 3: Vector Tether \u00b7 Common > 4: Vector Sling \u00b7 Common > 5: Arc Bolt \u00b7 Rare"
+  },
+  {
+    "case": "scripted-1741-1",
+    "passed": false,
+    "result": "Defeated",
+    "waves": 2,
+    "health": 0.0,
+    "mechanicAssertions": 973,
+    "draftChecks": true,
+    "orderErrors": 0,
+    "visibleSpawns": 0,
+    "loadout": "1: Basic 1 \u00b7 Pile Knuckles \u00b7 Common > 2: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 3: Vector Tether \u00b7 Common > 4: Vector Sling \u00b7 Common > 5: Arc Bolt \u00b7 Rare"
+  },
+  {
+    "case": "scripted-4319-0",
+    "passed": true,
+    "result": "Complete",
+    "waves": 3,
+    "health": 194.23997497558594,
+    "mechanicAssertions": 973,
+    "draftChecks": true,
+    "orderErrors": 0,
+    "visibleSpawns": 0,
+    "loadout": "1: Basic 1 \u00b7 Hookblade \u00b7 Common > 2: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 3: Mass Driver \u00b7 Rare > 4: Reaping Cut \u00b7 Uncommon > 5: Breach Salvo \u00b7 Common"
+  },
+  {
+    "case": "scripted-4319-1",
+    "passed": true,
+    "result": "Complete",
+    "waves": 3,
+    "health": 194.23997497558594,
+    "mechanicAssertions": 973,
+    "draftChecks": true,
+    "orderErrors": 0,
+    "visibleSpawns": 0,
+    "loadout": "1: Basic 1 \u00b7 Hookblade \u00b7 Common > 2: Basic 2 \u00b7 Kinetic Fists \u00b7 Common > 3: Mass Driver \u00b7 Rare > 4: Reaping Cut \u00b7 Uncommon > 5: Breach Salvo \u00b7 Common"
+  }
+]

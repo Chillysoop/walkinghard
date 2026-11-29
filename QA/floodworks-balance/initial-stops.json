@@ -1,0 +1,36 @@
+[
+  {
+    "id": 37484,
+    "kind": "runner",
+    "reason": "Retained initial evidence; repeat with affordable-buyer fix and aligned skip-control RNG."
+  },
+  {
+    "id": 29776,
+    "kind": "runner",
+    "reason": "Retained initial evidence; repeat with affordable-buyer fix and aligned skip-control RNG."
+  },
+  {
+    "output": "C:\\Users\\conne\\Documents\\WalkingHard-Crowds\\QA\\floodworks-balance\\work-tap-01\\gun-4319-district2",
+    "id": 17964,
+    "kind": "isolated player",
+    "reason": "Superseded comparison harness; partial data retained."
+  },
+  {
+    "output": "C:\\Users\\conne\\Documents\\WalkingHard-Crowds\\QA\\floodworks-balance\\work-tap-01\\pinball-1741-district2",
+    "id": 31220,
+    "kind": "isolated player",
+    "reason": "Superseded comparison harness; partial data retained."
+  },
+  {
+    "output": "C:\\Users\\conne\\Documents\\WalkingHard-Crowds\\QA\\floodworks-balance\\work-cargo-01\\pinball-4319-district2",
+    "id": 39900,
+    "kind": "isolated player",
+    "reason": "Superseded comparison harness; partial data retained."
+  },
+  {
+    "output": "C:\\Users\\conne\\Documents\\WalkingHard-Crowds\\QA\\floodworks-balance\\work-cargo-01\\sever-4319-district2",
+    "id": 39748,
+    "kind": "isolated player",
+    "reason": "Superseded comparison harness; partial data retained."
+  }
+]

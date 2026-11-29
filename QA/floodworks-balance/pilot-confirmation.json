@@ -1,0 +1,34 @@
+{
+  "sameMetrics": false,
+  "fields": [
+    "health",
+    "maxHealth",
+    "kills",
+    "carried",
+    "damage",
+    "wait",
+    "reachWait",
+    "shieldSeconds",
+    "closedShieldSeconds"
+  ],
+  "before": [
+    [
+      "FloodConvoy",
+      101.96003723144531
+    ],
+    [
+      "EliteShift",
+      130.12001037597656
+    ]
+  ],
+  "after": [
+    [
+      "FloodConvoy",
+      135.24002075195312
+    ],
+    [
+      "EliteShift",
+      147.72000122070312
+    ]
+  ]
+}

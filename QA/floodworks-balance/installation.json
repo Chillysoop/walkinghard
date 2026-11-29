@@ -1,0 +1,13 @@
+{
+  "version": "0.14.1",
+  "sourceCommit": "3ff5528b9c93afebee1b311c1d7fd27b5b414aba",
+  "installedAt": "2026-11-29T12:00:53",
+  "player": "C:\\Users\\conne\\Games\\WalkingHard\\Current\\WalkingHard.exe",
+  "assemblySha256": "341489ea943d50524ce393c334aeaa698a14dcc297c424a24787d02e40dccd55",
+  "shortcut": "C:\\Users\\conne\\OneDrive\\Desktop\\Walking Hard.lnk",
+  "shortcutTarget": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "shortcutArguments": "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\conne\\Games\\WalkingHard\\Launcher\\Launch Main.ps1\" -CacheRoot \"C:\\Users\\conne\\Games\\WalkingHard\"",
+  "stagedPlayerRemoved": true,
+  "pullRequest": "https://github.com/Chillysoop/walkinghard/pull/65",
+  "scope": "Simulation Cargo buyer and reroll validation fixes. Player-facing Cargo and Deadeye candidates remain unapplied; Tap stays 8%, rifle stays 42."
+}
