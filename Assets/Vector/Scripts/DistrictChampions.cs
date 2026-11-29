@@ -17,8 +17,8 @@ namespace VectorGame
             public List<int> links=new List<int>();
         }
         bool originalChampions; // Isolated comparison runners only.
-        int SpawnChampionKind=>JourneyActive&&!originalChampions?District:0;
-        public static string ChampionTitle(int kind)=>kind==1?"SHIELD CAPTAIN":kind==2?"DISPATCH INTERCEPTOR":"FREIGHT CHAMPION";
+        int SpawnChampionKind=>JourneyActive&&!originalChampions?ChampionKindForWave(Wave):0;
+        public static string ChampionTitle(int kind)=>kind==3?"DREDGER":kind==1?"SHIELD CAPTAIN":kind==2?"DISPATCH INTERCEPTOR":"FREIGHT CHAMPION";
         static string ChampionTitle(Enemy e)=>ChampionTitle(e.districtChampion?.kind??0);
         static bool DistrictChampionBusy(Enemy e)=>e.districtChampion?.phase>0;
         void SetChampionPhase(Enemy e,int phase,float duration)
@@ -30,7 +30,7 @@ namespace VectorGame
         {
             var c=e.districtChampion;if(c==null)return;
             if(c.phase==1||c.phase==2)c.breaks++;
-            c.links.Clear();SetChampionPhase(e,3,3);
+            c.links.Clear();e.crewClock=0;e.crewTarget=0;SetChampionPhase(e,3,3);
         }
         bool CaptainLinkValid(Enemy captain,Enemy ally)=>ally!=null&&ally!=captain&&ally.deathAge<0&&!ally.boss&&ally.durability?.champion!=true&&ally.stun<=0&&
             EnemyCanAttack(ally)&&Vector3.Distance(ally.physics.Center,captain.physics.Center)<6&&CrewLine(captain.physics.Center,ally.physics.Center);
@@ -62,6 +62,7 @@ namespace VectorGame
         {
             var c=e.districtChampion;var d=e.durability;
             if(e.deathAge>=0)return;
+            if(c.kind==3){StepDredger(e,dt);return;}
             if(c.phase==3)
             {
                 if(Elapsed>=d.exposedUntil){d.pressure=0;d.pressureActions.Clear();SetChampionPhase(e,0,.6f);}
@@ -136,15 +137,15 @@ namespace VectorGame
             var c=e.districtChampion;if(c==null)return "";
             if(c.phase==0)return "CLOSING DISTANCE";
             if(c.phase==3)return "RECOVERING";
-            string action=c.kind==1?(c.phase==1?"GUARD / "+c.links.Count+" ESCORTS":"BASH"):c.phase==1?"CHARGE WIND-UP":"CHARGING";
+            string action=c.kind==3?(c.phase==1?"RETRIEVING BODY":"BODY THROW"):c.kind==1?(c.phase==1?"GUARD / "+c.links.Count+" ESCORTS":"BASH"):c.phase==1?"CHARGE WIND-UP":"CHARGING";
             return action+" · "+Mathf.Max(0,c.duration-c.age).ToString("0.0")+"s";
         }
         int ForkDestinationWave=>Mathf.Clamp((forkWave>0?forkWave:Wave)+1,1,WaveCount);
-        public int ForkChampionKind=>JourneyActive?Mathf.Clamp((ForkDestinationWave-1)/7,0,2):0;
+        public int ForkChampionKind=>JourneyActive?ChampionKindForWave(ForkDestinationWave):0;
         public bool ForkLeadsToBoss=>JourneyActive&&LongJourney.Encounters[ForkDestinationWave-1].boss;
         public string ForkThreatLabel(EncounterRoute route)=>route!=EncounterRoute.EliteShift?(JourneyActive&&!originalEvents&&route==EncounterRoute.Overtime?"ORDERS":ForkLabel(route)):ForkLeadsToBoss?"HEAVY ESCORT":ChampionTitle(ForkChampionKind);
         public string ForkRewardLabel(EncounterRoute route)=>ForkLeadsToBoss&&RegionalEncounters.Find(route)?.Combat==true?"BOSS ESCORT":UsesDistrictEvents&&route==EncounterRoute.Overtime?"WORK OR SALVAGE":ForkBenefit(route);
         public string ForkDestinationName(EncounterRoute route)=>route==EncounterRoute.EliteShift?ForkThreatLabel(route):JourneyActive&&!originalEvents&&route==EncounterRoute.Overtime?DistrictEvents.Title(route):RouteName(route);
-        string ChampionEncounterPreview(int wave)=>ChampionTitle(Mathf.Clamp((wave-1)/7,0,2))+" · "+((wave-1)/7==1?"break escort guard or punish bash recovery":(wave-1)/7==2?"marked charge → exposed recovery":"launch breaks brace · body throws")+" · +6 salvage";
+        string ChampionEncounterPreview(int wave)=>ChampionTitle(ChampionKindForWave(wave))+" · "+(ChampionKindForWave(wave)==3?"interrupt pickup or launch the stolen body":(wave-1)/7==1?"break escort guard or punish bash recovery":(wave-1)/7==2?"marked charge → exposed recovery":"launch breaks brace · body throws")+" · +6 salvage";
     }
 }

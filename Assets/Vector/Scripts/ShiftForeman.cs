@@ -25,7 +25,7 @@ namespace VectorGame
         static bool ForemanBraced(Enemy e)=>e.foreman!=null&&e.foreman.stage==1;
         void StartForeman()
         {
-            if(SluicekeeperActive){StartSluicekeeper();return;}
+            if(SluicekeeperEncounter){StartSluicekeeper();return;}
             var position=roads.Point(roads.Progress(HeroPosition)+32)+Vector3.up*.04f;
             var planes=GeometryUtility.CalculateFrustumPlanes(cameraRig);
             for(int i=0;i<70&&GeometryUtility.TestPlanesAABB(planes,new Bounds(position+Vector3.up*2.7f,new Vector3(5,6,5)));i++)position+=RoadForward*3;
@@ -70,7 +70,7 @@ namespace VectorGame
         }
         void ForemanReinforcements()
         {
-            if(SluicekeeperActive){SluiceReinforcements();return;}
+            if(SluicekeeperEncounter){SluiceReinforcements();return;}
             var boss=Foreman;if(boss==null||spawnTimer>0||WaveElapsed>=(JourneyActive?45:30)||enemies.Count>=12)return;
             var f=boss.foreman;var role=CrewRole.None;
             if(!crewBaseline&&f.crewCalls<3&&WaveElapsed>=4+f.crewCalls*8&&enemies.Count(e=>e.crew!=CrewRole.None)<3){role=RegionalWave?.crew??(CrewRole)(1+f.crewCalls);if(role==CrewRole.None)role=(CrewRole)(1+f.crewCalls);f.crewCalls++;}
@@ -128,7 +128,7 @@ namespace VectorGame
     {
         void ForemanPanel(float w)
         {
-            if(game.SluicekeeperActive){SluicekeeperPanel(w);return;}
+            if(game.SluicekeeperEncounter){SluicekeeperPanel(w);return;}
             var r=game.CombatPreviewActive?new Rect(w-330,330,310,132):new Rect(w/2-245,18,490,122);Panel(r);
             var color=game.ForemanVentRemaining>0?Accent:new Color(1,.64f,.3f);
             Label(new Rect(r.x+12,r.y+8,r.width-24,20),game.JourneyBossName,16,white,true,TextAnchor.MiddleCenter);

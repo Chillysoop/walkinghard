@@ -1,18 +1,20 @@
-# Walking Hard 0.13.2 - Floodworks Variety
+# Walking Hard 0.14.0 - Choose the Floodworks
 
-Choose **Floodworks Preview → Drainage Run** for a single long-approach encounter, or **Event Previews** to try Recovered Cargo and Pressure Tap before editing your build and fighting it. Cargo offers a guaranteed purchase of a matching copy or unfamiliar gear; the tap shows a single item, 75% success and the exact integrity risk. Both have a free exit. Cards show category, rarity, effect, stats and fusion consequences. Event practice starts with 30 temporary salvage; its rewards never leave the preview.
+After clearing **Cinderworks (fight 7)**, choose the **Bell Foundry** or **Floodworks**. Each card previews the district's threats and possible event rewards. Your build carries forward, the existing checkpoint picks follow your choice, and both roads reach the Last Dispatch. The journey remains **21 fights**, with the ultimate draft after fight 3 and the final reveal unchanged.
 
-The original three-fight course and Sluicekeeper remain separate choices. [Validation and balance recommendations](QA/floodworks-variety/verification.md) distinguish complete presets from actual journey drafts. Proposed Lock Gates and surge retunes remain review-only; item stats, rifle damage and Deadeye ordering are unchanged.
+Floodworks brings six ordinary formations: **Lock Gates, Pump Crew, Spillway Rush, Drainage Run, Drowned Convoy, and Pressure Runners**. Its **Dredger** champion retrieves fallen bodies, marks a throw lane, then launches its payload. Interrupt its pickup or launch the body yourself to steal the attack. The **Sluicekeeper** guards the district exit; its approved surge now deals **16 base damage** before mitigation.
 
-Choose **Floodworks Preview → Sluicekeeper / Boss Preview**, select a build, edit its sequence, then click **Let's Fight**. Hold your ground as the pumping guardian approaches with escorts from the horizon. Stagger and body impacts interrupt its surge; its valves open for four seconds of bonus damage. The warning marks the surge lane before it shoves enemies and ragdolls aside. Live Stats sits on the left in this preview so it does not cover the boss panel.
+The optional **Recovered Cargo** stop sells a guaranteed matching copy or unfamiliar gear. **Pressure Tap** offers one shown item at 75% success; failure costs 8% maximum integrity. The proposed 16% risk remains a comparison only. Offers, odds, prices, district choice, and pending event results survive checkpoint resume. Older checkpoints retain their Bell Foundry route.
 
-This is separate boss practice. The **Three-Fight Course** tab retains the existing Floodworks encounters. Neither preview spends Sparks, grants rewards, or overwrites your saved journey. [Boss validation and Deadeye order comparisons](QA/sluicekeeper/verification.md) include recommendations; existing item stats and the Deadeye preset order are unchanged.
+[Validation and balance recommendations](QA/floodworks-district/verification.md) separate ordinary-loot journeys, preset encounter comparisons, and controlled Pressure Tap failure continuations. Rifle damage remains 42; Lock Gates keeps its existing gaps and Deadeye keeps its approved sequence.
+
+**Floodworks Preview** remains available for separate practice: the three-fight course, Sluicekeeper, Drainage Run, and Event Previews. Practice kits, salvage and rewards do not leave the preview or overwrite your saved journey. [Earlier preview evidence](QA/floodworks-variety/verification.md).
 
 Singularity now launches each target only once per burst. Its corpse sweep skips targets already launched by the same cascade, preventing duplicate pending impulses and on-launch effects. Severing, body persistence and collision damage budgets retain their rules.
 
 Choose **Floodworks Preview** on the main menu, then **Samurai**, **Human Pinball**, **Deadeye**, or **Siphon**. Rearrange the supplied Rare loadout and click **Let's Fight**. Three encounters take you through lifting gates, screened repair crews and a dense spillway rush. Health and surviving enemies carry between fights; each checkpoint pauses for loadout editing. The ultimate starts with its full countdown.
 
-This is a self-contained practice slice with bronze pumps, reservoir tanks, visible attack windups and small impact ripples. The normal 21-encounter journey and its reward progression are unchanged. [Original preview comparisons and verification](QA/floodworks/verification.md).
+The practice slice uses bronze pumps, reservoir tanks, visible attack windups and small impact ripples. Floodworks now also appears as the selectable middle district described above. [Original preview comparisons and verification](QA/floodworks/verification.md).
 
 
 Choose **Challenge Contracts** on the main menu for a full journey with one modifier: **Rush Hour** groups arrivals into bursts, **Heavy Freight** brings fewer arrivals with more heavies, and **Live Cargo** adds explosive carriers. Bosses, rewards, and the checkpoint-three ultimate draft keep their usual rules. Each contract has a separate best score and deepest encounter, saved locally for this game version. Retry and checkpoint resume retain your contract.

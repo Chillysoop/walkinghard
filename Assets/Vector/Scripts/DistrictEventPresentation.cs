@@ -9,12 +9,14 @@ namespace VectorGame
         Color EventMuted=>muted.gamma;
         internal Action eventTextAudit;
         void ReviewEventText(){if(eventTextAudit==null)return;var audit=eventTextAudit;eventTextAudit=null;audit();}
-        string EventRules()=>game.Stop.kind==EncounterRoute.PressureWorks?"Up to three taps. Failure loses the entire unbanked haul and ends the event. Banked salvage is safe.":game.Stop.kind==EncounterRoute.Rescue?"Three independent rescues. Rewards are secured immediately. Tools cost salvage even on failure. Forcing a lock risks injury.":game.Stop.kind==EncounterRoute.Auction?"Choose one lot, then place one bid. Your bid is spent on either result. Browsing does not change the odds or prizes.":game.Stop.kind==EncounterRoute.Reclamation?"Trade one stored item plus salvage for one of the two shown items. Same rarity; 50% each. Equipped items and items with augments cannot be traded.":game.Stop.kind==EncounterRoute.DeadLetter?"Take the salvage, or give it up to try opening the cache. The displayed prizes are alternatives. Banked salvage is safe.":"Take the salvage, or work for the displayed copy. Work costs integrity on either result. No salvage is charged from your wallet.";
+        string EventRules()=>game.Stop.kind==EncounterRoute.RecoveredCargo?"Choose one lot. Buy it for the displayed salvage price, or leave freely. Items go to storage; matching copies can fuse.":game.Stop.kind==EncounterRoute.PressureTap?"One attempt. Success awards the shown item; failure costs the displayed integrity. Nothing is charged on success. You can leave freely.":game.Stop.kind==EncounterRoute.PressureWorks?"Up to three taps. Failure loses the entire unbanked haul and ends the event. Banked salvage is safe.":game.Stop.kind==EncounterRoute.Rescue?"Three independent rescues. Rewards are secured immediately. Tools cost salvage even on failure. Forcing a lock risks injury.":game.Stop.kind==EncounterRoute.Auction?"Choose one lot, then place one bid. Your bid is spent on either result. Browsing does not change the odds or prizes.":game.Stop.kind==EncounterRoute.Reclamation?"Trade one stored item plus salvage for one of the two shown items. Same rarity; 50% each. Equipped items and items with augments cannot be traded.":game.Stop.kind==EncounterRoute.DeadLetter?"Take the salvage, or give it up to try opening the cache. The displayed prizes are alternatives. Banked salvage is safe.":"Take the salvage, or work for the displayed copy. Work costs integrity on either result. No salvage is charged from your wallet.";
         string EventExit()=>game.Stop.stash>0?"TAKE "+game.Stop.stash+" SALVAGE & LEAVE":"LEAVE & CHOOSE REWARDS";
-        string EventChoiceName(int option)=>game.Stop.kind==EncounterRoute.Auction?(option==0?"SMALL BID":"STRONG BID"):game.Stop.kind==EncounterRoute.Rescue?(option==0?"USE TOOLS":"FORCE LOCK"):game.Stop.kind==EncounterRoute.PressureWorks?(option==0?"CONTROLLED TAP":"OVERRIDE"):game.Stop.kind==EncounterRoute.Reclamation?"EXCHANGE STORED ITEM":game.Stop.kind==EncounterRoute.DeadLetter?"BREAK THE SEAL":"COMPLETE THE ORDER";
+        string EventChoiceName(int option)=>game.Stop.kind==EncounterRoute.RecoveredCargo?"BUY SELECTED LOT":game.Stop.kind==EncounterRoute.PressureTap?"OPEN THE TAP":game.Stop.kind==EncounterRoute.Auction?(option==0?"SMALL BID":"STRONG BID"):game.Stop.kind==EncounterRoute.Rescue?(option==0?"USE TOOLS":"FORCE LOCK"):game.Stop.kind==EncounterRoute.PressureWorks?(option==0?"CONTROLLED TAP":"OVERRIDE"):game.Stop.kind==EncounterRoute.Reclamation?"EXCHANGE STORED ITEM":game.Stop.kind==EncounterRoute.DeadLetter?"BREAK THE SEAL":"COMPLETE THE ORDER";
         string EventChoiceTerms(int option)
         {
             var s=game.Stop;int cost=game.DistrictEventPrice(option),harm=game.DistrictEventHarm(option);
+            if(s.kind==EncounterRoute.RecoveredCargo)return "Pay "+cost+" salvage. Guaranteed displayed item.\nStored unless matching copies fuse into an equipped item.";
+            if(s.kind==EncounterRoute.PressureTap)return "Success: displayed item, no injury. No salvage cost.\nFailure: lose "+harm+" integrity; no item. One attempt.";
             if(s.kind==EncounterRoute.Reclamation)return "Spend "+cost+" salvage and the selected stored item.\nReceive one of the two displayed replacements. No takebacks.";
             if(s.kind==EncounterRoute.DeadLetter)return "Give up the "+s.stash+" salvage haul on either result.\nSuccess: one displayed prize. Failure: nothing. Banked salvage is safe.";
             if(s.kind==EncounterRoute.Overtime)return "Spend "+harm+" integrity and give up the "+s.stash+" salvage alternative.\nSuccess: displayed copy. Failure: no item. The integrity is spent either way.";
@@ -38,11 +40,22 @@ namespace VectorGame
         }
         void EventItemCard(Rect r,RewardOffer offer,string tag,bool resolved=false)
         {
-            int rank=offer.rank;string destination=resolved?"RECEIVED · "+VectorEncounter.DistrictPrizeDestination(game.Deck,game.Stop.districtEvent.reward):EventRewardDestination(offer,out rank);
+            bool missed=!resolved&&game.Stop.reveal&&game.Stop.failed;int rank=offer.rank;string destination=missed?"NOT RECEIVED":resolved?"RECEIVED · "+VectorEncounter.DistrictPrizeDestination(game.Deck,game.Stop.districtEvent.reward):EventRewardDestination(offer,out rank);
+            if(resolved)rank=game.Stop.districtEvent.awardedRank;
             Color edge=RarityColor(rank).gamma;Plate(r,new Color(.045f,.085f,.11f,.98f),edge,7,2);
-            if(rank>offer.rank||resolved&&game.Stop.districtEvent.receipt.StartsWith("FUSED"))
+            if(!missed&&(rank>offer.rank||resolved&&game.Stop.districtEvent.receipt.StartsWith("FUSED")))
             {float pulse=game.ReducedMotion?1:.8f+.2f*Mathf.Sin(Time.unscaledTime*3);Outline(new Rect(r.x-2,r.y-2,r.width+4,r.height+4),edge*new Color(1,1,1,pulse),7,2);}
-            Label(new Rect(r.x+12,r.y+8,r.width-24,17),tag+" · "+ItemRarity.Names[offer.rank].ToUpperInvariant(),11,RarityColor(offer.rank).gamma,true);
+            Label(new Rect(r.x+12,r.y+8,r.width-24,17),tag+" · "+(ItemRarity.Names[offer.rank]+(FloodworksDistrict.Events.Contains(game.Stop.kind)&&rank>offer.rank?" → "+ItemRarity.Names[rank]:"")).ToUpperInvariant(),11,RarityColor(offer.rank).gamma,true);
+            if(FloodworksDistrict.Events.Contains(game.Stop.kind))
+            {
+                CategoryArt(new Rect(r.x+13,r.y+35,47,47),offer.def);
+                Label(new Rect(r.x+72,r.y+31,r.width-84,24),offer.def.name,17,white,true);
+                Label(new Rect(r.x+72,r.y+55,r.width-84,15),ItemRole(offer.def),10,EventMuted,true);
+                Label(new Rect(r.x+72,r.y+73,r.width-84,32),ItemSummary(new LoadoutItem(offer.def,rank)),12,white);
+                string stats=rank>offer.rank?ItemStats(offer.def,offer.rank)+"  →  "+ItemStats(offer.def,rank):ItemStats(offer.def,rank);
+                Label(new Rect(r.x+12,r.y+106,r.width-24,18),stats,11,EventMuted);
+                Label(new Rect(r.x+12,r.yMax-23,r.width-24,18),destination,10,edge,true);return;
+            }
             CategoryArt(new Rect(r.x+13,r.y+35,47,47),offer.def);
             Label(new Rect(r.x+72,r.y+32,r.width-84,42),offer.def.name,17,white,true);
             Label(new Rect(r.x+72,r.y+76,r.width-84,17),ItemRole(offer.def),10,EventMuted,true);
@@ -61,15 +74,15 @@ namespace VectorGame
             Label(new Rect(x+26,y+357,305,158),EventRules(),15,EventMuted);
             Label(new Rect(x+26,y+564,305,54),"Travel and combat are paused.\n"+game.SaveMessage,12,EventMuted);
             bool two=s.kind==EncounterRoute.Reclamation||s.kind==EncounterRoute.DeadLetter;
-            if(!s.reveal&&(s.kind==EncounterRoute.Auction||s.kind==EncounterRoute.Reclamation)&&e.lots.Count>0)
+            if(!s.reveal&&(s.kind==EncounterRoute.Auction||s.kind==EncounterRoute.RecoveredCargo||s.kind==EncounterRoute.Reclamation)&&e.lots.Count>0)
             {
                 if(ExpeditionButton(new Rect(right,y+122,44,34),"←",e.selected>0))game.SelectEventLot(e.selected-1);
                 if(ExpeditionButton(new Rect(right+width-44,y+122,44,34),"→",e.selected<e.lots.Count-1))game.SelectEventLot(e.selected+1);
-                Label(new Rect(right+54,y+123,width-108,32),(s.kind==EncounterRoute.Auction?"LOT ":"STORED ITEM ")+(e.selected+1)+" / "+e.lots.Count+(s.kind==EncounterRoute.Reclamation?" · SURRENDER "+lot.input.Name:" · "+(e.selected==0?"MATCHING COPY":"DISCOVERY")),12,white,true,TextAnchor.MiddleCenter);
+                Label(new Rect(right+54,y+123,width-108,32),(s.kind==EncounterRoute.Auction||s.kind==EncounterRoute.RecoveredCargo?"LOT ":"STORED ITEM ")+(e.selected+1)+" / "+e.lots.Count+(s.kind==EncounterRoute.Reclamation?" · SURRENDER "+lot.input.Name:" · "+(e.selected==0?(game.Deck.Copies(lot.first.def,lot.first.rank)>0?"MATCHING COPY":"BASELINE WEAPON"):"DISCOVERY")),12,white,true,TextAnchor.MiddleCenter);
             }
             else if(s.kind==EncounterRoute.DeadLetter&&!s.reveal)
                 Label(new Rect(right,y+128,width,25),"IF THE SEAL OPENS: 75% LEFT PRIZE / 25% RIGHT PRIZE",13,Accent,true);
-            if(s.reveal&&e.reward!=null)EventItemCard(new Rect(right,y+163,width,150),new RewardOffer(e.reward.def,1,e.awardedRank),e.receipt.StartsWith("FUSED")?"RARITY UPGRADE":"ITEM RECOVERED",true);
+            if(s.reveal&&e.reward!=null)EventItemCard(new Rect(right,y+163,width,150),FloodworksDistrict.Events.Contains(s.kind)?lot.first:new RewardOffer(e.reward.def,1,e.awardedRank),e.receipt.StartsWith("FUSED")?"RARITY UPGRADE":"ITEM RECOVERED",true);
             else if(lot!=null)
             {
                 EventItemCard(new Rect(right,y+163,two?354:width,150),lot.first,two?(s.kind==EncounterRoute.Reclamation?"50% REPLACEMENT":"75% WHEN OPENED"):"POSSIBLE REWARD");
@@ -106,6 +119,16 @@ namespace VectorGame
         }
         internal bool DistrictEventTextFits()
         {
+            if(FloodworksDistrict.Events.Contains(game.Stop.kind))foreach(var def in LoadoutCatalog.All)
+            {
+                if(def.kind==ItemKind.Basic||def.kind==ItemKind.Augment)continue;
+                for(int rank=1;rank<=5;rank++)
+                {
+                    if(Style(17,true).CalcHeight(new GUIContent(def.name),640)>24||Style(12).CalcHeight(new GUIContent(ItemSummary(new LoadoutItem(def,rank))),640)>32)return false;
+                    string stats=ItemStats(def,rank)+(rank<5?"  →  "+ItemStats(def,rank+1):"");
+                    if(Style(11).CalcHeight(new GUIContent(stats),700)>18)return false;
+                }
+            }
             bool fits=Style(17).CalcHeight(new GUIContent(DistrictEvents.Story(game.Stop.kind)),305)<=205&&Style(15).CalcHeight(new GUIContent(EventRules()),305)<=158;
             if(game.Stop.reveal)return fits&&Style(18,true).CalcHeight(new GUIContent(game.Stop.result),724)<=172;
             if(game.CurrentEventLot==null&&game.Stop.kind==EncounterRoute.Reclamation)return fits;

@@ -22,6 +22,7 @@ namespace VectorGame
         }
         Material DistrictMaterial(Material source,int district)
         {
+            if(district==3){FloodworksWorld.Materials();return source==VisualFactory.Ground||source==VisualFactory.Stone?FloodworksWorld.Stone:source==VisualFactory.Trim?FloodworksWorld.Porcelain:source==VisualFactory.Glow?FloodworksWorld.Water:source;}
             if(source==VisualFactory.Ground)return district==0?Floor:district==1?bellFloor:dispatchFloor;
             if(source==VisualFactory.Stone)return district==0?Iron:district==1?bellIron:dispatchIron;
             if(source==VisualFactory.Trim)return district==0?Ceramic:district==1?brass:dispatchWhite;
@@ -30,12 +31,14 @@ namespace VectorGame
         }
         internal static void DistrictAtmosphere(int district)
         {
+            if(district==3){RenderSettings.fogColor=new Color(.10f,.17f,.18f);RenderSettings.ambientSkyColor=new Color(.50f,.61f,.61f);RenderSettings.ambientEquatorColor=new Color(.27f,.35f,.35f);return;}
             RenderSettings.fogColor=district==0?new Color(.16f,.13f,.105f):district==1?new Color(.16f,.15f,.11f):new Color(.10f,.15f,.22f);
             RenderSettings.ambientSkyColor=district==0?new Color(.58f,.51f,.43f):district==1?new Color(.55f,.53f,.43f):new Color(.46f,.56f,.68f);
             RenderSettings.ambientEquatorColor=district==0?new Color(.35f,.29f,.24f):district==1?new Color(.33f,.31f,.23f):new Color(.25f,.33f,.42f);
         }
         Transform BuildDistrictBay(Transform parent,int z,int district)
         {
+            if(district==3){FloodworksWorld.Materials();return FloodworksWorld.Bay(parent,z);}
             if(district==0)return BuildBay(parent,z);
             var bay=VisualFactory.Node(district==1?"Foundry / bell gallery":"Dispatch / registry stacks",parent,new Vector3(0,0,z));
             if(districtMeshes.TryGetValue(district,out var cached))

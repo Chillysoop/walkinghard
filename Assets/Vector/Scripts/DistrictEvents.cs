@@ -25,7 +25,7 @@ namespace VectorGame
             new[]{EncounterRoute.Auction,EncounterRoute.Reclamation},
             new[]{EncounterRoute.Overtime,EncounterRoute.DeadLetter}};
         public static string Title(EncounterRoute r)=>r==EncounterRoute.Overtime?"THE UNFINISHED ORDERS":VectorEncounter.RouteName(r);
-        public static string Story(EncounterRoute r)=>r==EncounterRoute.Reclamation?
+        public static string Story(EncounterRoute r)=>r==EncounterRoute.RecoveredCargo?"The reservoir returns tools long after their owners are gone. Buy a familiar copy or reclaim an unfamiliar design. The price is certain; the choice is yours.":r==EncounterRoute.PressureTap?"A sealed tool waits inside a failing pressure pipe. Vent the line to release it. A rupture costs integrity and leaves the item beyond reach.":r==EncounterRoute.Reclamation?
             "The Foundry sorts people by the tools they carry. This press can give a discarded tool a new assignment. Its old owner is still stamped into the metal.":r==EncounterRoute.DeadLetter?
             "The Dispatch holds equipment addressed to workers erased from the register. The seal recognizes neither you nor the dead. You can sell the brass, or try to release its contents.":r==EncounterRoute.Overtime?
             "Three unfinished work orders reached Dispatch after their authors died. Complete one to reclaim the tool named on it, or scrap the paperwork. The machine charges the worker in wear, whether it accepts the work or not.":r==EncounterRoute.Auction?
@@ -45,8 +45,8 @@ namespace VectorGame
         internal bool UsesDistrictEvents=>JourneyActive&&!originalEvents;
         static void ValidateDistrictEvent(ExpeditionStop stop,AbilityDeck deck)
         {
-            if(stop?.districtEvent==null){if(stop!=null&&(stop.kind==EncounterRoute.Reclamation||stop.kind==EncounterRoute.DeadLetter))throw new InvalidOperationException("Missing district event");return;}var e=stop.districtEvent;
-            bool valid=DistrictEvents.Pools.SelectMany(p=>p).Contains(stop.kind)&&e.lots!=null&&e.lots.Count<=2000&&e.selected>=0&&e.selected<Mathf.Max(1,e.lots.Count)&&e.receipt!=null&&stop.attempt>=0&&stop.attempt<=(stop.kind==EncounterRoute.Rescue||stop.kind==EncounterRoute.PressureWorks?3:1)&&stop.stash>=0;
+            if(stop?.districtEvent==null){if(stop!=null&&(stop.kind==EncounterRoute.Reclamation||stop.kind==EncounterRoute.DeadLetter||stop.kind==EncounterRoute.RecoveredCargo||stop.kind==EncounterRoute.PressureTap))throw new InvalidOperationException("Missing district event");return;}var e=stop.districtEvent;
+            bool valid=DistrictEvents.Pools.SelectMany(p=>p).Concat(FloodworksDistrict.Events).Contains(stop.kind)&&e.lots!=null&&e.lots.Count<=2000&&e.selected>=0&&e.selected<Mathf.Max(1,e.lots.Count)&&e.receipt!=null&&stop.attempt>=0&&stop.attempt<=(stop.kind==EncounterRoute.Rescue||stop.kind==EncounterRoute.PressureWorks?3:1)&&stop.stash>=0;
             bool Offer(RewardOffer o)=>o!=null&&o.def!=null&&o.def.kind!=ItemKind.Basic&&o.def.kind!=ItemKind.Augment&&o.rank>=1&&o.rank<=5&&o.copies==1;
             if(valid)foreach(var lot in e.lots)
             {
@@ -73,6 +73,7 @@ namespace VectorGame
         void PrepareDistrictEvent()
         {
             var state=Stop.districtEvent=new DistrictEventState();Stop.variant=eventRandom.Next(3);
+            if(FloodworksDistrict.Events.Contains(Stop.kind)){PrepareFloodDistrictEvent();return;}
             if(Stop.kind==EncounterRoute.PressureWorks)
             {Stop.stash=eventRandom.Next(2,5);Stop.chance=eventRandom.Next(72,87);Stop.gain=eventRandom.Next(4,8);Stop.harm=Mathf.CeilToInt(MaxHealth*(.025f+(float)eventRandom.NextDouble()*.025f));}
             else if(Stop.kind==EncounterRoute.Rescue)PrepareDistrictRescue();
@@ -104,13 +105,28 @@ namespace VectorGame
             else
             {state.lots.Add(new EventLot{first=EventCopy(),chance=eventRandom.Next(70,86)});Stop.stash=eventRandom.Next(3,6);Stop.harm=Mathf.CeilToInt(MaxHealth*(.03f+(float)eventRandom.NextDouble()*.02f+.02f*(state.lots[0].first.rank-1)));}
         }
+        void PrepareFloodDistrictEvent()
+        {
+            var s=Stop.districtEvent;
+            if(Stop.kind==EncounterRoute.RecoveredCargo)
+            {
+                var copy=EventCopy();var gear=EventPool().Where(d=>d.kind==ItemKind.Weapon||d.kind==ItemKind.Rig||d.kind==ItemKind.Helmet||d.kind==ItemKind.Armor||d.kind==ItemKind.Boots).ToArray();
+                var novel=gear.Where(d=>!Deck.Items.Any(i=>i.def==d)).ToArray();if(novel.Length==0)novel=gear.Where(d=>d!=copy.def).ToArray();
+                foreach(var o in new[]{copy,new RewardOffer(EventPick(novel),1,ItemRarity.Roll(eventRandom))})s.lots.Add(new EventLot{first=o,price=CopyCost(o.rank),chance=100});
+            }
+            else
+            {
+                s.lots.Add(new EventLot{first=new RewardOffer(EventPick(EventPool()),1,ItemRarity.Roll(eventRandom)),chance=75});
+                Stop.harm=Mathf.CeilToInt(MaxHealth*.08f);
+            }
+        }
         void PrepareDistrictRescue()
         {Stop.price=eventRandom.Next(4,7);Stop.gain=eventRandom.Next(2,5);Stop.repair=Mathf.CeilToInt(MaxHealth*(.05f+(float)eventRandom.NextDouble()*.03f));Stop.chance=eventRandom.Next(82,93);Stop.harm=Mathf.CeilToInt(MaxHealth*(.03f+(float)eventRandom.NextDouble()*.02f));}
         public bool SelectEventLot(int index)
         {if(!DistrictEventOpen||Stop.reveal||index<0||index>=Stop.districtEvent.lots.Count)return false;Stop.districtEvent.selected=index;SaveCheckpoint();return true;}
-        public int DistrictEventChance(int option)=>Stop.kind==EncounterRoute.Auction?CurrentEventLot.chance+(option==1?25:0):Stop.kind==EncounterRoute.Reclamation?100:Stop.kind==EncounterRoute.Overtime||Stop.kind==EncounterRoute.DeadLetter?CurrentEventLot.chance:Mathf.Max(5,Stop.chance-(option==1?(Stop.kind==EncounterRoute.Rescue?30:20):0));
-        public int DistrictEventPrice(int option)=>Stop.kind==EncounterRoute.Auction?CurrentEventLot.price+(option==1?CurrentEventLot.boost:0):Stop.kind==EncounterRoute.Reclamation?CurrentEventLot.price:Stop.kind==EncounterRoute.Rescue&&option==0?Stop.price:0;
-        public int DistrictEventHarm(int option)=>Stop.kind==EncounterRoute.Overtime?Stop.harm:Stop.kind==EncounterRoute.PressureWorks?Stop.harm*(option==1?2:1):Stop.kind==EncounterRoute.Rescue&&option==1?Stop.harm:0;
+        public int DistrictEventChance(int option)=>FloodworksDistrict.Events.Contains(Stop.kind)?CurrentEventLot.chance:Stop.kind==EncounterRoute.Auction?CurrentEventLot.chance+(option==1?25:0):Stop.kind==EncounterRoute.Reclamation?100:Stop.kind==EncounterRoute.Overtime||Stop.kind==EncounterRoute.DeadLetter?CurrentEventLot.chance:Mathf.Max(5,Stop.chance-(option==1?(Stop.kind==EncounterRoute.Rescue?30:20):0));
+        public int DistrictEventPrice(int option)=>Stop.kind==EncounterRoute.RecoveredCargo?CurrentEventLot.price:Stop.kind==EncounterRoute.Auction?CurrentEventLot.price+(option==1?CurrentEventLot.boost:0):Stop.kind==EncounterRoute.Reclamation?CurrentEventLot.price:Stop.kind==EncounterRoute.Rescue&&option==0?Stop.price:0;
+        public int DistrictEventHarm(int option)=>Stop.kind==EncounterRoute.PressureTap?Stop.harm:Stop.kind==EncounterRoute.Overtime?Stop.harm:Stop.kind==EncounterRoute.PressureWorks?Stop.harm*(option==1?2:1):Stop.kind==EncounterRoute.Rescue&&option==1?Stop.harm:0;
         public bool CanResolveDistrictEvent(int option)
         {
             if(!DistrictEventOpen||Stop.reveal||Stop.attempt>=DistrictEventLimit||option<0||option>(Stop.kind==EncounterRoute.Auction||Stop.kind==EncounterRoute.PressureWorks||Stop.kind==EncounterRoute.Rescue?1:0))return false;
@@ -151,6 +167,7 @@ namespace VectorGame
                 if(Stop.failed)Stop.result="SEAL REJECTED · lost the "+risk+" salvage haul. Banked salvage is safe.";
                 else {s.prizeRoll=eventRandom.Next(1,101);Stop.result="CACHE OPENED · surrendered the "+risk+" salvage haul.\n"+ReceiveDistrictPrize(s.prizeRoll<=75?lot.first:lot.second);roll+=" Prize roll "+s.prizeRoll+" (1–75 / 76–100).";}
             }
+            else if(FloodworksDistrict.Events.Contains(Stop.kind))Stop.result=(price>0?price+" salvage spent. ":Stop.failed?harm+" integrity lost. ":"No integrity lost. ")+(Stop.failed?"No item recovered.":ReceiveDistrictPrize(lot.first));
             else {Stop.stash=0;Stop.result=(Stop.kind==EncounterRoute.Auction?price+" salvage spent. ":harm+" integrity spent. ")+(Stop.failed?"No item recovered.":ReceiveDistrictPrize(lot.first));}
             Stop.result+="\n"+roll;RecordEventAudit("resolve-"+option,wallet,health);SaveCheckpoint();return true;
         }
@@ -167,7 +184,7 @@ namespace VectorGame
         {
             if(!DistrictEventOpen)return false;int wallet=Salvage;float health=Health;
             Salvage+=Stop.stash;Stop.stash=0;Stop.closed=true;
-            RecordOvertime(Stop.kind==EncounterRoute.Auction?3:Stop.kind==EncounterRoute.PressureWorks?4:Stop.kind==EncounterRoute.Rescue?5:Stop.kind==EncounterRoute.Reclamation?6:Stop.kind==EncounterRoute.DeadLetter?7:Stop.variant);
+            if(!FloodworksDistrict.Events.Contains(Stop.kind))RecordOvertime(Stop.kind==EncounterRoute.Auction?3:Stop.kind==EncounterRoute.PressureWorks?4:Stop.kind==EncounterRoute.Rescue?5:Stop.kind==EncounterRoute.Reclamation?6:Stop.kind==EncounterRoute.DeadLetter?7:Stop.variant);
             RecordEventAudit("leave",wallet,health);SaveCheckpoint();return true;
         }
         [Serializable] sealed class EventAudit
@@ -177,7 +194,7 @@ namespace VectorGame
         void SimulationDistrictEvent()
         {
             if(Stop.reveal){if(Stop.attempt<2&&(Stop.kind==EncounterRoute.Rescue||Stop.kind==EncounterRoute.PressureWorks)&&!Stop.failed)ContinueDistrictEvent();else CashOutStop();return;}
-            if(Stop.kind==EncounterRoute.Auction&&Stop.districtEvent.lots.Count>1)
+            if((Stop.kind==EncounterRoute.Auction||Stop.kind==EncounterRoute.RecoveredCargo)&&Stop.districtEvent.lots.Count>1)
             {int best=Enumerable.Range(0,Stop.districtEvent.lots.Count).OrderByDescending(i=>AutomatedLoadoutPolicy.Evaluate(Deck,Stop.districtEvent.lots[i].first,ProgressionPolicy).score).First();SelectEventLot(best);}
             if(Stop.kind==EncounterRoute.Reclamation)
             {

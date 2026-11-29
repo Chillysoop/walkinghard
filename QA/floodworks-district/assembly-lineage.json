@@ -1,0 +1,31 @@
+{
+  "beforeSha256": "E15C8A53D5D60E50E97B4D70A55192AD786478AE4AB810EFF2CFBD30CEF9E489",
+  "afterSha256": "C99B659F68806A057FD7F23A58A3FC94A7ABAA822CB09AA14D3A54EAB9DC3EFF",
+  "methodCount": 4271,
+  "changedMethods": [
+    "System.Boolean VectorGame.PrototypeHUD::DistrictEventTextFits()",
+    "System.Boolean VectorGame.VectorEncounter::ResumeExpedition()",
+    "System.Boolean VectorGame.VectorEncounter/<>c__DisplayClass744_0/<<ReviewFloodDistrict>g__Journey|9>d::MoveNext()",
+    "System.Boolean VectorGame.VectorEncounter/<ReviewFloodDistrict>d__744::MoveNext()",
+    "System.Void VectorGame.PrototypeHUD::CombatHeader(System.Single,System.Single)",
+    "System.Void VectorGame.PrototypeHUD::DistrictEventScreen(System.Single,System.Single)",
+    "System.Void VectorGame.PrototypeHUD::EventItemCard(UnityEngine.Rect,VectorGame.RewardOffer,System.String,System.Boolean)",
+    "System.Void VectorGame.PrototypeHUD::MiddleDistrictScreen(System.Single,System.Single)",
+    "System.Void VectorGame.VectorEncounter::ResetExpeditionAppearance()",
+    "System.Void VectorGame.VectorEncounter/<>c__DisplayClass744_0::<ReviewFloodDistrict>g__Record|7(System.String)",
+    "System.Void VectorGame.VectorEncounter/RiverReview::.ctor()"
+  ],
+  "removedMethods": [
+    "System.Boolean VectorGame.VectorEncounter/<>c::<ReviewFloodDistrict>b__744_27(System.Int32)",
+    "System.Collections.IEnumerator VectorGame.VectorEncounter/<>c__DisplayClass744_0::<ReviewFloodDistrict>g__Journey|9(System.Boolean)"
+  ],
+  "addedMethods": [
+    "System.Boolean VectorGame.VectorEncounter/<>c__DisplayClass744_3::<ReviewFloodDistrict>b__27(VectorGame.LoadoutItem)",
+    "System.Boolean VectorGame.VectorEncounter/<>c::<ReviewFloodDistrict>b__744_28(System.Int32)",
+    "System.Collections.IEnumerator VectorGame.VectorEncounter/<>c__DisplayClass744_0::<ReviewFloodDistrict>g__Journey|9(System.Boolean,System.Int32)",
+    "System.Void VectorGame.VectorEncounter/<>c__DisplayClass744_3::.ctor()"
+  ],
+  "onlyReviewedChanges": true,
+  "unexpectedMethods": [],
+  "scope": "Normalized method bodies, locals, exception regions and method attributes. Permitted differences: corrected risk/native review harness; event cards and text-fit checks; district text contrast; clearing cosmetic references between runs; restoring cosmetic Sluicekeeper valve pose. Combat, spawning, rewards, event resolution and actor physics must be identical."
+}

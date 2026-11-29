@@ -16,7 +16,7 @@ namespace VectorGame
         static string SpecialistPreview(int wave)=>wave<=3?"LINEBREAKERS · interrupt the red charge lane":wave<=7?"CINDERLOBBERS · interrupt the orange blast circle":wave<=14?"BELLKEEPERS · interrupt the gold rally":"MIXED SPECIALISTS · stagger or launch breaks wind-ups";
         CrewRole NextSpecialist()
         {
-            if(!JourneyActive||enemies.Count(e=>IsSpecialist(e.crew))>=2||Spawned%8!=5)return CrewRole.None;
+            if(!JourneyActive||FloodworksJourney||enemies.Count(e=>IsSpecialist(e.crew))>=2||Spawned%8!=5)return CrewRole.None;
             return DistrictEncounters.Specialist(Wave,Spawned/8+Wave);
         }
         void CancelSpecialist(Enemy e)

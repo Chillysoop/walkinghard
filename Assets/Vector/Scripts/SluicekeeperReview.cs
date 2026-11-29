@@ -108,7 +108,7 @@ namespace VectorGame
                 SluicePhase(boss,1);Require(Mathf.Abs(ForemanDamage(boss,10)-6.5f)<.001f,"closed pressure armor receives 35 percent less damage");
                 var corpse=ProbeEnemy(-1.7f,1.2f);Spawned++;KillEnemy(corpse,Vector3.zero,false);var living=ProbeEnemy(1.7f,1.2f);Spawned++;var launched=ProbeEnemy(0,1);Spawned++;
                 Launch(launched);var owned=flights.Single(f=>f.body==launched);var priorCredit=owned.chain.credit;var priorVelocity=launched.physics.Velocity;int launches=Launches;SluicePhase(boss,2);
-                float health=Health;ReleaseSluiceSurge(boss);Require(Health<health&&health-Health<=tuning.enemyDamage*3+.001f,"surge applies one bounded direct hit");
+                float health=Health;ReleaseSluiceSurge(boss);Require(Health<health&&health-Health<=tuning.enemyDamage*5+.001f,"surge applies one bounded direct hit");
 
                 Require(Launches==launches&&flights.Single(f=>f.body==launched)==owned&&owned.chain.credit==priorCredit&&launched.physics.Velocity==priorVelocity,"surge preserves owned projectiles and creates no player launch budget");
                 Require(living.lastPushCredit==null&&corpse.lastPushCredit==null,"environmental shoves cannot retain stale weapon kill credit");

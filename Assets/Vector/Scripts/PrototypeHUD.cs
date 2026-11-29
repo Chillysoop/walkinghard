@@ -49,6 +49,7 @@ namespace VectorGame
             if(game.State==VectorEncounter.RunState.Revealing){FinaleReveal(w,h);if(game.CombatPreviewActive)CombatPreviewControls(w);return;}
             if(game.State==VectorEncounter.RunState.Drafting)
             {
+                if(game.MiddleDistrictChoiceOpen){MiddleDistrictScreen(w,h);return;}
                 if(game.FloodEventOpen){FloodEventScreen(w,h);return;}
                 if(game.StopOpen){ExpeditionStopScreen(w,h);return;}
                 var eventType=Event.current.type;
@@ -108,7 +109,7 @@ namespace VectorGame
             Segments(new Rect(38,343,202,5),game.Score.Remaining/ComboScore.Window,Strong,10);
             float x=w-330;
             Panel(new Rect(x,18,310,108));
-            Label(new Rect(x+20,34,190,23),game.SluicekeeperActive?"BOSS PREVIEW":game.FinaleActive?"FINAL STAND":game.ForemanPresent?"FOREMAN":game.CombatPreviewActive?"PRACTICE":game.CleaningUp?"CLEANUP":(game.ChapterActive?"FIGHT  ":"WAVE  ")+game.Wave.ToString("00")+" / "+game.WaveCount.ToString("00"),17,white,true);
+            Label(new Rect(x+20,34,190,23),game.SluicekeeperActive?"BOSS PREVIEW":game.FinaleActive?"FINAL STAND":game.ForemanPresent?(game.SluicekeeperEncounter?"GUARDIAN":"FOREMAN"):game.CombatPreviewActive?"PRACTICE":game.CleaningUp?"CLEANUP":(game.ChapterActive?"FIGHT  ":"WAVE  ")+game.Wave.ToString("00")+" / "+game.WaveCount.ToString("00"),17,white,true);
             Label(new Rect(x+212,29,80,40),game.FinaleActive||game.ForemanPresent?Mathf.CeilToInt(game.BossFraction*100)+"%":Mathf.CeilToInt(game.WaveRemaining)+"s",game.FinaleActive||game.ForemanPresent?24:31,white,true,TextAnchor.UpperRight);
             Stroke(new Vector2(x+20,64),new Vector2(x+290,64),line,1);
             string[] values={game.Kills.ToString(),game.EnemyCount.ToString(),game.CollisionHits.ToString()};

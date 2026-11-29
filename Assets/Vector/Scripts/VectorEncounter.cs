@@ -194,6 +194,7 @@ namespace VectorGame
             if(Array.IndexOf(args,"-bladeBalance")>=0)StartCoroutine(ReviewBladeBalance());
             if(Array.IndexOf(args,"-pinballReview")>=0)StartCoroutine(ReviewHumanPinball());
             if(Array.IndexOf(args,"-coreBalance")>=0)StartCoroutine(ReviewCoreBalance());
+            if(Array.IndexOf(args,"-floodDistrictReview")>=0)StartCoroutine(ReviewFloodDistrict());
             if(Array.IndexOf(args,"-sluicekeeperReview")>=0)StartCoroutine(ReviewSluicekeeper());
             if(Array.IndexOf(args,"-floodExpansionReview")>=0)StartCoroutine(ReviewFloodExpansion());
             if(Array.IndexOf(args,"-floodworksReview")>=0)StartCoroutine(ReviewFloodworks());
@@ -254,13 +255,13 @@ namespace VectorGame
             foreach(var item in consumed){var from=ContributionFor(item);var to=ContributionFor(keep);to.direct+=from.direct;to.collision+=from.collision;to.control+=from.control;to.absorption+=from.absorption;to.augment+=from.augment;to.healing+=from.healing;to.assists+=from.assists;to.reload+=from.reload;to.preparation+=from.preparation;to.rangeWait+=from.rangeWait;to.outOfReachWait+=from.outOfReachWait;to.obstructedWait+=from.obstructedWait;to.waitEpisodes+=from.waitEpisodes;itemKills[keep]=KillsFor(keep)+KillsFor(item);itemKills.Remove(item);fusedOwners[item]=keep;}
             if(Deck.Items.Contains(keep)&&keep.rank>1)FusionHistory.Add(new FusionResult{definition=keep.def,before=keep.rank-1,after=keep.rank});
         }
-        public void SelectOffer(int index){if(State==RunState.Drafting&&!RoutePending&&!StopOpen)Deck.Select(index);}
-        public void AssignSlot(int slot){if(State==RunState.Drafting&&!StopOpen)Deck.Assign(slot);}
-        public void Reroll(){if(State==RunState.Drafting&&!RoutePending&&!TutorialActive&&!StopOpen){Deck.Reroll();SaveCheckpoint();}}
-        public void SwapSlots(int a,int b){if(State==RunState.Drafting&&!StopOpen){Deck.Swap(a,b);SaveCheckpoint();}}
+        public void SelectOffer(int index){if(State==RunState.Drafting&&!RoutePending&&!StopOpen&&!MiddleDistrictChoiceOpen)Deck.Select(index);}
+        public void AssignSlot(int slot){if(State==RunState.Drafting&&!StopOpen&&!MiddleDistrictChoiceOpen)Deck.Assign(slot);}
+        public void Reroll(){if(State==RunState.Drafting&&!RoutePending&&!TutorialActive&&!StopOpen&&!MiddleDistrictChoiceOpen){Deck.Reroll();SaveCheckpoint();}}
+        public void SwapSlots(int a,int b){if(State==RunState.Drafting&&!StopOpen&&!MiddleDistrictChoiceOpen){Deck.Swap(a,b);SaveCheckpoint();}}
         public bool MoveItem(LoadoutItem item,PlaceKind place,int index=0)
         {
-            if(State!=RunState.Drafting||StopOpen||!TutorialMoveAllowed(item,place,index))return false;var previous=Deck.Ultimate;float maxBefore=MaxHealth;
+            if(State!=RunState.Drafting||StopOpen||MiddleDistrictChoiceOpen||!TutorialMoveAllowed(item,place,index))return false;var previous=Deck.Ultimate;float maxBefore=MaxHealth;
             bool moved=Deck.Move(item,place,index);
             Health=Mathf.Clamp(Health+MaxHealth-maxBefore,0,MaxHealth);
             if(previous!=Deck.Ultimate){UltimateRemaining=UltimateCooldown;ultimateDue=Elapsed+UltimateCooldown;ultimateRequested=false;}
@@ -268,7 +269,7 @@ namespace VectorGame
         }
         public bool ClaimReward(int offer,PlaceKind place,int index,bool continueImmediately=true)
         {
-            if(State!=RunState.Drafting||RoutePending||StopOpen||!TutorialClaimAllowed(offer))return false;var previous=Deck.Ultimate;float maxBefore=MaxHealth;
+            if(State!=RunState.Drafting||RoutePending||StopOpen||MiddleDistrictChoiceOpen||!TutorialClaimAllowed(offer))return false;var previous=Deck.Ultimate;float maxBefore=MaxHealth;
             if(!Deck.ClaimTo(offer,place,index))return false;
             Health=Mathf.Clamp(Health+MaxHealth-maxBefore,0,MaxHealth);
             if(previous!=Deck.Ultimate){UltimateRemaining=UltimateCooldown;ultimateDue=Elapsed+UltimateCooldown;ultimateRequested=false;}
@@ -276,7 +277,7 @@ namespace VectorGame
         }
         public bool AutoEquip(LoadoutItem item)
         {
-            if(State!=RunState.Drafting||StopOpen||item==null)return false;
+            if(State!=RunState.Drafting||StopOpen||MiddleDistrictChoiceOpen||item==null)return false;
             if(item.def.kind==ItemKind.Augment)
             {
                 var hosts=System.Linq.Enumerable.ToArray(Deck.CompatibleHosts(item.def));
@@ -304,7 +305,7 @@ namespace VectorGame
         {
             if(FloodworksActive){ContinueFloodworks();return;}
             if(TutorialActive){TutorialNext();return;}
-            if(State!=RunState.Drafting||RoutePending||StopOpen)return;
+            if(State!=RunState.Drafting||RoutePending||StopOpen||MiddleDistrictChoiceOpen)return;
             if(!Deck.RewardClaimed){Deck.Claim();SaveCheckpoint();return;}
             SaveCheckpoint();CompleteDraft();SaveCheckpoint();
         }
@@ -341,7 +342,7 @@ namespace VectorGame
             if(TutorialActive){StepTutorial(Time.unscaledDeltaTime);return;}
             if(MechanicReview){StepMechanicReview(Time.unscaledDeltaTime);return;}
             if(CombatPreviewActive){StepCombatPreview(Time.unscaledDeltaTime);return;}
-            if(!qa&&!OfficeOpen&&!StopOpen&&hud?.ExpeditionOverlayOpen!=true&&hud?.HandleOverlayInput()!=true)
+            if(!qa&&!OfficeOpen&&!StopOpen&&!MiddleDistrictChoiceOpen&&hud?.ExpeditionOverlayOpen!=true&&hud?.HandleOverlayInput()!=true)
             {
                 if(Input.GetKeyDown(KeyCode.Return))HandleJourneyKey(KeyCode.Return);
                 if(Input.GetKeyDown(KeyCode.R))HandleJourneyKey(KeyCode.R);
@@ -416,7 +417,7 @@ namespace VectorGame
                 spawnTimer=finaleActive?1.6f:ContractInterval(baseInterval*FormationInterval()*JourneyArrivalScale,baseInterval);
             }
             long perf=System.Diagnostics.Stopwatch.GetTimestamp();StepSignatures(dt);ProfileSim(0,ref perf);StepEnemies(dt);ProfileSim(1,ref perf);StepHero(dt);ProfileSim(2,ref perf);if(qa&&!simulation)QACheckWeapons();if(FastSimulation)StepFastPhysics(dt);else{long m=System.Diagnostics.Stopwatch.GetTimestamp();ShoveWalkingBodies(dt);long n=System.Diagnostics.Stopwatch.GetTimestamp();bodyMotionProfile[0]+=n-m;Physics.SyncTransforms();long q=System.Diagnostics.Stopwatch.GetTimestamp();bodyMotionProfile[1]+=q-n;Physics.Simulate(dt);bodyMotionProfile[2]+=System.Diagnostics.Stopwatch.GetTimestamp()-q;}ProfileSim(3,ref perf);ProcessContacts();ProfileSim(4,ref perf);
-            StepFreightBodies(dt);StepBodies(dt);fx.Step(dt);if(FloodworksActive)StepFloodworksPresentation(dt);UpdateCamera(dt);ResolveRearBoundary();ProfileSim(5,ref perf);if(simulation)ValidateSimulationStep(dt);
+            StepFreightBodies(dt);StepBodies(dt);fx.Step(dt);if(FloodworksEnvironment)StepFloodworksPresentation(dt);UpdateCamera(dt);ResolveRearBoundary();ProfileSim(5,ref perf);if(simulation)ValidateSimulationStep(dt);
             CrowdNear=0;foreach(var e in enemies)if(Vector3.Distance(e.rig.Root.position,HeroPosition)<6)CrowdNear++;
             PeakCrowd=Mathf.Max(PeakCrowd,CrowdNear);StepPressureEncounter(dt);
             if(Health<=0){Health=0;Score.Bank();EndTargetWait();CaptureWaveFeedback();FinishIntegrityEncounter(false);State=RunState.Defeated;Announce("OVERRUN");}
@@ -448,7 +449,7 @@ namespace VectorGame
             if(shooter)e.radius=6.5f;e.maxHealth=e.health;e.rig=new FighterRig(boss?"Warden":shooter?"Shooter":heavy?"Enforcer":"Raider",actors,false,heavy,e.id^Seed,FastSimulation);e.rig.Root.position=p;if(boss)e.rig.Root.localScale*=1.4f;
             if(shooter)e.rig.RangedEquipment();
             e.crew=crew;e.crewCooldown=1.5f;if(crew==CrewRole.None&&!champion)ConfigureRouteEnemy(e);else e.rig.CrewEquipment(crew);ConfigureFormationActor(e,formationBeat,door);ContractCargo(e,champion);InitializeDurability(e,champion,champion?SpawnChampionKind:0);e.physics=new FighterPhysics(e.rig,e.id,this,false,heavy);enemies.Add(e);byId.Add(e.id,e);Spawned++;if(formationBeat!=null)routeSpawn++;
-            if(FloodworksActive)ConfigureFloodworksActor(e,door);
+            if(FloodworksEnvironment)ConfigureFloodworksActor(e,door);
             if(shooter)RangedSpawned++;
             if(!FastSimulation)foreach(var body in corpses)if(body.rig.Root.gameObject.activeSelf)body.physics.IgnoreWalker(e.physics,body.freightLeft<=0&&!flights.Exists(f=>f.body==body));
             if(door==null)HorizonEntries++;else if(door.side<0)LeftEntries++;else RightEntries++;

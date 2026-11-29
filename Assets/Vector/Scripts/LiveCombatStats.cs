@@ -59,7 +59,7 @@ namespace VectorGame
         float StatsDensity(float w)=>Mathf.Max(1,.9f/(Screen.width/w));
         internal Rect LiveStatsRect(float w,float h)
         {
-            bool sluice=game.SluicekeeperActive;float y=sluice?486:game.Deck.Ultimate==null?226:330;
+            bool sluice=game.SluicekeeperEncounter;float y=sluice?486:game.Deck.Ultimate==null?226:330;
             return new Rect(sluice?20:w-20-310*StatsDensity(w),y,310*StatsDensity(w),Mathf.Max(160,h-175-y));
         }
         internal Rect StatsMetricRect(Rect r,int index)=>new Rect(r.x+8+index*74,r.y+57,70,23);

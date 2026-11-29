@@ -1,0 +1,2776 @@
+{
+  "ordinaryJourneys": [
+    {
+      "variant": "ordinary-loot",
+      "policy": "gun",
+      "pool": "unlocked",
+      "seed": 1741,
+      "district": 1,
+      "result": "Complete",
+      "wave": 21,
+      "health": 320.0,
+      "maxHealth": 320.0,
+      "salvage": 23,
+      "itemChoices": 20,
+      "augmentChoices": 5,
+      "valid": true,
+      "loadout": "1: Gravity Well \u00b7 Legendary > 2: Drain Brand \u00b7 Rare > 3: Breaker \u00b7 Epic > 4: Basic 1 \u00b7 Dead Letter Pistol \u00b7 Rare > 5: Basic 2 \u00b7 Compact Scattergun \u00b7 Epic",
+      "healthPercent": 100.0,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 247.25595092773438,
+          "kills": 41,
+          "hitsTaken": 11,
+          "rangedDamage": 12.800003051757812,
+          "carried": 3
+        },
+        {
+          "wave": 9,
+          "health": 243.90835571289062,
+          "kills": 36,
+          "hitsTaken": 4,
+          "rangedDamage": 0.0,
+          "carried": 11
+        },
+        {
+          "wave": 10,
+          "health": 243.6205291748047,
+          "kills": 52,
+          "hitsTaken": 12,
+          "rangedDamage": 0.0,
+          "carried": 3
+        },
+        {
+          "wave": 11,
+          "health": 238.06655883789062,
+          "kills": 35,
+          "hitsTaken": 7,
+          "rangedDamage": 9.60000228881836,
+          "carried": 14
+        },
+        {
+          "wave": 12,
+          "health": 213.49676513671875,
+          "kills": 54,
+          "hitsTaken": 12,
+          "rangedDamage": 0.0,
+          "carried": 7
+        },
+        {
+          "wave": 13,
+          "health": 226.98568725585938,
+          "kills": 50,
+          "hitsTaken": 6,
+          "rangedDamage": 3.200000762939453,
+          "carried": 5
+        },
+        {
+          "wave": 14,
+          "health": 278.85247802734375,
+          "kills": 26,
+          "hitsTaken": 14,
+          "rangedDamage": 31.999984741210938,
+          "carried": 0
+        }
+      ]
+    },
+    {
+      "variant": "ordinary-loot",
+      "policy": "gun",
+      "pool": "unlocked",
+      "seed": 1741,
+      "district": 2,
+      "result": "Complete",
+      "wave": 21,
+      "health": 304.239990234375,
+      "maxHealth": 310.0,
+      "salvage": 17,
+      "itemChoices": 20,
+      "augmentChoices": 5,
+      "valid": true,
+      "loadout": "1: Gravity Well \u00b7 Legendary > 2: Drain Brand \u00b7 Rare > 3: Breaker \u00b7 Epic > 4: Basic 1 \u00b7 Compact Scattergun \u00b7 Legendary > 5: Basic 2 \u00b7 Compact Scattergun \u00b7 Legendary",
+      "healthPercent": 98.14193233366936,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 274.4519958496094,
+          "kills": 43,
+          "hitsTaken": 3,
+          "rangedDamage": 0.0,
+          "carried": 2
+        },
+        {
+          "wave": 9,
+          "health": 270.06878662109375,
+          "kills": 32,
+          "hitsTaken": 3,
+          "rangedDamage": 3.200000762939453,
+          "carried": 14
+        },
+        {
+          "wave": 10,
+          "health": 243.20936584472656,
+          "kills": 69,
+          "hitsTaken": 14,
+          "rangedDamage": 12.800003051757812,
+          "carried": 4
+        },
+        {
+          "wave": 11,
+          "health": 233.6431121826172,
+          "kills": 43,
+          "hitsTaken": 6,
+          "rangedDamage": 0.0,
+          "carried": 8
+        },
+        {
+          "wave": 12,
+          "health": 203.2032012939453,
+          "kills": 50,
+          "hitsTaken": 12,
+          "rangedDamage": 0.0,
+          "carried": 6
+        },
+        {
+          "wave": 13,
+          "health": 216.2559051513672,
+          "kills": 45,
+          "hitsTaken": 6,
+          "rangedDamage": 16.000003814697266,
+          "carried": 9
+        },
+        {
+          "wave": 14,
+          "health": 280.0,
+          "kills": 24,
+          "hitsTaken": 7,
+          "rangedDamage": 19.199989318847656,
+          "carried": 1
+        }
+      ]
+    },
+    {
+      "variant": "ordinary-loot",
+      "policy": "gun",
+      "pool": "unlocked",
+      "seed": 4319,
+      "district": 1,
+      "result": "Complete",
+      "wave": 21,
+      "health": 315.0,
+      "maxHealth": 315.0,
+      "salvage": 16,
+      "itemChoices": 20,
+      "augmentChoices": 5,
+      "valid": true,
+      "loadout": "1: Drain Brand \u00b7 Epic > 2: Breaker \u00b7 Rare > 3: Basic 1 \u00b7 Pulse Pistol \u00b7 Rare > 4: Basic 2 \u00b7 Dead Letter Pistol \u00b7 Rare > 5: Arc Bolt \u00b7 Rare",
+      "healthPercent": 100.0,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 268.9507751464844,
+          "kills": 37,
+          "hitsTaken": 8,
+          "rangedDamage": 12.80000114440918,
+          "carried": 5
+        },
+        {
+          "wave": 9,
+          "health": 279.3204345703125,
+          "kills": 40,
+          "hitsTaken": 7,
+          "rangedDamage": 6.400001525878906,
+          "carried": 9
+        },
+        {
+          "wave": 10,
+          "health": 280.0,
+          "kills": 52,
+          "hitsTaken": 3,
+          "rangedDamage": 0.0,
+          "carried": 1
+        },
+        {
+          "wave": 11,
+          "health": 273.6183776855469,
+          "kills": 36,
+          "hitsTaken": 6,
+          "rangedDamage": 12.800003051757812,
+          "carried": 11
+        },
+        {
+          "wave": 12,
+          "health": 300.0,
+          "kills": 52,
+          "hitsTaken": 13,
+          "rangedDamage": 0.0,
+          "carried": 7
+        },
+        {
+          "wave": 13,
+          "health": 300.0,
+          "kills": 50,
+          "hitsTaken": 18,
+          "rangedDamage": 12.800003051757812,
+          "carried": 5
+        },
+        {
+          "wave": 14,
+          "health": 300.0,
+          "kills": 29,
+          "hitsTaken": 6,
+          "rangedDamage": 15.999996185302734,
+          "carried": 0
+        }
+      ]
+    },
+    {
+      "variant": "ordinary-loot",
+      "policy": "gun",
+      "pool": "unlocked",
+      "seed": 4319,
+      "district": 2,
+      "result": "Complete",
+      "wave": 21,
+      "health": 310.0,
+      "maxHealth": 310.0,
+      "salvage": 20,
+      "itemChoices": 20,
+      "augmentChoices": 5,
+      "valid": true,
+      "loadout": "1: Drain Brand \u00b7 Epic > 2: Breaker \u00b7 Rare > 3: Basic 1 \u00b7 Pulse Pistol \u00b7 Rare > 4: Basic 2 \u00b7 Dead Letter Pistol \u00b7 Rare > 5: Arc Bolt \u00b7 Rare",
+      "healthPercent": 100.0,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 280.0,
+          "kills": 43,
+          "hitsTaken": 1,
+          "rangedDamage": 0.0,
+          "carried": 2
+        },
+        {
+          "wave": 9,
+          "health": 277.2409973144531,
+          "kills": 32,
+          "hitsTaken": 1,
+          "rangedDamage": 3.200000286102295,
+          "carried": 14
+        },
+        {
+          "wave": 10,
+          "health": 269.03997802734375,
+          "kills": 56,
+          "hitsTaken": 10,
+          "rangedDamage": 6.399999618530273,
+          "carried": 2
+        },
+        {
+          "wave": 11,
+          "health": 280.0,
+          "kills": 52,
+          "hitsTaken": 1,
+          "rangedDamage": 0.0,
+          "carried": 13
+        },
+        {
+          "wave": 12,
+          "health": 300.0,
+          "kills": 58,
+          "hitsTaken": 5,
+          "rangedDamage": 0.0,
+          "carried": 1
+        },
+        {
+          "wave": 13,
+          "health": 300.0,
+          "kills": 37,
+          "hitsTaken": 3,
+          "rangedDamage": 6.400001525878906,
+          "carried": 12
+        },
+        {
+          "wave": 14,
+          "health": 300.0,
+          "kills": 28,
+          "hitsTaken": 6,
+          "rangedDamage": 15.360000610351562,
+          "carried": 0
+        }
+      ]
+    },
+    {
+      "variant": "ordinary-loot",
+      "policy": "pinball",
+      "pool": "unlocked",
+      "seed": 1741,
+      "district": 1,
+      "result": "Complete",
+      "wave": 21,
+      "health": 340.0,
+      "maxHealth": 340.0,
+      "salvage": 5,
+      "itemChoices": 20,
+      "augmentChoices": 5,
+      "valid": true,
+      "loadout": "1: Gravity Well \u00b7 Legendary > 2: Drain Brand \u00b7 Rare > 3: Breaker \u00b7 Epic > 4: Basic 1 \u00b7 Impact Hammer \u00b7 Legendary > 5: Basic 2 \u00b7 Impact Hammer \u00b7 Legendary",
+      "healthPercent": 100.0,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 279.0120544433594,
+          "kills": 42,
+          "hitsTaken": 8,
+          "rangedDamage": 19.20000457763672,
+          "carried": 2
+        },
+        {
+          "wave": 9,
+          "health": 280.0,
+          "kills": 35,
+          "hitsTaken": 4,
+          "rangedDamage": 3.200000762939453,
+          "carried": 10
+        },
+        {
+          "wave": 10,
+          "health": 280.0,
+          "kills": 52,
+          "hitsTaken": 3,
+          "rangedDamage": 0.0,
+          "carried": 3
+        },
+        {
+          "wave": 11,
+          "health": 280.0,
+          "kills": 41,
+          "hitsTaken": 10,
+          "rangedDamage": 12.799999237060547,
+          "carried": 7
+        },
+        {
+          "wave": 12,
+          "health": 269.3543701171875,
+          "kills": 49,
+          "hitsTaken": 17,
+          "rangedDamage": 6.399993896484375,
+          "carried": 6
+        },
+        {
+          "wave": 13,
+          "health": 250.3424530029297,
+          "kills": 54,
+          "hitsTaken": 23,
+          "rangedDamage": 28.799972534179688,
+          "carried": 0
+        },
+        {
+          "wave": 14,
+          "health": 280.0,
+          "kills": 23,
+          "hitsTaken": 9,
+          "rangedDamage": 28.799972534179688,
+          "carried": 0
+        }
+      ]
+    },
+    {
+      "variant": "ordinary-loot",
+      "policy": "pinball",
+      "pool": "unlocked",
+      "seed": 1741,
+      "district": 2,
+      "result": "Complete",
+      "wave": 21,
+      "health": 300.0,
+      "maxHealth": 300.0,
+      "salvage": 23,
+      "itemChoices": 20,
+      "augmentChoices": 5,
+      "valid": true,
+      "loadout": "1: Gravity Well \u00b7 Legendary > 2: Drain Brand \u00b7 Legendary > 3: Breaker \u00b7 Epic > 4: Basic 1 \u00b7 Impact Hammer \u00b7 Legendary > 5: Basic 2 \u00b7 Impact Hammer \u00b7 Legendary",
+      "healthPercent": 100.0,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 280.0,
+          "kills": 44,
+          "hitsTaken": 3,
+          "rangedDamage": 0.0,
+          "carried": 1
+        },
+        {
+          "wave": 9,
+          "health": 279.01019287109375,
+          "kills": 36,
+          "hitsTaken": 11,
+          "rangedDamage": 28.800006866455078,
+          "carried": 9
+        },
+        {
+          "wave": 10,
+          "health": 280.0,
+          "kills": 65,
+          "hitsTaken": 6,
+          "rangedDamage": 6.400001525878906,
+          "carried": 2
+        },
+        {
+          "wave": 11,
+          "health": 280.0,
+          "kills": 46,
+          "hitsTaken": 3,
+          "rangedDamage": 0.0,
+          "carried": 3
+        },
+        {
+          "wave": 12,
+          "health": 280.0,
+          "kills": 47,
+          "hitsTaken": 3,
+          "rangedDamage": 0.0,
+          "carried": 4
+        },
+        {
+          "wave": 13,
+          "health": 280.0,
+          "kills": 52,
+          "hitsTaken": 10,
+          "rangedDamage": 28.799972534179688,
+          "carried": 0
+        },
+        {
+          "wave": 14,
+          "health": 280.0,
+          "kills": 19,
+          "hitsTaken": 1,
+          "rangedDamage": 3.1999969482421875,
+          "carried": 0
+        }
+      ]
+    },
+    {
+      "variant": "ordinary-loot",
+      "policy": "pinball",
+      "pool": "unlocked",
+      "seed": 4319,
+      "district": 1,
+      "result": "Complete",
+      "wave": 21,
+      "health": 300.0,
+      "maxHealth": 300.0,
+      "salvage": 21,
+      "itemChoices": 20,
+      "augmentChoices": 5,
+      "valid": true,
+      "loadout": "1: Drain Brand \u00b7 Epic > 2: Breaker \u00b7 Rare > 3: Basic 1 \u00b7 Pile Knuckles \u00b7 Epic > 4: Basic 2 \u00b7 Pile Knuckles \u00b7 Epic > 5: Arc Bolt \u00b7 Rare",
+      "healthPercent": 100.0,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 276.39996337890625,
+          "kills": 37,
+          "hitsTaken": 5,
+          "rangedDamage": 9.60000228881836,
+          "carried": 6
+        },
+        {
+          "wave": 9,
+          "health": 280.0,
+          "kills": 44,
+          "hitsTaken": 6,
+          "rangedDamage": 3.200000762939453,
+          "carried": 6
+        },
+        {
+          "wave": 10,
+          "health": 280.0,
+          "kills": 49,
+          "hitsTaken": 6,
+          "rangedDamage": 9.60000228881836,
+          "carried": 1
+        },
+        {
+          "wave": 11,
+          "health": 276.39996337890625,
+          "kills": 34,
+          "hitsTaken": 9,
+          "rangedDamage": 22.400001525878906,
+          "carried": 13
+        },
+        {
+          "wave": 12,
+          "health": 280.0,
+          "kills": 57,
+          "hitsTaken": 9,
+          "rangedDamage": 3.1999969482421875,
+          "carried": 4
+        },
+        {
+          "wave": 13,
+          "health": 280.0,
+          "kills": 45,
+          "hitsTaken": 10,
+          "rangedDamage": 15.999984741210938,
+          "carried": 7
+        },
+        {
+          "wave": 14,
+          "health": 280.0,
+          "kills": 27,
+          "hitsTaken": 11,
+          "rangedDamage": 31.999969482421875,
+          "carried": 1
+        }
+      ]
+    },
+    {
+      "variant": "ordinary-loot",
+      "policy": "pinball",
+      "pool": "unlocked",
+      "seed": 4319,
+      "district": 2,
+      "result": "Complete",
+      "wave": 21,
+      "health": 310.0,
+      "maxHealth": 310.0,
+      "salvage": 26,
+      "itemChoices": 20,
+      "augmentChoices": 5,
+      "valid": true,
+      "loadout": "1: Breaker \u00b7 Rare > 2: Breaker \u00b7 Uncommon > 3: Basic 1 \u00b7 Kinetic Fists \u00b7 Uncommon > 4: Basic 2 \u00b7 Pile Knuckles \u00b7 Rare > 5: Arc Bolt \u00b7 Rare",
+      "healthPercent": 100.0,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 280.0,
+          "kills": 44,
+          "hitsTaken": 2,
+          "rangedDamage": 0.0,
+          "carried": 2
+        },
+        {
+          "wave": 9,
+          "health": 280.0,
+          "kills": 32,
+          "hitsTaken": 0,
+          "rangedDamage": 0.0,
+          "carried": 14
+        },
+        {
+          "wave": 10,
+          "health": 280.0,
+          "kills": 56,
+          "hitsTaken": 6,
+          "rangedDamage": 6.400001525878906,
+          "carried": 3
+        },
+        {
+          "wave": 11,
+          "health": 280.0,
+          "kills": 47,
+          "hitsTaken": 7,
+          "rangedDamage": 0.0,
+          "carried": 20
+        },
+        {
+          "wave": 12,
+          "health": 268.47998046875,
+          "kills": 64,
+          "hitsTaken": 2,
+          "rangedDamage": 0.0,
+          "carried": 4
+        },
+        {
+          "wave": 13,
+          "health": 252.47994995117188,
+          "kills": 38,
+          "hitsTaken": 5,
+          "rangedDamage": 16.000003814697266,
+          "carried": 15
+        },
+        {
+          "wave": 14,
+          "health": 280.0,
+          "kills": 27,
+          "hitsTaken": 8,
+          "rangedDamage": 28.160003662109375,
+          "carried": 3
+        }
+      ]
+    },
+    {
+      "variant": "ordinary-loot",
+      "policy": "sever",
+      "pool": "unlocked",
+      "seed": 1741,
+      "district": 1,
+      "result": "Complete",
+      "wave": 21,
+      "health": 320.0,
+      "maxHealth": 320.0,
+      "salvage": 17,
+      "itemChoices": 20,
+      "augmentChoices": 5,
+      "valid": true,
+      "loadout": "1: Gravity Well \u00b7 Legendary > 2: Drain Brand \u00b7 Rare > 3: Breaker \u00b7 Epic > 4: Basic 1 \u00b7 Windcutter Katana \u00b7 Uncommon > 5: Basic 2 \u00b7 Windcutter Katana \u00b7 Epic",
+      "healthPercent": 100.0,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 268.3623352050781,
+          "kills": 44,
+          "hitsTaken": 13,
+          "rangedDamage": 32.00000762939453,
+          "carried": 2
+        },
+        {
+          "wave": 9,
+          "health": 273.5372314453125,
+          "kills": 38,
+          "hitsTaken": 12,
+          "rangedDamage": 3.200000762939453,
+          "carried": 8
+        },
+        {
+          "wave": 10,
+          "health": 279.5999755859375,
+          "kills": 50,
+          "hitsTaken": 3,
+          "rangedDamage": 0.0,
+          "carried": 2
+        },
+        {
+          "wave": 11,
+          "health": 280.0,
+          "kills": 39,
+          "hitsTaken": 4,
+          "rangedDamage": 6.399997711181641,
+          "carried": 7
+        },
+        {
+          "wave": 12,
+          "health": 280.0,
+          "kills": 50,
+          "hitsTaken": 9,
+          "rangedDamage": 15.999984741210938,
+          "carried": 4
+        },
+        {
+          "wave": 13,
+          "health": 271.3087158203125,
+          "kills": 50,
+          "hitsTaken": 21,
+          "rangedDamage": 25.5999755859375,
+          "carried": 2
+        },
+        {
+          "wave": 14,
+          "health": 280.0,
+          "kills": 25,
+          "hitsTaken": 18,
+          "rangedDamage": 47.999961853027344,
+          "carried": 0
+        }
+      ]
+    },
+    {
+      "variant": "ordinary-loot",
+      "policy": "sever",
+      "pool": "unlocked",
+      "seed": 1741,
+      "district": 2,
+      "result": "Complete",
+      "wave": 21,
+      "health": 272.1771240234375,
+      "maxHealth": 300.0,
+      "salvage": 9,
+      "itemChoices": 20,
+      "augmentChoices": 5,
+      "valid": true,
+      "loadout": "1: Gravity Well \u00b7 Legendary > 2: Drain Brand \u00b7 Rare > 3: Breaker \u00b7 Epic > 4: Basic 1 \u00b7 Windcutter Katana \u00b7 Uncommon > 5: Basic 2 \u00b7 Windcutter Katana \u00b7 Uncommon",
+      "healthPercent": 90.7257080078125,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 277.2106018066406,
+          "kills": 46,
+          "hitsTaken": 6,
+          "rangedDamage": 0.0,
+          "carried": 1
+        },
+        {
+          "wave": 9,
+          "health": 275.1415100097656,
+          "kills": 33,
+          "hitsTaken": 8,
+          "rangedDamage": 6.400001525878906,
+          "carried": 11
+        },
+        {
+          "wave": 10,
+          "health": 280.0,
+          "kills": 67,
+          "hitsTaken": 8,
+          "rangedDamage": 9.60000228881836,
+          "carried": 2
+        },
+        {
+          "wave": 11,
+          "health": 280.0,
+          "kills": 41,
+          "hitsTaken": 5,
+          "rangedDamage": 0.0,
+          "carried": 8
+        },
+        {
+          "wave": 12,
+          "health": 277.6217346191406,
+          "kills": 50,
+          "hitsTaken": 13,
+          "rangedDamage": 0.0,
+          "carried": 6
+        },
+        {
+          "wave": 13,
+          "health": 280.0,
+          "kills": 48,
+          "hitsTaken": 10,
+          "rangedDamage": 25.60000228881836,
+          "carried": 6
+        },
+        {
+          "wave": 14,
+          "health": 280.0,
+          "kills": 23,
+          "hitsTaken": 14,
+          "rangedDamage": 46.719970703125,
+          "carried": 0
+        }
+      ]
+    },
+    {
+      "variant": "ordinary-loot",
+      "policy": "sever",
+      "pool": "unlocked",
+      "seed": 4319,
+      "district": 1,
+      "result": "Complete",
+      "wave": 21,
+      "health": 310.95574951171875,
+      "maxHealth": 315.0,
+      "salvage": 11,
+      "itemChoices": 20,
+      "augmentChoices": 5,
+      "valid": true,
+      "loadout": "1: Drain Brand \u00b7 Rare > 2: Basic 1 \u00b7 Windcutter Katana \u00b7 Uncommon > 3: Basic 2 \u00b7 Windcutter Katana \u00b7 Uncommon > 4: Arc Bolt \u00b7 Rare > 5: Petal Flurry \u00b7 Rare",
+      "healthPercent": 98.71611095610119,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 304.1399841308594,
+          "kills": 35,
+          "hitsTaken": 21,
+          "rangedDamage": 9.60000228881836,
+          "carried": 6
+        },
+        {
+          "wave": 9,
+          "health": 309.51287841796875,
+          "kills": 40,
+          "hitsTaken": 24,
+          "rangedDamage": 12.800003051757812,
+          "carried": 10
+        },
+        {
+          "wave": 10,
+          "health": 308.79998779296875,
+          "kills": 49,
+          "hitsTaken": 14,
+          "rangedDamage": 0.0,
+          "carried": 5
+        },
+        {
+          "wave": 11,
+          "health": 312.0,
+          "kills": 35,
+          "hitsTaken": 14,
+          "rangedDamage": 3.200000762939453,
+          "carried": 16
+        },
+        {
+          "wave": 12,
+          "health": 291.3599548339844,
+          "kills": 54,
+          "hitsTaken": 29,
+          "rangedDamage": 3.220001220703125,
+          "carried": 10
+        },
+        {
+          "wave": 13,
+          "health": 284.7724609375,
+          "kills": 53,
+          "hitsTaken": 22,
+          "rangedDamage": 6.400001525878906,
+          "carried": 5
+        },
+        {
+          "wave": 14,
+          "health": 312.0,
+          "kills": 25,
+          "hitsTaken": 11,
+          "rangedDamage": 22.399993896484375,
+          "carried": 1
+        }
+      ]
+    },
+    {
+      "variant": "ordinary-loot",
+      "policy": "sever",
+      "pool": "unlocked",
+      "seed": 4319,
+      "district": 2,
+      "result": "Complete",
+      "wave": 21,
+      "health": 153.9101104736328,
+      "maxHealth": 300.0,
+      "salvage": 20,
+      "itemChoices": 20,
+      "augmentChoices": 5,
+      "valid": true,
+      "loadout": "1: Drain Brand \u00b7 Rare > 2: Basic 1 \u00b7 Siphon Blade \u00b7 Common > 3: Basic 2 \u00b7 Windcutter Katana \u00b7 Uncommon > 4: Arc Bolt \u00b7 Rare > 5: Petal Flurry \u00b7 Rare",
+      "healthPercent": 51.3033701578776,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 306.37994384765625,
+          "kills": 39,
+          "hitsTaken": 6,
+          "rangedDamage": 0.0,
+          "carried": 5
+        },
+        {
+          "wave": 9,
+          "health": 312.0,
+          "kills": 35,
+          "hitsTaken": 6,
+          "rangedDamage": 3.200000762939453,
+          "carried": 14
+        },
+        {
+          "wave": 10,
+          "health": 296.6772155761719,
+          "kills": 53,
+          "hitsTaken": 30,
+          "rangedDamage": 3.200000762939453,
+          "carried": 5
+        },
+        {
+          "wave": 11,
+          "health": 312.0,
+          "kills": 49,
+          "hitsTaken": 11,
+          "rangedDamage": 0.0,
+          "carried": 20
+        },
+        {
+          "wave": 12,
+          "health": 303.42724609375,
+          "kills": 64,
+          "hitsTaken": 21,
+          "rangedDamage": 0.0,
+          "carried": 2
+        },
+        {
+          "wave": 13,
+          "health": 312.0,
+          "kills": 40,
+          "hitsTaken": 8,
+          "rangedDamage": 12.800003051757812,
+          "carried": 11
+        },
+        {
+          "wave": 14,
+          "health": 307.5445251464844,
+          "kills": 26,
+          "hitsTaken": 12,
+          "rangedDamage": 16.0,
+          "carried": 1
+        }
+      ]
+    },
+    {
+      "variant": "ordinary-loot",
+      "policy": "siphon",
+      "pool": "unlocked",
+      "seed": 1741,
+      "district": 1,
+      "result": "Complete",
+      "wave": 21,
+      "health": 304.0,
+      "maxHealth": 304.0,
+      "salvage": 9,
+      "itemChoices": 20,
+      "augmentChoices": 5,
+      "valid": true,
+      "loadout": "1: Gravity Well \u00b7 Legendary > 2: Drain Brand \u00b7 Epic > 3: Breaker \u00b7 Epic > 4: Basic 1 \u00b7 Conductor Wraps \u00b7 Common > 5: Basic 2 \u00b7 Kinetic Fists \u00b7 Common",
+      "healthPercent": 100.0,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 277.8269958496094,
+          "kills": 47,
+          "hitsTaken": 12,
+          "rangedDamage": 16.000003814697266,
+          "carried": 1
+        },
+        {
+          "wave": 9,
+          "health": 300.0,
+          "kills": 33,
+          "hitsTaken": 3,
+          "rangedDamage": 6.400001525878906,
+          "carried": 11
+        },
+        {
+          "wave": 10,
+          "health": 300.0,
+          "kills": 51,
+          "hitsTaken": 7,
+          "rangedDamage": 0.0,
+          "carried": 4
+        },
+        {
+          "wave": 11,
+          "health": 297.15423583984375,
+          "kills": 37,
+          "hitsTaken": 8,
+          "rangedDamage": 9.599998474121094,
+          "carried": 13
+        },
+        {
+          "wave": 12,
+          "health": 300.0,
+          "kills": 57,
+          "hitsTaken": 7,
+          "rangedDamage": 0.0,
+          "carried": 4
+        },
+        {
+          "wave": 13,
+          "health": 300.0,
+          "kills": 42,
+          "hitsTaken": 9,
+          "rangedDamage": 3.1999969482421875,
+          "carried": 10
+        },
+        {
+          "wave": 14,
+          "health": 300.0,
+          "kills": 29,
+          "hitsTaken": 10,
+          "rangedDamage": 13.759986877441406,
+          "carried": 0
+        }
+      ]
+    },
+    {
+      "variant": "ordinary-loot",
+      "policy": "siphon",
+      "pool": "unlocked",
+      "seed": 1741,
+      "district": 2,
+      "result": "Complete",
+      "wave": 21,
+      "health": 295.664306640625,
+      "maxHealth": 300.0,
+      "salvage": 13,
+      "itemChoices": 20,
+      "augmentChoices": 5,
+      "valid": true,
+      "loadout": "1: Gravity Well \u00b7 Legendary > 2: Drain Brand \u00b7 Epic > 3: Breaker \u00b7 Epic > 4: Basic 1 \u00b7 Impact Hammer \u00b7 Rare > 5: Basic 2 \u00b7 Impact Hammer \u00b7 Rare",
+      "healthPercent": 98.55476888020833,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 280.0,
+          "kills": 50,
+          "hitsTaken": 0,
+          "rangedDamage": 0.0,
+          "carried": 1
+        },
+        {
+          "wave": 9,
+          "health": 300.0,
+          "kills": 32,
+          "hitsTaken": 5,
+          "rangedDamage": 0.0,
+          "carried": 12
+        },
+        {
+          "wave": 10,
+          "health": 300.0,
+          "kills": 68,
+          "hitsTaken": 18,
+          "rangedDamage": 13.760002136230469,
+          "carried": 3
+        },
+        {
+          "wave": 11,
+          "health": 300.0,
+          "kills": 42,
+          "hitsTaken": 9,
+          "rangedDamage": 0.0,
+          "carried": 8
+        },
+        {
+          "wave": 12,
+          "health": 300.0,
+          "kills": 51,
+          "hitsTaken": 10,
+          "rangedDamage": 0.0,
+          "carried": 5
+        },
+        {
+          "wave": 13,
+          "health": 300.0,
+          "kills": 37,
+          "hitsTaken": 8,
+          "rangedDamage": 6.400001525878906,
+          "carried": 16
+        },
+        {
+          "wave": 14,
+          "health": 300.0,
+          "kills": 31,
+          "hitsTaken": 7,
+          "rangedDamage": 12.800003051757812,
+          "carried": 0
+        }
+      ]
+    },
+    {
+      "variant": "ordinary-loot",
+      "policy": "siphon",
+      "pool": "unlocked",
+      "seed": 4319,
+      "district": 1,
+      "result": "Complete",
+      "wave": 21,
+      "health": 312.9264221191406,
+      "maxHealth": 315.0,
+      "salvage": 4,
+      "itemChoices": 20,
+      "augmentChoices": 5,
+      "valid": true,
+      "loadout": "1: Drain Brand \u00b7 Epic > 2: Breaker \u00b7 Rare > 3: Basic 1 \u00b7 Pulse Pistol \u00b7 Rare > 4: Basic 2 \u00b7 Dead Letter Pistol \u00b7 Rare > 5: Arc Bolt \u00b7 Rare",
+      "healthPercent": 99.34172130766369,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 265.6307373046875,
+          "kills": 36,
+          "hitsTaken": 12,
+          "rangedDamage": 32.00000762939453,
+          "carried": 5
+        },
+        {
+          "wave": 9,
+          "health": 266.0113830566406,
+          "kills": 40,
+          "hitsTaken": 6,
+          "rangedDamage": 9.60000228881836,
+          "carried": 9
+        },
+        {
+          "wave": 10,
+          "health": 280.0,
+          "kills": 53,
+          "hitsTaken": 2,
+          "rangedDamage": 0.0,
+          "carried": 0
+        },
+        {
+          "wave": 11,
+          "health": 270.92193603515625,
+          "kills": 34,
+          "hitsTaken": 7,
+          "rangedDamage": 6.400001525878906,
+          "carried": 12
+        },
+        {
+          "wave": 12,
+          "health": 299.4800109863281,
+          "kills": 53,
+          "hitsTaken": 12,
+          "rangedDamage": 0.0,
+          "carried": 7
+        },
+        {
+          "wave": 13,
+          "health": 300.0,
+          "kills": 50,
+          "hitsTaken": 10,
+          "rangedDamage": 6.399993896484375,
+          "carried": 5
+        },
+        {
+          "wave": 14,
+          "health": 300.0,
+          "kills": 30,
+          "hitsTaken": 5,
+          "rangedDamage": 9.599990844726562,
+          "carried": 0
+        }
+      ]
+    },
+    {
+      "variant": "ordinary-loot",
+      "policy": "siphon",
+      "pool": "unlocked",
+      "seed": 4319,
+      "district": 2,
+      "result": "Complete",
+      "wave": 21,
+      "health": 284.2437744140625,
+      "maxHealth": 300.0,
+      "salvage": 20,
+      "itemChoices": 20,
+      "augmentChoices": 5,
+      "valid": true,
+      "loadout": "1: Drain Brand \u00b7 Epic > 2: Breaker \u00b7 Rare > 3: Basic 1 \u00b7 Pulse Pistol \u00b7 Rare > 4: Basic 2 \u00b7 Dead Letter Pistol \u00b7 Rare > 5: Arc Bolt \u00b7 Epic",
+      "healthPercent": 94.7479248046875,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 280.0,
+          "kills": 45,
+          "hitsTaken": 0,
+          "rangedDamage": 0.0,
+          "carried": 0
+        },
+        {
+          "wave": 9,
+          "health": 280.0,
+          "kills": 30,
+          "hitsTaken": 0,
+          "rangedDamage": 0.0,
+          "carried": 14
+        },
+        {
+          "wave": 10,
+          "health": 270.19091796875,
+          "kills": 56,
+          "hitsTaken": 15,
+          "rangedDamage": 12.80000114440918,
+          "carried": 2
+        },
+        {
+          "wave": 11,
+          "health": 280.0,
+          "kills": 49,
+          "hitsTaken": 1,
+          "rangedDamage": 0.0,
+          "carried": 16
+        },
+        {
+          "wave": 12,
+          "health": 300.0,
+          "kills": 62,
+          "hitsTaken": 4,
+          "rangedDamage": 0.0,
+          "carried": 1
+        },
+        {
+          "wave": 13,
+          "health": 300.0,
+          "kills": 36,
+          "hitsTaken": 4,
+          "rangedDamage": 12.800003051757812,
+          "carried": 13
+        },
+        {
+          "wave": 14,
+          "health": 300.0,
+          "kills": 29,
+          "hitsTaken": 5,
+          "rangedDamage": 12.800003051757812,
+          "carried": 0
+        }
+      ]
+    }
+  ],
+  "riskContinuations": [
+    {
+      "variant": "tap-failure-8",
+      "policy": "gun",
+      "pool": "unlocked",
+      "seed": 4319,
+      "district": 2,
+      "result": "Drafting",
+      "wave": 14,
+      "health": 300.0,
+      "maxHealth": 300.0,
+      "salvage": 4,
+      "itemChoices": 14,
+      "augmentChoices": 3,
+      "valid": true,
+      "loadout": "1: Drain Brand \u00b7 Epic > 2: Breaker \u00b7 Uncommon > 3: Basic 1 \u00b7 Pulse Pistol \u00b7 Rare > 4: Basic 2 \u00b7 Dead Letter Pistol \u00b7 Rare > 5: Arc Bolt \u00b7 Rare",
+      "healthPercent": 100.0,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 280.0,
+          "kills": 43,
+          "hitsTaken": 1,
+          "rangedDamage": 0.0,
+          "carried": 2
+        },
+        {
+          "wave": 9,
+          "health": 277.2409973144531,
+          "kills": 32,
+          "hitsTaken": 1,
+          "rangedDamage": 3.200000286102295,
+          "carried": 14
+        },
+        {
+          "wave": 10,
+          "health": 269.03997802734375,
+          "kills": 56,
+          "hitsTaken": 10,
+          "rangedDamage": 6.399999618530273,
+          "carried": 2
+        },
+        {
+          "wave": 11,
+          "health": 280.0,
+          "kills": 52,
+          "hitsTaken": 1,
+          "rangedDamage": 0.0,
+          "carried": 13
+        },
+        {
+          "wave": 12,
+          "health": 300.0,
+          "kills": 58,
+          "hitsTaken": 5,
+          "rangedDamage": 0.0,
+          "carried": 1
+        },
+        {
+          "wave": 13,
+          "health": 300.0,
+          "kills": 37,
+          "hitsTaken": 3,
+          "rangedDamage": 6.400001525878906,
+          "carried": 12
+        },
+        {
+          "wave": 14,
+          "health": 300.0,
+          "kills": 28,
+          "hitsTaken": 6,
+          "rangedDamage": 15.360000610351562,
+          "carried": 0
+        }
+      ]
+    },
+    {
+      "variant": "tap-failure-16",
+      "policy": "gun",
+      "pool": "unlocked",
+      "seed": 4319,
+      "district": 2,
+      "result": "Drafting",
+      "wave": 14,
+      "health": 300.0,
+      "maxHealth": 300.0,
+      "salvage": 4,
+      "itemChoices": 14,
+      "augmentChoices": 3,
+      "valid": true,
+      "loadout": "1: Drain Brand \u00b7 Epic > 2: Breaker \u00b7 Uncommon > 3: Basic 1 \u00b7 Pulse Pistol \u00b7 Rare > 4: Basic 2 \u00b7 Dead Letter Pistol \u00b7 Rare > 5: Arc Bolt \u00b7 Rare",
+      "healthPercent": 100.0,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 280.0,
+          "kills": 43,
+          "hitsTaken": 1,
+          "rangedDamage": 0.0,
+          "carried": 2
+        },
+        {
+          "wave": 9,
+          "health": 277.2409973144531,
+          "kills": 32,
+          "hitsTaken": 1,
+          "rangedDamage": 3.200000286102295,
+          "carried": 14
+        },
+        {
+          "wave": 10,
+          "health": 269.03997802734375,
+          "kills": 56,
+          "hitsTaken": 10,
+          "rangedDamage": 6.399999618530273,
+          "carried": 2
+        },
+        {
+          "wave": 11,
+          "health": 280.0,
+          "kills": 52,
+          "hitsTaken": 1,
+          "rangedDamage": 0.0,
+          "carried": 13
+        },
+        {
+          "wave": 12,
+          "health": 300.0,
+          "kills": 58,
+          "hitsTaken": 4,
+          "rangedDamage": 0.0,
+          "carried": 1
+        },
+        {
+          "wave": 13,
+          "health": 300.0,
+          "kills": 37,
+          "hitsTaken": 3,
+          "rangedDamage": 6.400001525878906,
+          "carried": 12
+        },
+        {
+          "wave": 14,
+          "health": 300.0,
+          "kills": 28,
+          "hitsTaken": 6,
+          "rangedDamage": 15.360000610351562,
+          "carried": 0
+        }
+      ]
+    },
+    {
+      "variant": "tap-failure-8",
+      "policy": "pinball",
+      "pool": "unlocked",
+      "seed": 1741,
+      "district": 2,
+      "result": "Drafting",
+      "wave": 14,
+      "health": 280.0,
+      "maxHealth": 280.0,
+      "salvage": 13,
+      "itemChoices": 14,
+      "augmentChoices": 3,
+      "valid": true,
+      "loadout": "1: Gravity Well \u00b7 Legendary > 2: Drain Brand \u00b7 Legendary > 3: Breaker \u00b7 Epic > 4: Basic 1 \u00b7 Impact Hammer \u00b7 Legendary > 5: Basic 2 \u00b7 Impact Hammer \u00b7 Legendary",
+      "healthPercent": 100.0,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 280.0,
+          "kills": 44,
+          "hitsTaken": 3,
+          "rangedDamage": 0.0,
+          "carried": 1
+        },
+        {
+          "wave": 9,
+          "health": 279.01019287109375,
+          "kills": 36,
+          "hitsTaken": 11,
+          "rangedDamage": 28.800006866455078,
+          "carried": 9
+        },
+        {
+          "wave": 10,
+          "health": 280.0,
+          "kills": 65,
+          "hitsTaken": 6,
+          "rangedDamage": 6.400001525878906,
+          "carried": 2
+        },
+        {
+          "wave": 11,
+          "health": 280.0,
+          "kills": 46,
+          "hitsTaken": 3,
+          "rangedDamage": 0.0,
+          "carried": 3
+        },
+        {
+          "wave": 12,
+          "health": 280.0,
+          "kills": 47,
+          "hitsTaken": 3,
+          "rangedDamage": 0.0,
+          "carried": 4
+        },
+        {
+          "wave": 13,
+          "health": 280.0,
+          "kills": 52,
+          "hitsTaken": 8,
+          "rangedDamage": 22.399978637695312,
+          "carried": 0
+        },
+        {
+          "wave": 14,
+          "health": 280.0,
+          "kills": 19,
+          "hitsTaken": 1,
+          "rangedDamage": 3.1999969482421875,
+          "carried": 0
+        }
+      ]
+    },
+    {
+      "variant": "tap-failure-16",
+      "policy": "pinball",
+      "pool": "unlocked",
+      "seed": 1741,
+      "district": 2,
+      "result": "Drafting",
+      "wave": 14,
+      "health": 280.0,
+      "maxHealth": 280.0,
+      "salvage": 13,
+      "itemChoices": 14,
+      "augmentChoices": 3,
+      "valid": true,
+      "loadout": "1: Gravity Well \u00b7 Legendary > 2: Drain Brand \u00b7 Legendary > 3: Breaker \u00b7 Epic > 4: Basic 1 \u00b7 Impact Hammer \u00b7 Legendary > 5: Basic 2 \u00b7 Impact Hammer \u00b7 Legendary",
+      "healthPercent": 100.0,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 280.0,
+          "kills": 44,
+          "hitsTaken": 3,
+          "rangedDamage": 0.0,
+          "carried": 1
+        },
+        {
+          "wave": 9,
+          "health": 279.01019287109375,
+          "kills": 36,
+          "hitsTaken": 11,
+          "rangedDamage": 28.800006866455078,
+          "carried": 9
+        },
+        {
+          "wave": 10,
+          "health": 280.0,
+          "kills": 65,
+          "hitsTaken": 6,
+          "rangedDamage": 6.400001525878906,
+          "carried": 2
+        },
+        {
+          "wave": 11,
+          "health": 280.0,
+          "kills": 46,
+          "hitsTaken": 3,
+          "rangedDamage": 0.0,
+          "carried": 3
+        },
+        {
+          "wave": 12,
+          "health": 280.0,
+          "kills": 48,
+          "hitsTaken": 2,
+          "rangedDamage": 0.0,
+          "carried": 3
+        },
+        {
+          "wave": 13,
+          "health": 280.0,
+          "kills": 50,
+          "hitsTaken": 10,
+          "rangedDamage": 25.5999755859375,
+          "carried": 1
+        },
+        {
+          "wave": 14,
+          "health": 280.0,
+          "kills": 20,
+          "hitsTaken": 4,
+          "rangedDamage": 9.599990844726562,
+          "carried": 0
+        }
+      ]
+    },
+    {
+      "variant": "tap-failure-8",
+      "policy": "pinball",
+      "pool": "unlocked",
+      "seed": 4319,
+      "district": 2,
+      "result": "Drafting",
+      "wave": 14,
+      "health": 320.0,
+      "maxHealth": 320.0,
+      "salvage": 16,
+      "itemChoices": 14,
+      "augmentChoices": 3,
+      "valid": true,
+      "loadout": "1: Breaker \u00b7 Uncommon > 2: Breaker \u00b7 Uncommon > 3: Basic 1 \u00b7 Pile Knuckles \u00b7 Rare > 4: Basic 2 \u00b7 Kinetic Fists \u00b7 Uncommon > 5: Arc Bolt \u00b7 Rare",
+      "healthPercent": 100.0,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 280.0,
+          "kills": 44,
+          "hitsTaken": 2,
+          "rangedDamage": 0.0,
+          "carried": 2
+        },
+        {
+          "wave": 9,
+          "health": 280.0,
+          "kills": 32,
+          "hitsTaken": 0,
+          "rangedDamage": 0.0,
+          "carried": 14
+        },
+        {
+          "wave": 10,
+          "health": 280.0,
+          "kills": 56,
+          "hitsTaken": 6,
+          "rangedDamage": 6.400001525878906,
+          "carried": 3
+        },
+        {
+          "wave": 11,
+          "health": 280.0,
+          "kills": 47,
+          "hitsTaken": 7,
+          "rangedDamage": 0.0,
+          "carried": 20
+        },
+        {
+          "wave": 12,
+          "health": 280.0,
+          "kills": 64,
+          "hitsTaken": 5,
+          "rangedDamage": 0.0,
+          "carried": 4
+        },
+        {
+          "wave": 13,
+          "health": 280.0,
+          "kills": 39,
+          "hitsTaken": 7,
+          "rangedDamage": 22.400005340576172,
+          "carried": 13
+        },
+        {
+          "wave": 14,
+          "health": 311.7568054199219,
+          "kills": 24,
+          "hitsTaken": 6,
+          "rangedDamage": 8.243202209472656,
+          "carried": 6
+        }
+      ]
+    },
+    {
+      "variant": "tap-failure-16",
+      "policy": "pinball",
+      "pool": "unlocked",
+      "seed": 4319,
+      "district": 2,
+      "result": "Drafting",
+      "wave": 14,
+      "health": 320.0,
+      "maxHealth": 320.0,
+      "salvage": 16,
+      "itemChoices": 14,
+      "augmentChoices": 3,
+      "valid": true,
+      "loadout": "1: Breaker \u00b7 Uncommon > 2: Breaker \u00b7 Uncommon > 3: Basic 1 \u00b7 Pile Knuckles \u00b7 Rare > 4: Basic 2 \u00b7 Kinetic Fists \u00b7 Uncommon > 5: Arc Bolt \u00b7 Rare",
+      "healthPercent": 100.0,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 280.0,
+          "kills": 44,
+          "hitsTaken": 2,
+          "rangedDamage": 0.0,
+          "carried": 2
+        },
+        {
+          "wave": 9,
+          "health": 280.0,
+          "kills": 32,
+          "hitsTaken": 0,
+          "rangedDamage": 0.0,
+          "carried": 14
+        },
+        {
+          "wave": 10,
+          "health": 280.0,
+          "kills": 56,
+          "hitsTaken": 6,
+          "rangedDamage": 6.400001525878906,
+          "carried": 3
+        },
+        {
+          "wave": 11,
+          "health": 280.0,
+          "kills": 47,
+          "hitsTaken": 7,
+          "rangedDamage": 0.0,
+          "carried": 20
+        },
+        {
+          "wave": 12,
+          "health": 280.0,
+          "kills": 64,
+          "hitsTaken": 5,
+          "rangedDamage": 0.0,
+          "carried": 4
+        },
+        {
+          "wave": 13,
+          "health": 280.0,
+          "kills": 39,
+          "hitsTaken": 8,
+          "rangedDamage": 25.600006103515625,
+          "carried": 13
+        },
+        {
+          "wave": 14,
+          "health": 317.0559997558594,
+          "kills": 24,
+          "hitsTaken": 6,
+          "rangedDamage": 2.944000244140625,
+          "carried": 6
+        }
+      ]
+    },
+    {
+      "variant": "tap-failure-8",
+      "policy": "sever",
+      "pool": "unlocked",
+      "seed": 4319,
+      "district": 2,
+      "result": "Drafting",
+      "wave": 14,
+      "health": 312.0,
+      "maxHealth": 312.0,
+      "salvage": 16,
+      "itemChoices": 14,
+      "augmentChoices": 3,
+      "valid": true,
+      "loadout": "1: Drain Brand \u00b7 Rare > 2: Basic 1 \u00b7 Bastion Maul \u00b7 Epic > 3: Basic 2 \u00b7 Bastion Maul \u00b7 Epic > 4: Arc Bolt \u00b7 Rare > 5: Petal Flurry \u00b7 Uncommon",
+      "healthPercent": 100.0,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 306.37994384765625,
+          "kills": 39,
+          "hitsTaken": 6,
+          "rangedDamage": 0.0,
+          "carried": 5
+        },
+        {
+          "wave": 9,
+          "health": 312.0,
+          "kills": 35,
+          "hitsTaken": 6,
+          "rangedDamage": 3.200000762939453,
+          "carried": 14
+        },
+        {
+          "wave": 10,
+          "health": 296.6772155761719,
+          "kills": 53,
+          "hitsTaken": 30,
+          "rangedDamage": 3.200000762939453,
+          "carried": 5
+        },
+        {
+          "wave": 11,
+          "health": 312.0,
+          "kills": 49,
+          "hitsTaken": 11,
+          "rangedDamage": 0.0,
+          "carried": 20
+        },
+        {
+          "wave": 12,
+          "health": 277.58441162109375,
+          "kills": 62,
+          "hitsTaken": 21,
+          "rangedDamage": 0.0,
+          "carried": 4
+        },
+        {
+          "wave": 13,
+          "health": 302.1120910644531,
+          "kills": 46,
+          "hitsTaken": 14,
+          "rangedDamage": 16.000003814697266,
+          "carried": 7
+        },
+        {
+          "wave": 14,
+          "health": 312.0,
+          "kills": 26,
+          "hitsTaken": 7,
+          "rangedDamage": 9.60000228881836,
+          "carried": 0
+        }
+      ]
+    },
+    {
+      "variant": "tap-failure-16",
+      "policy": "sever",
+      "pool": "unlocked",
+      "seed": 4319,
+      "district": 2,
+      "result": "Drafting",
+      "wave": 14,
+      "health": 312.0,
+      "maxHealth": 312.0,
+      "salvage": 16,
+      "itemChoices": 14,
+      "augmentChoices": 3,
+      "valid": true,
+      "loadout": "1: Drain Brand \u00b7 Rare > 2: Basic 1 \u00b7 Bastion Maul \u00b7 Epic > 3: Basic 2 \u00b7 Bastion Maul \u00b7 Epic > 4: Arc Bolt \u00b7 Rare > 5: Petal Flurry \u00b7 Uncommon",
+      "healthPercent": 100.0,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 306.37994384765625,
+          "kills": 39,
+          "hitsTaken": 6,
+          "rangedDamage": 0.0,
+          "carried": 5
+        },
+        {
+          "wave": 9,
+          "health": 312.0,
+          "kills": 35,
+          "hitsTaken": 6,
+          "rangedDamage": 3.200000762939453,
+          "carried": 14
+        },
+        {
+          "wave": 10,
+          "health": 296.6772155761719,
+          "kills": 53,
+          "hitsTaken": 30,
+          "rangedDamage": 3.200000762939453,
+          "carried": 5
+        },
+        {
+          "wave": 11,
+          "health": 312.0,
+          "kills": 49,
+          "hitsTaken": 11,
+          "rangedDamage": 0.0,
+          "carried": 20
+        },
+        {
+          "wave": 12,
+          "health": 253.53880310058594,
+          "kills": 62,
+          "hitsTaken": 20,
+          "rangedDamage": 0.0,
+          "carried": 4
+        },
+        {
+          "wave": 13,
+          "health": 281.6542663574219,
+          "kills": 44,
+          "hitsTaken": 9,
+          "rangedDamage": 6.400001525878906,
+          "carried": 9
+        },
+        {
+          "wave": 14,
+          "health": 312.0,
+          "kills": 24,
+          "hitsTaken": 9,
+          "rangedDamage": 9.60000228881836,
+          "carried": 1
+        }
+      ]
+    },
+    {
+      "variant": "tap-failure-8",
+      "policy": "siphon",
+      "pool": "unlocked",
+      "seed": 1741,
+      "district": 2,
+      "result": "Drafting",
+      "wave": 14,
+      "health": 300.0,
+      "maxHealth": 300.0,
+      "salvage": 5,
+      "itemChoices": 14,
+      "augmentChoices": 3,
+      "valid": true,
+      "loadout": "1: Gravity Well \u00b7 Legendary > 2: Drain Brand \u00b7 Epic > 3: Breaker \u00b7 Epic > 4: Basic 1 \u00b7 Kinetic Fists \u00b7 Common > 5: Basic 2 \u00b7 Kinetic Fists \u00b7 Common",
+      "healthPercent": 100.0,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 280.0,
+          "kills": 50,
+          "hitsTaken": 0,
+          "rangedDamage": 0.0,
+          "carried": 1
+        },
+        {
+          "wave": 9,
+          "health": 300.0,
+          "kills": 32,
+          "hitsTaken": 5,
+          "rangedDamage": 0.0,
+          "carried": 12
+        },
+        {
+          "wave": 10,
+          "health": 300.0,
+          "kills": 68,
+          "hitsTaken": 18,
+          "rangedDamage": 13.760002136230469,
+          "carried": 3
+        },
+        {
+          "wave": 11,
+          "health": 300.0,
+          "kills": 42,
+          "hitsTaken": 9,
+          "rangedDamage": 0.0,
+          "carried": 8
+        },
+        {
+          "wave": 12,
+          "health": 300.0,
+          "kills": 51,
+          "hitsTaken": 12,
+          "rangedDamage": 0.0,
+          "carried": 5
+        },
+        {
+          "wave": 13,
+          "health": 300.0,
+          "kills": 37,
+          "hitsTaken": 9,
+          "rangedDamage": 6.400001525878906,
+          "carried": 16
+        },
+        {
+          "wave": 14,
+          "health": 300.0,
+          "kills": 28,
+          "hitsTaken": 11,
+          "rangedDamage": 25.599998474121094,
+          "carried": 1
+        }
+      ]
+    },
+    {
+      "variant": "tap-failure-16",
+      "policy": "siphon",
+      "pool": "unlocked",
+      "seed": 1741,
+      "district": 2,
+      "result": "Drafting",
+      "wave": 14,
+      "health": 300.0,
+      "maxHealth": 300.0,
+      "salvage": 5,
+      "itemChoices": 14,
+      "augmentChoices": 3,
+      "valid": true,
+      "loadout": "1: Gravity Well \u00b7 Legendary > 2: Drain Brand \u00b7 Epic > 3: Breaker \u00b7 Epic > 4: Basic 1 \u00b7 Kinetic Fists \u00b7 Common > 5: Basic 2 \u00b7 Kinetic Fists \u00b7 Common",
+      "healthPercent": 100.0,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 280.0,
+          "kills": 50,
+          "hitsTaken": 0,
+          "rangedDamage": 0.0,
+          "carried": 1
+        },
+        {
+          "wave": 9,
+          "health": 300.0,
+          "kills": 32,
+          "hitsTaken": 5,
+          "rangedDamage": 0.0,
+          "carried": 12
+        },
+        {
+          "wave": 10,
+          "health": 300.0,
+          "kills": 68,
+          "hitsTaken": 18,
+          "rangedDamage": 13.760002136230469,
+          "carried": 3
+        },
+        {
+          "wave": 11,
+          "health": 300.0,
+          "kills": 42,
+          "hitsTaken": 9,
+          "rangedDamage": 0.0,
+          "carried": 8
+        },
+        {
+          "wave": 12,
+          "health": 300.0,
+          "kills": 51,
+          "hitsTaken": 11,
+          "rangedDamage": 0.0,
+          "carried": 5
+        },
+        {
+          "wave": 13,
+          "health": 300.0,
+          "kills": 37,
+          "hitsTaken": 9,
+          "rangedDamage": 6.400001525878906,
+          "carried": 16
+        },
+        {
+          "wave": 14,
+          "health": 300.0,
+          "kills": 28,
+          "hitsTaken": 10,
+          "rangedDamage": 19.20000457763672,
+          "carried": 1
+        }
+      ]
+    },
+    {
+      "variant": "tap-failure-8",
+      "policy": "siphon",
+      "pool": "unlocked",
+      "seed": 4319,
+      "district": 2,
+      "result": "Drafting",
+      "wave": 14,
+      "health": 300.0,
+      "maxHealth": 300.0,
+      "salvage": 8,
+      "itemChoices": 14,
+      "augmentChoices": 3,
+      "valid": true,
+      "loadout": "1: Drain Brand \u00b7 Epic > 2: Basic 1 \u00b7 Pulse Pistol \u00b7 Rare > 3: Basic 2 \u00b7 Dead Letter Pistol \u00b7 Rare > 4: Arc Bolt \u00b7 Rare > 5: Arc Bolt \u00b7 Rare",
+      "healthPercent": 100.0,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 280.0,
+          "kills": 45,
+          "hitsTaken": 0,
+          "rangedDamage": 0.0,
+          "carried": 0
+        },
+        {
+          "wave": 9,
+          "health": 280.0,
+          "kills": 30,
+          "hitsTaken": 0,
+          "rangedDamage": 0.0,
+          "carried": 14
+        },
+        {
+          "wave": 10,
+          "health": 270.19091796875,
+          "kills": 56,
+          "hitsTaken": 15,
+          "rangedDamage": 12.80000114440918,
+          "carried": 2
+        },
+        {
+          "wave": 11,
+          "health": 280.0,
+          "kills": 49,
+          "hitsTaken": 1,
+          "rangedDamage": 0.0,
+          "carried": 16
+        },
+        {
+          "wave": 12,
+          "health": 300.0,
+          "kills": 60,
+          "hitsTaken": 4,
+          "rangedDamage": 0.0,
+          "carried": 3
+        },
+        {
+          "wave": 13,
+          "health": 300.0,
+          "kills": 38,
+          "hitsTaken": 4,
+          "rangedDamage": 12.800003051757812,
+          "carried": 13
+        },
+        {
+          "wave": 14,
+          "health": 300.0,
+          "kills": 32,
+          "hitsTaken": 7,
+          "rangedDamage": 3.200000762939453,
+          "carried": 0
+        }
+      ]
+    },
+    {
+      "variant": "tap-failure-16",
+      "policy": "siphon",
+      "pool": "unlocked",
+      "seed": 4319,
+      "district": 2,
+      "result": "Drafting",
+      "wave": 14,
+      "health": 300.0,
+      "maxHealth": 300.0,
+      "salvage": 8,
+      "itemChoices": 14,
+      "augmentChoices": 3,
+      "valid": true,
+      "loadout": "1: Drain Brand \u00b7 Epic > 2: Basic 1 \u00b7 Pulse Pistol \u00b7 Rare > 3: Basic 2 \u00b7 Dead Letter Pistol \u00b7 Rare > 4: Arc Bolt \u00b7 Rare > 5: Arc Bolt \u00b7 Rare",
+      "healthPercent": 100.0,
+      "middleFights": [
+        {
+          "wave": 8,
+          "health": 280.0,
+          "kills": 45,
+          "hitsTaken": 0,
+          "rangedDamage": 0.0,
+          "carried": 0
+        },
+        {
+          "wave": 9,
+          "health": 280.0,
+          "kills": 30,
+          "hitsTaken": 0,
+          "rangedDamage": 0.0,
+          "carried": 14
+        },
+        {
+          "wave": 10,
+          "health": 270.19091796875,
+          "kills": 56,
+          "hitsTaken": 15,
+          "rangedDamage": 12.80000114440918,
+          "carried": 2
+        },
+        {
+          "wave": 11,
+          "health": 280.0,
+          "kills": 49,
+          "hitsTaken": 1,
+          "rangedDamage": 0.0,
+          "carried": 16
+        },
+        {
+          "wave": 12,
+          "health": 300.0,
+          "kills": 62,
+          "hitsTaken": 6,
+          "rangedDamage": 0.0,
+          "carried": 1
+        },
+        {
+          "wave": 13,
+          "health": 300.0,
+          "kills": 36,
+          "hitsTaken": 4,
+          "rangedDamage": 12.800003051757812,
+          "carried": 13
+        },
+        {
+          "wave": 14,
+          "health": 300.0,
+          "kills": 32,
+          "hitsTaken": 8,
+          "rangedDamage": 3.200000762939453,
+          "carried": 0
+        }
+      ]
+    }
+  ],
+  "riskBudgets": [
+    {
+      "policy": "gun",
+      "offer": "BreachSalvo",
+      "seed": 4319,
+      "rank": 1,
+      "salvage": 10,
+      "harm": 23,
+      "samples": 1000,
+      "successes": 750,
+      "blocked": 0,
+      "health": 280.0,
+      "maxHealth": 280.0,
+      "risk": 0.07999999821186066,
+      "healthLost": 5750.0,
+      "copyCost": 26,
+      "discoveryCost": 12
+    },
+    {
+      "policy": "gun",
+      "offer": "BreachSalvo",
+      "seed": 4319,
+      "rank": 1,
+      "salvage": 10,
+      "harm": 45,
+      "samples": 1000,
+      "successes": 750,
+      "blocked": 0,
+      "health": 280.0,
+      "maxHealth": 280.0,
+      "risk": 0.1599999964237213,
+      "healthLost": 11250.0,
+      "copyCost": 26,
+      "discoveryCost": 12
+    },
+    {
+      "policy": "pinball",
+      "offer": "Counterguard",
+      "seed": 1741,
+      "rank": 2,
+      "salvage": 13,
+      "harm": 23,
+      "samples": 1000,
+      "successes": 750,
+      "blocked": 0,
+      "health": 280.0,
+      "maxHealth": 280.0,
+      "risk": 0.07999999821186066,
+      "healthLost": 5750.0,
+      "copyCost": 36,
+      "discoveryCost": 12
+    },
+    {
+      "policy": "pinball",
+      "offer": "Counterguard",
+      "seed": 1741,
+      "rank": 2,
+      "salvage": 13,
+      "harm": 45,
+      "samples": 1000,
+      "successes": 750,
+      "blocked": 0,
+      "health": 280.0,
+      "maxHealth": 280.0,
+      "risk": 0.1599999964237213,
+      "healthLost": 11250.0,
+      "copyCost": 36,
+      "discoveryCost": 12
+    },
+    {
+      "policy": "pinball",
+      "offer": "BreachSalvo",
+      "seed": 4319,
+      "rank": 1,
+      "salvage": 22,
+      "harm": 23,
+      "samples": 1000,
+      "successes": 750,
+      "blocked": 0,
+      "health": 280.0,
+      "maxHealth": 280.0,
+      "risk": 0.07999999821186066,
+      "healthLost": 5750.0,
+      "copyCost": 26,
+      "discoveryCost": 12
+    },
+    {
+      "policy": "pinball",
+      "offer": "BreachSalvo",
+      "seed": 4319,
+      "rank": 1,
+      "salvage": 22,
+      "harm": 45,
+      "samples": 1000,
+      "successes": 750,
+      "blocked": 0,
+      "health": 280.0,
+      "maxHealth": 280.0,
+      "risk": 0.1599999964237213,
+      "healthLost": 11250.0,
+      "copyCost": 26,
+      "discoveryCost": 12
+    },
+    {
+      "policy": "sever",
+      "offer": "BreachSalvo",
+      "seed": 4319,
+      "rank": 1,
+      "salvage": 16,
+      "harm": 25,
+      "samples": 1000,
+      "successes": 750,
+      "blocked": 0,
+      "health": 312.0,
+      "maxHealth": 312.0,
+      "risk": 0.07999999821186066,
+      "healthLost": 6250.0,
+      "copyCost": 26,
+      "discoveryCost": 12
+    },
+    {
+      "policy": "sever",
+      "offer": "BreachSalvo",
+      "seed": 4319,
+      "rank": 1,
+      "salvage": 16,
+      "harm": 50,
+      "samples": 1000,
+      "successes": 750,
+      "blocked": 0,
+      "health": 312.0,
+      "maxHealth": 312.0,
+      "risk": 0.1599999964237213,
+      "healthLost": 12500.0,
+      "copyCost": 26,
+      "discoveryCost": 12
+    },
+    {
+      "policy": "siphon",
+      "offer": "Counterguard",
+      "seed": 1741,
+      "rank": 2,
+      "salvage": 19,
+      "harm": 24,
+      "samples": 1000,
+      "successes": 750,
+      "blocked": 0,
+      "health": 300.0,
+      "maxHealth": 300.0,
+      "risk": 0.07999999821186066,
+      "healthLost": 6000.0,
+      "copyCost": 36,
+      "discoveryCost": 12
+    },
+    {
+      "policy": "siphon",
+      "offer": "Counterguard",
+      "seed": 1741,
+      "rank": 2,
+      "salvage": 19,
+      "harm": 48,
+      "samples": 1000,
+      "successes": 750,
+      "blocked": 0,
+      "health": 300.0,
+      "maxHealth": 300.0,
+      "risk": 0.1599999964237213,
+      "healthLost": 12000.0,
+      "copyCost": 36,
+      "discoveryCost": 12
+    },
+    {
+      "policy": "siphon",
+      "offer": "BreachSalvo",
+      "seed": 4319,
+      "rank": 1,
+      "salvage": 22,
+      "harm": 23,
+      "samples": 1000,
+      "successes": 750,
+      "blocked": 0,
+      "health": 280.0,
+      "maxHealth": 280.0,
+      "risk": 0.07999999821186066,
+      "healthLost": 5750.0,
+      "copyCost": 26,
+      "discoveryCost": 12
+    },
+    {
+      "policy": "siphon",
+      "offer": "BreachSalvo",
+      "seed": 4319,
+      "rank": 1,
+      "salvage": 22,
+      "harm": 45,
+      "samples": 1000,
+      "successes": 750,
+      "blocked": 0,
+      "health": 280.0,
+      "maxHealth": 280.0,
+      "risk": 0.1599999964237213,
+      "healthLost": 11250.0,
+      "copyCost": 26,
+      "discoveryCost": 12
+    }
+  ],
+  "fixedEncounters": [
+    {
+      "encounter": "EliteShift / rank 1",
+      "build": "DEADEYE",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 46.39322830458819,
+      "meanSeconds": 58.14928436279297
+    },
+    {
+      "encounter": "EliteShift / rank 1",
+      "build": "HUMAN PINBALL",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 94.38350677490234,
+      "meanSeconds": 53.016029357910156
+    },
+    {
+      "encounter": "EliteShift / rank 1",
+      "build": "SAMURAI",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 98.94400024414062,
+      "meanSeconds": 53.016029357910156
+    },
+    {
+      "encounter": "EliteShift / rank 1",
+      "build": "SIPHON",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 95.90852355957031,
+      "meanSeconds": 53.016029357910156
+    },
+    {
+      "encounter": "EliteShift / rank 3",
+      "build": "DEADEYE",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 68.70412274825671,
+      "meanSeconds": 53.016029357910156
+    },
+    {
+      "encounter": "EliteShift / rank 3",
+      "build": "HUMAN PINBALL",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 99.58588095272289,
+      "meanSeconds": 53.016029357910156
+    },
+    {
+      "encounter": "EliteShift / rank 3",
+      "build": "SAMURAI",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 99.78580597908265,
+      "meanSeconds": 53.016029357910156
+    },
+    {
+      "encounter": "EliteShift / rank 3",
+      "build": "SIPHON",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 100.0,
+      "meanSeconds": 53.016029357910156
+    },
+    {
+      "encounter": "FloodCarriers / rank 1",
+      "build": "DEADEYE",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 83.18639464297537,
+      "meanSeconds": 53.016029357910156
+    },
+    {
+      "encounter": "FloodCarriers / rank 1",
+      "build": "HUMAN PINBALL",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 100.0,
+      "meanSeconds": 53.016029357910156
+    },
+    {
+      "encounter": "FloodCarriers / rank 1",
+      "build": "SAMURAI",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 100.0,
+      "meanSeconds": 53.016029357910156
+    },
+    {
+      "encounter": "FloodCarriers / rank 1",
+      "build": "SIPHON",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 100.0,
+      "meanSeconds": 53.016029357910156
+    },
+    {
+      "encounter": "FloodCarriers / rank 3",
+      "build": "DEADEYE",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 100.0,
+      "meanSeconds": 50.507734298706055
+    },
+    {
+      "encounter": "FloodCarriers / rank 3",
+      "build": "HUMAN PINBALL",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 100.0,
+      "meanSeconds": 53.016029357910156
+    },
+    {
+      "encounter": "FloodCarriers / rank 3",
+      "build": "SAMURAI",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 100.0,
+      "meanSeconds": 52.88269805908203
+    },
+    {
+      "encounter": "FloodCarriers / rank 3",
+      "build": "SIPHON",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 100.0,
+      "meanSeconds": 53.016029357910156
+    },
+    {
+      "encounter": "FloodConvoy / rank 1",
+      "build": "DEADEYE",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 45.51865658517612,
+      "meanSeconds": 53.016029357910156
+    },
+    {
+      "encounter": "FloodConvoy / rank 1",
+      "build": "HUMAN PINBALL",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 96.6200065612793,
+      "meanSeconds": 53.016029357910156
+    },
+    {
+      "encounter": "FloodConvoy / rank 1",
+      "build": "SAMURAI",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 99.55999755859375,
+      "meanSeconds": 53.016029357910156
+    },
+    {
+      "encounter": "FloodConvoy / rank 1",
+      "build": "SIPHON",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 97.81414286295573,
+      "meanSeconds": 53.016029357910156
+    },
+    {
+      "encounter": "FloodConvoy / rank 3",
+      "build": "DEADEYE",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 92.88594395661157,
+      "meanSeconds": 53.016029357910156
+    },
+    {
+      "encounter": "FloodConvoy / rank 3",
+      "build": "HUMAN PINBALL",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 100.0,
+      "meanSeconds": 53.016029357910156
+    },
+    {
+      "encounter": "FloodConvoy / rank 3",
+      "build": "SAMURAI",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 99.678708968624,
+      "meanSeconds": 53.016029357910156
+    },
+    {
+      "encounter": "FloodConvoy / rank 3",
+      "build": "SIPHON",
+      "samples": 2,
+      "cleared": 2,
+      "meanEndHealthPercent": 99.2258084204889,
+      "meanSeconds": 53.016029357910156
+    }
+  ],
+  "economicTotals": [
+    {
+      "riskPercent": 8,
+      "samples": 6000,
+      "successes": 4500,
+      "blocked": 0,
+      "meanIntegrityLost": 5.875,
+      "meanMaxIntegrityPercentLost": 2.036248473748474
+    },
+    {
+      "riskPercent": 16,
+      "samples": 6000,
+      "successes": 4500,
+      "blocked": 0,
+      "meanIntegrityLost": 11.583333333333334,
+      "meanMaxIntegrityPercentLost": 4.012973137973138
+    }
+  ],
+  "validation": {
+    "work-checks-02": {
+      "assembly": "c99b659f68806a057fd7f23a58a3fc94a7abaa822cb09aa14d3a54eab9dc3eff",
+      "jobs": [
+        {
+          "name": "sluice",
+          "passed": true,
+          "assertions": 26
+        },
+        {
+          "name": "district",
+          "passed": true,
+          "assertions": 108
+        },
+        {
+          "name": "formations",
+          "passed": true,
+          "assertions": 829
+        },
+        {
+          "name": "champions",
+          "passed": true,
+          "assertions": 84
+        },
+        {
+          "name": "bosses",
+          "passed": true,
+          "assertions": 713
+        },
+        {
+          "name": "events",
+          "passed": true,
+          "assertions": 1600
+        },
+        {
+          "name": "event-economy",
+          "passed": true,
+          "assertions": 9000
+        },
+        {
+          "name": "loadout",
+          "passed": true,
+          "assertions": null
+        },
+        {
+          "name": "progression",
+          "passed": true,
+          "assertions": null
+        },
+        {
+          "name": "tutorial",
+          "passed": true,
+          "assertions": null
+        }
+      ]
+    },
+    "work-native-03": {
+      "assembly": "c99b659f68806a057fd7f23a58a3fc94a7abaa822cb09aa14d3a54eab9dc3eff",
+      "jobs": [
+        {
+          "name": "district",
+          "passed": true,
+          "assertions": 160
+        }
+      ]
+    },
+    "work-native-regression-01": {
+      "assembly": "c99b659f68806a057fd7f23a58a3fc94a7abaa822cb09aa14d3a54eab9dc3eff",
+      "jobs": [
+        {
+          "name": "formations",
+          "passed": true,
+          "assertions": 862
+        },
+        {
+          "name": "champions",
+          "passed": true,
+          "assertions": 98
+        },
+        {
+          "name": "bosses",
+          "passed": true,
+          "assertions": 713
+        },
+        {
+          "name": "events",
+          "passed": true,
+          "assertions": 1659
+        }
+      ]
+    },
+    "work-balance-01": {
+      "assembly": "e15c8a53d5d60e50e97b4d70a55192ad786478ae4ab810eff2cfbd30cef9e489",
+      "jobs": [
+        {
+          "name": "river-1741-rank1",
+          "passed": true,
+          "assertions": 24
+        },
+        {
+          "name": "river-1741-rank3",
+          "passed": true,
+          "assertions": 24
+        },
+        {
+          "name": "river-4319-rank1",
+          "passed": true,
+          "assertions": 24
+        },
+        {
+          "name": "river-4319-rank3",
+          "passed": true,
+          "assertions": 24
+        },
+        {
+          "name": "champion-balance",
+          "passed": true,
+          "assertions": 24
+        },
+        {
+          "name": "boss-balance",
+          "passed": true,
+          "assertions": 24
+        }
+      ]
+    },
+    "coreVariety": {
+      "passed": 65,
+      "total": 66,
+      "failed": [
+        "core-reroll-1741"
+      ]
+    },
+    "formationComparisons": 72,
+    "legacyResume": true
+  },
+  "cargoAffordability": [
+    {
+      "snapshot": "gun-4319-district2.json",
+      "salvage": 10,
+      "offeredCopyCost": 26,
+      "offeredGearCost": 12,
+      "affordableOwnedAlternatives": {}
+    },
+    {
+      "snapshot": "pinball-1741-district2.json",
+      "salvage": 13,
+      "offeredCopyCost": 36,
+      "offeredGearCost": 12,
+      "affordableOwnedAlternatives": {
+        "thousandcuts": 1,
+        "hammer": 1,
+        "ricochetcore": 1,
+        "treads": 1
+      }
+    },
+    {
+      "snapshot": "pinball-4319-district2.json",
+      "salvage": 22,
+      "offeredCopyCost": 26,
+      "offeredGearCost": 12,
+      "affordableOwnedAlternatives": {
+        "Breaker": 2,
+        "pistol": 2,
+        "tempest": 2,
+        "surveyor": 1
+      }
+    },
+    {
+      "snapshot": "sever-4319-district2.json",
+      "salvage": 16,
+      "offeredCopyCost": 26,
+      "offeredGearCost": 12,
+      "affordableOwnedAlternatives": {
+        "siphonblade": 1,
+        "counterweight": 1,
+        "recoil": 1
+      }
+    },
+    {
+      "snapshot": "siphon-1741-district2.json",
+      "salvage": 19,
+      "offeredCopyCost": 36,
+      "offeredGearCost": 12,
+      "affordableOwnedAlternatives": {
+        "harvest": 2,
+        "relay": 1,
+        "staticshroud": 1
+      }
+    },
+    {
+      "snapshot": "siphon-4319-district2.json",
+      "salvage": 22,
+      "offeredCopyCost": 26,
+      "offeredGearCost": 12,
+      "affordableOwnedAlternatives": {
+        "Breaker": 2,
+        "momentum": 1,
+        "loader": 2
+      }
+    }
+  ],
+  "nativeFrames": [
+    {
+      "speed": 1.0,
+      "medianMs": 16.666702270507812,
+      "p95Ms": 16.66809844970703,
+      "frames": 120,
+      "enemies": 11,
+      "bodies": 1
+    },
+    {
+      "speed": 4.0,
+      "medianMs": 16.66669464111328,
+      "p95Ms": 16.668302536010742,
+      "frames": 120,
+      "enemies": 11,
+      "bodies": 9
+    }
+  ],
+  "assemblyLineage": {
+    "beforeSha256": "E15C8A53D5D60E50E97B4D70A55192AD786478AE4AB810EFF2CFBD30CEF9E489",
+    "afterSha256": "C99B659F68806A057FD7F23A58A3FC94A7ABAA822CB09AA14D3A54EAB9DC3EFF",
+    "methodCount": 4271,
+    "changedMethods": [
+      "System.Boolean VectorGame.PrototypeHUD::DistrictEventTextFits()",
+      "System.Boolean VectorGame.VectorEncounter::ResumeExpedition()",
+      "System.Boolean VectorGame.VectorEncounter/<>c__DisplayClass744_0/<<ReviewFloodDistrict>g__Journey|9>d::MoveNext()",
+      "System.Boolean VectorGame.VectorEncounter/<ReviewFloodDistrict>d__744::MoveNext()",
+      "System.Void VectorGame.PrototypeHUD::CombatHeader(System.Single,System.Single)",
+      "System.Void VectorGame.PrototypeHUD::DistrictEventScreen(System.Single,System.Single)",
+      "System.Void VectorGame.PrototypeHUD::EventItemCard(UnityEngine.Rect,VectorGame.RewardOffer,System.String,System.Boolean)",
+      "System.Void VectorGame.PrototypeHUD::MiddleDistrictScreen(System.Single,System.Single)",
+      "System.Void VectorGame.VectorEncounter::ResetExpeditionAppearance()",
+      "System.Void VectorGame.VectorEncounter/<>c__DisplayClass744_0::<ReviewFloodDistrict>g__Record|7(System.String)",
+      "System.Void VectorGame.VectorEncounter/RiverReview::.ctor()"
+    ],
+    "removedMethods": [
+      "System.Boolean VectorGame.VectorEncounter/<>c::<ReviewFloodDistrict>b__744_27(System.Int32)",
+      "System.Collections.IEnumerator VectorGame.VectorEncounter/<>c__DisplayClass744_0::<ReviewFloodDistrict>g__Journey|9(System.Boolean)"
+    ],
+    "addedMethods": [
+      "System.Boolean VectorGame.VectorEncounter/<>c__DisplayClass744_3::<ReviewFloodDistrict>b__27(VectorGame.LoadoutItem)",
+      "System.Boolean VectorGame.VectorEncounter/<>c::<ReviewFloodDistrict>b__744_28(System.Int32)",
+      "System.Collections.IEnumerator VectorGame.VectorEncounter/<>c__DisplayClass744_0::<ReviewFloodDistrict>g__Journey|9(System.Boolean,System.Int32)",
+      "System.Void VectorGame.VectorEncounter/<>c__DisplayClass744_3::.ctor()"
+    ],
+    "onlyReviewedChanges": true,
+    "unexpectedMethods": [],
+    "scope": "Normalized method bodies, locals, exception regions and method attributes. Permitted differences: corrected risk/native review harness; event cards and text-fit checks; district text contrast; clearing cosmetic references between runs; restoring cosmetic Sluicekeeper valve pose. Combat, spawning, rewards, event resolution and actor physics must be identical."
+  },
+  "excludedEvidence": "Initial risk tails used a later loadout maximum for their second cost. Eight jobs were intentionally stopped after retaining their valid ordinary-loot run. All risk recommendations use the corrected work-risk-01 cohort only."
+}

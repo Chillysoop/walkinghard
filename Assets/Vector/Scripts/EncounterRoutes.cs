@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace VectorGame
 {
-    public enum EncounterRoute { Standard, ShieldLine, VolatileBreach, SalvageStop, Overtime, Auction, PressureWorks, Rescue, RepairLine, FreightYard, Reclaimers, EliteShift, Reclamation, DeadLetter, FreightCrossing, SplitProcession, BrokenConvoy }
+    public enum EncounterRoute { Standard, ShieldLine, VolatileBreach, SalvageStop, Overtime, Auction, PressureWorks, Rescue, RepairLine, FreightYard, Reclaimers, EliteShift, Reclamation, DeadLetter, FreightCrossing, SplitProcession, BrokenConvoy, LockGates, PumpCrew, SpillwayRush, DrainageRun, FloodConvoy, FloodCarriers, RecoveredCargo, PressureTap }
     public enum RewardEmphasis { None, Equipment, Abilities }
     public sealed partial class VectorEncounter
     {

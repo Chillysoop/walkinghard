@@ -8,6 +8,7 @@ namespace VectorGame
         public void DistrictChampionEquipment(int kind)
         {
             if(lightweight)return;CinderworksWorld.InitializeMaterials();
+            if(kind==3){ChampionEquipment();FloodworksWorld.Materials();foreach(int side in new[]{-1,1}){var crane=VisualFactory.Part("Dredger lifting arm",Body,PrimitiveType.Cube,new Vector3(side*.7f,1,-.35f),new Vector3(.18f,1.7f,.25f),FloodworksWorld.Bronze);crane.localRotation=Quaternion.Euler(-25,0,side*15);VisualFactory.Part("Dredger hook",crane,PrimitiveType.Cube,new Vector3(0,-.55f,.6f),new Vector3(.3f,.25f,.6f),FloodworksWorld.Porcelain);}return;}
             foreach(int side in new[]{-1,1})
             {
                 var plate=VisualFactory.Node(kind==1?"Captain shield projector":"Interceptor shoulder ram",Body,new Vector3(side*(kind==1?.76f:.6f),.55f,.18f));

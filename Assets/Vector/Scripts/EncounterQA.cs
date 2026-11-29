@@ -57,6 +57,7 @@ namespace VectorGame
         }
         void QADraft()
         {
+            ChooseSimulationDistrict();
             if(!modelChecks)
             {
                 LoadoutChecks.Run();

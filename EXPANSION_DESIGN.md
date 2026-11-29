@@ -2,9 +2,9 @@
 
 November 13, 2026. Proposed direction for a full roguelite adventure, a deeper combat sandbox, integrated lore, and an art pipeline that can be produced within this project. Names, content counts and pacing targets are design proposals. The implemented combat contract remains in [DESIGN.md](DESIGN.md).
 
-## Current position and next expansion stages — November 28
+## Current position and next expansion stages — November 29
 
-The game now has a 21-encounter journey through Cinderworks, the Bell Foundry and the Last Dispatch, nine physical forks, three district bosses/champions, district events, salvage services, checkpoint saves, 102 catalog identities and 42 permanent chart unlocks. Goals, discovery labels, item artwork, passive feedback and native combat effects are implemented. The older milestone notes below describe the project's history; their six/eight-wave limitations are no longer the current journey. The first three v0.10 formations and the Sever/Human Pinball capstones are now implemented; the remaining stages are proposals. The v0.9.5 Shroud/Salvo changes are implemented and tested in [QA/combo-reliability/verification.md](QA/combo-reliability/verification.md).
+The game now has a 21-encounter journey through Cinderworks, a choice of Bell Foundry or Floodworks, and the Last Dispatch. Each journey retains nine physical forks and three district acts; four destinations now supply their own bosses/champions. District events, salvage services, checkpoint saves, 102 catalog identities and 42 permanent chart unlocks are implemented. Goals, discovery labels, item artwork, passive feedback and native combat effects are implemented. The older milestone notes below describe the project's history; their six/eight-wave limitations are no longer the current journey. The first three v0.10 formations and the Sever/Human Pinball capstones are now implemented; the remaining stages are proposals. The v0.9.5 Shroud/Salvo changes are implemented and tested in [QA/combo-reliability/verification.md](QA/combo-reliability/verification.md).
 
 The direction is **a physics-driven roguelite journey through a changing industrial city**. Grow the number of interesting situations and viable builds while preserving five movable actions, two weapon mounts, the independent ultimate, existing fusion rules and clear reward categories. Larger groups should arrive through believable entrances and remain readable on the existing camera.
 
@@ -16,11 +16,11 @@ The direction is **a physics-driven roguelite journey through a changing industr
 | **v0.13: An alternate district** | A fourth district as an alternative middle act: one modular environment kit, six encounter formations, two events, a champion, a boss and a small associated item set. | A substantial new destination changes a run without automatically extending its duration. | The district is complete across combat, art, sound, saves and rewards before expanding the destination pool. Its boss uses the existing automatic movement/targeting contract. |
 | **Later: Campaign consequences** | Persistent rescued characters, visible Office changes, faction decisions and alternative resolutions to the Continuance story. | The world acknowledges completed runs and the player's choices. | Returning characters and endings respect saved outcomes. Progression opens options rather than requiring permanent damage-stat grinding. |
 
-### Floodworks preview progress — v0.13.2
+### Floodworks integration — v0.14
 
-The three-fight course and separate Sluicekeeper preview now have a companion long-lane Drainage Run and two isolated event prototypes: Recovered Cargo and Pressure Tap. A separate Event Previews path allows purchases/risks, then workbench editing and a Drainage Run test. Costs and loot are temporary practice state. Controlled baseline/candidate encounter tests and shadow trials using naturally drafted journey loadouts guide the next tuning decision; candidate values are not production defaults.
+Floodworks is now a selectable alternative to Bell Foundry after Cinderworks. Its six ordinary formations, two optional events, Dredger champion, Sluicekeeper guardian, branching reservoir environment and checkpoint saves use the existing 21-fight journey and reward schedule. The original previews remain separate practice choices. The approved surge increase is live; Pressure Tap's proposed higher cost is still experimental.
 
-Before adding Floodworks as a Bell Foundry alternative, finish the six-formation roster and champion, evaluate event value at real middle-act budgets, author route reward emphasis, and integrate saves and district selection. Keep 21 encounters and the final reveal. The preview does not silently expand the journey or its reward count.
+Next expansion decisions should follow the district comparisons: address demonstrated difficulty or event-value differences before adding district-exclusive items. A small associated item set, further encounter interactions, and campaign consequences remain proposals. See [v0.14 evidence and recommendations](QA/floodworks-district/verification.md).
 
 ### First encounter slice: v0.10 (implemented)
 
