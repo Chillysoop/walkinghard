@@ -26,6 +26,11 @@ namespace VectorGame
                 if(weapon==null)return;
                 foreach(var renderer in weapon.GetComponentsInChildren<Renderer>())
                     if(renderer.name=="Blade channel")renderer.sharedMaterial=item.def.id=="siphonblade"?VisualFactory.SiphonGlow:VisualFactory.Glow;
+                if(item.def.id=="windkatana")
+                {
+                    identityParts.Add(PresentationGeometry.Plate("Katana oval guard",weapon,new Vector3(0,0,.27f),new Vector3(.38f,.09f,.13f),VisualFactory.Trim));
+                    for(int i=0;i<4;i++)identityParts.Add(PresentationGeometry.Plate("Katana hilt wrap",weapon,new Vector3(0,0,-.06f+i*.065f),new Vector3(.12f,.12f,.028f),VisualFactory.Trim));
+                }
                 if(item.def.id=="siphonblade")
                     for(int side=-1;side<=1;side+=2)identityParts.Add(PresentationGeometry.Plate("Siphon blade hook",weapon,new Vector3(side*.14f,0,1.45f),new Vector3(.12f,.11f,.32f),VisualFactory.SiphonGlow,side*12));
                 if(item.def.id=="hookblade")

@@ -46,7 +46,7 @@ namespace VectorGame
                 var target=ProbeEnemy(0,def.ability.range+.3f);
                 MechanicRequire(Advance()&&ActiveSlot==5&&PairSlot<0,"ready ultimate uses its actual rarity-scaled reach: "+def.id);
                 MechanicRequire(NextSlot==0,"starting a ready ultimate preserves the next sequence action: "+def.id);
-                Preparation=0;StepHero(.6f);
+                Preparation=0;StepHero(Mathf.Max(.6f,nativeDuration*.45f));
                 MechanicRequire(def.id=="redline"?redlineTurns==6:def.id=="lastbastion"?BarrierAmount>0:target.health<target.maxHealth,"ultimate delivers its effect inside added rarity reach: "+def.id);
             }
             Reset();Deck.Move(Deck.Acquire(LoadoutCatalog.Find("tempest")),PlaceKind.Ultimate);UltimateRemaining=0;UltimateAutomatic=true;ProbeEnemy(0,12.3f);

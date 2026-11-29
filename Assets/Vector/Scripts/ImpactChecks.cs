@@ -53,7 +53,7 @@ namespace VectorGame
                 else if(def.id=="lastbastion")MechanicRequire(Kills==kills&&BarrierAmount>0,"Last Bastion grants protection without an immediate damage hit");
                 else
                 {
-                    var kind=def.id=="harvest"||def.id=="bloodcircuit"?ImpactKind.Pull:def.id=="tempest"?ImpactKind.Electric:def.id=="cyclone"||def.id=="guillotine"?ImpactKind.Slash:ImpactKind.Force;
+                    var kind=def.id=="harvest"||def.id=="bloodcircuit"?ImpactKind.Pull:def.id=="tempest"?ImpactKind.Electric:def.id=="cyclone"||def.id=="guillotine"||def.id=="thousandcuts"?ImpactKind.Slash:ImpactKind.Force;
                     MechanicRequire(target.physics.Ragdoll&&target.reaction.kind==kind,"ultimate impact identity: "+def.name);
                     ProbeFrames(30);MechanicRequire(target.physics.Finite(),"ultimate fragments and launch remain finite: "+def.name);
                 }

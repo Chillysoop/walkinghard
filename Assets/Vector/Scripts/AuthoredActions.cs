@@ -18,6 +18,7 @@ namespace VectorGame
             if(redlineTurns>0&&actionWeapon!=null)fx.Overdrive(hero.RightHand.position,hero.LeftHand.position);
             turnSpeed=TurnSpeed(ultimate,actionWeapon??(ultimate?Deck.Ultimate:actionItem));nativeDuration=Mathf.Max(activeCard.duration,pairCard?.duration??0)/turnSpeed;
             float extension=Mathf.Max(AugmentCatalog.Extension(actionWeapon??actionItem),Deck.TwoHanded?0:AugmentCatalog.Extension(pairWeapon));
+            bladePulseHost=null;bladeBeat=0;
             actionDuration=nativeDuration+extension/turnSpeed;extensionStep=0;backwash.Clear();returnPoints.Clear();reloadTimers.Clear();
             borePending=BalanceOverrides.LegacyWeaponAugments&&(actionWeapon?.HasAugment(AugmentId.BoreRounds)==true||pairWeapon?.HasAugment(AugmentId.BoreRounds)==true);
         }
@@ -34,7 +35,7 @@ namespace VectorGame
             if(actionWeapon==null)
             {
                 currentCredit=new KillCredit{item=actionItem,action=actionSerial,augment=true};
-                if(actionItem.HasAugment(AugmentId.Echo)&&step==1&&actionTarget?.deathAge<0&&Reachable(actionTarget,activeCard.range)){fx.Arc(hero.RightHand.position,actionTarget.physics.Center,Color.magenta);fx.FollowupContact(actionTarget.physics.Center,true);fx.Burst(actionTarget.physics.Center,Color.magenta,3,1);DerivedHit(actionTarget,activeCard.damage*.35f*Effect(actionItem)*Deck.Damage,Vector3.zero,.1f,(activeCard.id==AbilityId.ReapingCut||activeCard.id==AbilityId.RazorFan),true);}
+                if(actionItem.HasAugment(AugmentId.Echo)&&step==1&&actionTarget?.deathAge<0&&Reachable(actionTarget,activeCard.range)){fx.Arc(hero.RightHand.position,actionTarget.physics.Center,Color.magenta);fx.FollowupContact(actionTarget.physics.Center,true);fx.Burst(actionTarget.physics.Center,Color.magenta,3,1);DerivedHit(actionTarget,activeCard.damage*.35f*Effect(actionItem)*Deck.Damage,Vector3.zero,.1f,(activeCard.id==AbilityId.ReapingCut||activeCard.id==AbilityId.RazorFan||activeCard.id==AbilityId.CrescentDraw||activeCard.id==AbilityId.PetalFlurry),true);}
 
                 return;
             }
@@ -64,7 +65,7 @@ namespace VectorGame
             var host=actionItem;float s=Effect(host),damage=card.damage*Deck.Damage*AugmentCatalog.Opening(host);bool focused=host.HasAugment(AugmentId.Focused);
             Vector3 origin=HeroPosition,aim=hero.Root.forward,point=origin+aim*2.8f;
             var target=actionTarget?.deathAge<0&&Reachable(actionTarget,card.range)?actionTarget:Target(card.range);actionTarget=target;
-            if(ResolveConstellationAbility(host,card,target,damage))return;
+            if(ResolveBladeAbility(host,card,damage)||ResolveConstellationAbility(host,card,target,damage))return;
             float stagger=host.HasAugment(AugmentId.FollowThrough)?.55f:1;
             if(host.HasAugment(AugmentId.FollowThrough))PrepareFollowThrough(host);
             if(card.id==AbilityId.SuppressiveVolley){ResolveSuppressiveVolley(host,card,target,damage);return;}

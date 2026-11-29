@@ -15,14 +15,14 @@ namespace VectorGame
             enabled=false;qa=false;simulation=false;FastSimulation=false;fx.muted=true;
             var args=Environment.GetCommandLineArgs();string Arg(string key,string fallback){int i=Array.IndexOf(args,key);return i<0?fallback:args[i+1];}
             if(string.IsNullOrEmpty(saveDirectoryOverride))throw new InvalidOperationException("Constellation review requires an isolated profile");
-            bool render=!args.Contains("-nographics");string output=Path.GetFullPath(Arg("-reviewOutput","ConstellationReview"));Directory.CreateDirectory(output);
+            bool render=!args.Contains("-nographics");if(render)hud.ParkReviewPointer();string output=Path.GetFullPath(Arg("-reviewOutput","ConstellationReview"));Directory.CreateDirectory(output);
             var report=new ConstellationReport{version=Application.version};using(var hash=System.Security.Cryptography.SHA256.Create())report.assembly=BitConverter.ToString(hash.ComputeHash(File.ReadAllBytes(typeof(VectorEncounter).Assembly.Location))).Replace("-","");
             void Write()=>File.WriteAllText(Path.Combine(output,"report.json"),JsonUtility.ToJson(report,true));
             Application.logMessageReceived+=(m,t,type)=>{if(type==LogType.Exception){report.failure=m;Write();Application.Quit(3);}};
             void Require(bool ok,string text){if(!ok){report.failure=text;Write();throw new InvalidOperationException("CONSTELLATION: "+text);}report.assertions++;report.checks.Add(text);}
             IEnumerator Shot(string name){if(!render)yield break;yield return new WaitForEndOfFrame();var shot=ScreenCapture.CaptureScreenshotAsTexture();File.WriteAllBytes(Path.Combine(output,name+".png"),shot.EncodeToPNG());Destroy(shot);}
             if(render){Screen.SetResolution(1920,1080,false);for(int i=0;i<12;i++)yield return null;}
-            Require(Constellation.Nodes.Length==36&&Constellation.Nodes.Sum(n=>n.cost)==228,"36 real item unlocks, 228 Sparks total");Require(ConstellationContent.All.Length==30&&LoadoutCatalog.All.Count()==79,"30 constellation additions plus two control weapons, 79 non-module identities");
+            Require(Constellation.Nodes.Length==41&&Constellation.Nodes.Sum(n=>n.cost)==262,"41 real item unlocks, 262 Sparks total");Require(ConstellationContent.All.Length==35&&LoadoutCatalog.All.Count()==84,"35 constellation additions plus two control weapons, 84 non-module identities");
             foreach(var n in Constellation.Nodes){Require(LoadoutCatalog.All.Count(d=>d.id==n.item)==1,"one catalog definition / "+n.item);Require(n.parent==null||Array.FindIndex(Constellation.Nodes,p=>p.item==n.parent)<Array.IndexOf(Constellation.Nodes,n),"acyclic parent precedes child / "+n.item);}
             foreach(var d in ConstellationContent.All){Require(ItemArtwork.Has(d.id)&&ConstellationContent.Short(d.id).Length>0&&d.description.Length>0&&d.tradeoff.Length>0,"art, summary, effect and tradeoff / "+d.id);if(d.kind==ItemKind.Ability||d.kind==ItemKind.Weapon)Require(AugmentCatalog.All.Any(a=>a.module.Fits(d)),"supported augment host / "+d.id);}
             // Schema-1 profile remains valid; no new combat stats or legacy item gates.
@@ -30,7 +30,7 @@ namespace VectorGame
             Require(Sparks==19&&ConstellationOwned==6&&RescuedWorkers==3&&JourneyVictories==1,"schema-1 ownership, wallet, workers and victories retained");
             office=new OfficeProfile();SaveOffice(office);OpenOffice();yield return Shot("office-fresh");
             Require(!BuyConstellation("pileknuckles")&&!BuyConstellation("missing"),"unaffordable and unknown purchases rejected");
-            var funded=CopyOffice();funded.sparks=228;SaveOffice(funded);Require(!BuyConstellation("VectorSling"),"child cannot bypass parent or seal");
+            var funded=CopyOffice();funded.sparks=262;SaveOffice(funded);Require(!BuyConstellation("VectorSling"),"child cannot bypass parent or seal");
             hud.CheckAstralChart(Require);yield return Shot("astral-affordable");
             StartChapter();var frozen=chapterRun.unlocks.ToArray();Require(!ChapterRewardAllowed(LoadoutCatalog.Find("pileknuckles"))&&ChapterRewardAllowed(LoadoutCatalog.Find("sword")),"fresh pool retains legacy content and gates new identities");Require(SaveCheckpoint(),"save pre-purchase journey");OpenOffice();
             Require(hud.HandleOfficePointer(EventType.MouseDown,hud.OfficeBranchButton(1,1280,720).center,1280,720)&&hud.OfficeBranch==1,"branch click selects Impact without purchase");int wallet=Sparks;
@@ -38,9 +38,9 @@ namespace VectorGame
             Require(hud.HandleOfficePointer(EventType.MouseDown,hud.OfficeNodeButton(6,1280,720).center,1280,720)&&Sparks==wallet-4&&HasConstellation("pileknuckles"),"explicit purchase spends four Sparks exactly once");Require(!BuyConstellation("pileknuckles")&&!BuyConstellation("VectorSling"),"duplicate and pre-seal child purchases blocked");yield return Shot("office-purchased");
             Require(ResumeExpedition()&&!ChapterRewardAllowed(LoadoutCatalog.Find("pileknuckles"))&&chapterRun.unlocks.SequenceEqual(frozen),"resume preserves frozen reward pool after purchase");OpenOffice();funded=CopyOffice();funded.seal=true;SaveOffice(funded);
             foreach(var n in Constellation.Nodes.Where(n=>!HasConstellation(n.item))){int before=Sparks;Require(BuyConstellation(n.item)&&Sparks==before-n.cost&&!BuyConstellation(n.item),"single atomic purchase / "+n.item);}
-            Require(Sparks==0&&ConstellationOwned==36,"all branches cost exactly 228 Sparks");LoadOffice();Require(ConstellationOwned==36&&Sparks==0,"expanded profile survives disk reload");StartChapter();Require(ConstellationContent.All.All(ChapterRewardAllowed),"new journey snapshots all purchased identities");
+            Require(Sparks==0&&ConstellationOwned==41,"all branches cost exactly 262 Sparks");LoadOffice();Require(ConstellationOwned==41&&Sparks==0,"expanded profile survives disk reload");StartChapter();Require(ConstellationContent.All.All(ChapterRewardAllowed),"new journey snapshots all purchased identities");
             var seen=new HashSet<string>();foreach(int seed in Enumerable.Range(1,400))foreach(var kind in new[]{DraftKind.Ability,DraftKind.Weapon,DraftKind.Equipment,DraftKind.Ultimate,DraftKind.Mixed}){var deck=new AbilityDeck(seed){RewardFilter=ChapterRewardAllowed};deck.Open(kind,false);foreach(var offer in deck.Offers)seen.Add(offer.def.id);}
-            Require(Constellation.Nodes.All(n=>seen.Contains(n.item)),"all 36 unlocks actually appear through production reward pools");
+            Require(Constellation.Nodes.All(n=>seen.Contains(n.item)),"all 41 unlocks actually appear through production reward pools");
             bool attackChoice=true,uniqueChoices=true,linkedSupport=true,freshGated=true;var discoveries=new HashSet<string>();
             foreach(int seed in Enumerable.Range(1,240))
             {
@@ -53,10 +53,10 @@ namespace VectorGame
                 var fresh=new AbilityDeck(seed){RewardFilter=d=>!Constellation.Nodes.Any(n=>n.item==d.id)};fresh.Open(DraftKind.Ability,false);freshGated&=fresh.Offers.All(o=>!ConstellationContent.IsNew(o.def.id));
             }
             Require(attackChoice&&uniqueChoices,"expanded ability drafts retain an attack, three unique choices and normal rarity bounds");
-            Require(ConstellationContent.Abilities.All(d=>discoveries.Contains(d.id)),"all six new abilities remain discoverable beside the attack safeguard");
+            Require(ConstellationContent.Abilities.All(d=>discoveries.Contains(d.id)),"all expanded abilities remain discoverable beside the attack safeguard");
             Require(linkedSupport&&freshGated,"expanded mixed support has an equipped interaction; fresh pools never leak locked patterns");
             foreach(var d in ConstellationContent.All){var deck=new AbilityDeck(9);var item=deck.Acquire(d,2);deck.SuggestedPlace(d,out var place,out int index);Require(deck.Move(item,place,index),"normal equip destination / "+d.id);deck.Acquire(d,2);deck.Acquire(d,2);Require(item.rank==3&&deck.Items.Contains(item),"same-rarity fusion / "+d.id);}
-            CheckBranchBalance(Require);
+            CheckBranchBalance(Require);CheckBladeDancer(Require);
             // Tests invoke the live effect methods, with controlled target arrangements.
             foreach(int rank in new[]{1,3,5})
             {
@@ -129,6 +129,7 @@ namespace VectorGame
                     hud.FitOfficeChart();yield return Shot("astral-overview-"+size.x);
                     foreach(int branch in new[]{0,1,2,3,4,5,6}){hud.SelectOfficeBranch(branch);yield return Shot("office-"+size.x+"-"+branch);}
                     float scale=Mathf.Min(size.x/1280f,size.y/720f),w=size.x/scale,h=size.y/scale;
+                    hud.SelectOfficeBranch(3);foreach(string id in BladeDancerContent.Ids){int node=Array.FindIndex(Constellation.Nodes,n=>n.item==id);Require(hud.HandleOfficePointer(EventType.MouseDown,hud.OfficeStar(node,w,h).center,w,h)&&hud.OfficeSelection==node,"Sever offshoot selectable / "+id+" / "+size.x);yield return Shot("blade-node-"+id+"-"+size.x);}
                     hud.FitOfficeChart();var point=hud.OfficeStar(25,w,h).center;hud.ZoomOfficeChart(3,point,w,h);
                     hud.HandleOfficePointer(EventType.MouseDown,hud.OfficeStar(25,w,h).center,w,h);yield return Shot("astral-zoom-"+size.x);
                 }
@@ -152,6 +153,23 @@ namespace VectorGame
                     }
                     Require(delivered&&OrderErrors==0,"native item delivers its action in sequence / "+d.id);if(d.kind==ItemKind.Ultimate)Require(UltimateCasts>0,"native ultimate actually cast / "+d.id);
                 }
+            }
+            if(render)
+            {
+                BeginCombatPreview(8);fx.muted=true;UltimateAutomatic=true;bool payoff=false,flurryFinished=false,ultimateFinished=false;
+                for(int frame=0;frame<1800&&State==RunState.Running;frame++)
+                {
+                    AdvanceCombat(1f/60);if(frame%3==0)yield return null;
+                    if(!ultimateFinished&&bladePulseHost?.def.id=="thousandcuts"&&bladeBeat==4){ultimateFinished=true;yield return Shot("samurai-ultimate-fourth-cut");}
+                    if(!flurryFinished&&bladePulseHost?.def.id=="PetalFlurry"&&bladeBeat==3){flurryFinished=true;yield return Shot("samurai-flurry-third-cut");}
+                    if(!payoff&&InteractionNotes.ContainsKey("Blade Dancer Rig payoff")){payoff=true;yield return Shot("samurai-rig-payoff");}
+                    if(payoff&&flurryFinished&&ultimateFinished)break;
+                }
+                Require(payoff&&flurryFinished&&ultimateFinished&&OrderErrors==0,"native Samurai preset delivers flurry, ultimate and third-action rig payoff in order");
+                State=RunState.Drafting;ActiveSlot=PairSlot=-1;Deck.Open(DraftKind.Ability,false);
+                Deck.Offers[0]=new RewardOffer(LoadoutCatalog.Find("CrescentDraw"),1,3);Deck.Offers[1]=new RewardOffer(LoadoutCatalog.Find("PetalFlurry"),1,2);Deck.Offers[2]=new RewardOffer(LoadoutCatalog.Find("RazorFan"),1,4);
+                foreach(var size in new[]{new Vector2Int(1280,720),new Vector2Int(1920,1080),new Vector2Int(2560,1080)})
+                {Screen.SetResolution(size.x,size.y,false);for(int f=0;f<12;f++)yield return null;yield return Shot("samurai-checkpoint-"+size.x);}
             }
             report.passed=true;Write();Debug.Log("CONSTELLATION_SUCCESS / "+report.assertions);Application.Quit(0);
         }

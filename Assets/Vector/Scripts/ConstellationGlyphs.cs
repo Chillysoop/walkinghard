@@ -36,7 +36,13 @@ namespace VectorGame
             void L(float x,float y,float u,float v,Color color,float t=3)=>Line(new Vector2(x,y),new Vector2(u,v),color,t);
             void Ring(float x,float y,float radius,Color color){for(int i=0;i<12;i++){float a=i*Mathf.PI/6,b=(i+1)*Mathf.PI/6;L(x+Mathf.Cos(a)*radius,y+Mathf.Sin(a)*radius,x+Mathf.Cos(b)*radius,y+Mathf.Sin(b)*radius,color,2);}}
             // Item silhouette occupies the left/center; the branch mechanism forms its right edge.
-            if(item.kind==ItemKind.Weapon)
+            if(BladeDancerContent.Contains(item.id))
+            {
+                if(item.id=="windkatana"){L(22,80,54,38,light,5);L(54,38,64,18,light,4);L(18,60,38,72,c,4);L(21,78,28,69,c,5);}
+                else if(item.id=="bladedancer"){RectLine(new Rect(28,30,40,38),light,3);for(int j=0;j<3;j++){float a=j*Mathf.PI*2/3;L(48+Mathf.Cos(a)*20,48+Mathf.Sin(a)*20,48+Mathf.Cos(a+.7f)*34,48+Mathf.Sin(a+.7f)*34,light,4);}Ring(48,48,35,c);}
+                else {int cuts=item.id=="CrescentDraw"?1:item.id=="PetalFlurry"?3:4;for(int j=0;j<cuts;j++){float radius=34-j*6;for(int k=0;k<16;k++){float a=(-150+k*15+j*60)*Mathf.Deg2Rad,b=a+15*Mathf.Deg2Rad;L(46+Mathf.Cos(a)*radius,48+Mathf.Sin(a)*radius,46+Mathf.Cos(b)*radius,48+Mathf.Sin(b)*radius,light,3);}}}
+            }
+            else if(item.kind==ItemKind.Weapon)
             {
                 if(item.weapon==WeaponKind.Fists){RectLine(new Rect(20,40,32,28),light,4);for(int i=0;i<3;i++)RectLine(new Rect(19+i*12,27,10,18),c,3);L(19,69,48,73,light,5);}
                 else if(item.weapon==WeaponKind.Sword){L(25,76,61,22,light,7);L(17,58,42,75,c,5);L(62,22,64,36,c,3);}
@@ -55,7 +61,7 @@ namespace VectorGame
             if(branch==5){L(75,35,63,60,c,3);L(63,60,75,74,c,3);L(75,74,87,60,c,3);L(87,60,75,35,c,3);L(69,59,81,59,c,3);}
             if(branch==6){L(65,47,78,41,c,3);L(78,41,91,47,c,3);L(91,47,87,66,c,3);L(87,66,78,76,c,3);L(78,76,68,66,c,3);L(68,66,65,47,c,3);}
             // Each star has a unique circuit address in addition to its item silhouette.
-            for(int i=0;i<5;i++){var tint=i==index?light:new Color(c.r*.45f,c.g*.45f,c.b*.45f);RectLine(new Rect(17+i*14,89,7,4),tint,2);}
+            for(int i=0;i<5;i++){var tint=i==index%5?light:new Color(c.r*.45f,c.g*.45f,c.b*.45f);RectLine(new Rect(17+i*14,89,7,4),tint,2);}
             var texture=new Texture2D(Size,Size,TextureFormat.RGBA32,false){name="Glyph "+item.id,filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp};
             texture.SetPixels(pixels);texture.Apply(false,true);pixels=null;cache.Add(item.id,texture);return Draw(rect,item);
         }

@@ -37,16 +37,17 @@ namespace VectorGame
             int branch = ConstellationContent.Branch(id);
             int i = Array.IndexOf(ConstellationContent.BranchItems[branch], id);
             if (branch == 0) return OfficePolar(i % 2 == 0 ? 120 : 225, -120 + i / 2 * 120);
+            if(branch==3&&i>=5){var positions=new[]{new Vector2(630,-250),new Vector2(780,-320),new Vector2(780,-150),new Vector2(940,-320),new Vector2(940,-150)};return positions[i-5];}
             float angle = -150 + (branch - 1) * 60;
             return OfficePolar(i == 0 ? 285 : i < 3 ? 405 : 532,
                 angle + (i == 0 ? 0 : i == 1 || i == 3 ? -12 : 12));
         }
-        float OfficeScale(float w, float h) => Mathf.Min(OfficeMap(w, h).width / 1250, OfficeMap(w, h).height / 900) * officeZoom;
+        float OfficeScale(float w, float h) => Mathf.Min(OfficeMap(w, h).width / 2150, OfficeMap(w, h).height / 900) * officeZoom;
         Vector2 OfficePoint(Vector2 world, float w, float h) => OfficeMap(w, h).center + (world + officePan) * OfficeScale(w, h);
         internal Rect OfficeStar(int index, float w, float h)
         {
             var point = OfficePoint(OfficePosition(index), w, h);
-            float size = Mathf.Clamp(66 * OfficeScale(w, h), 32, 76);
+            float size = Mathf.Clamp(66 * OfficeScale(w, h), 26, 76);
             if (LoadoutCatalog.Find(Constellation.Nodes[index].item).kind == ItemKind.Ultimate) size *= 1.15f;
             return new Rect(point.x - size / 2, point.y - size / 2, size, size);
         }
@@ -62,7 +63,8 @@ namespace VectorGame
             officeSelection = Array.FindIndex(Constellation.Nodes, n => n.item == ConstellationContent.BranchItems[officeBranch][0]);
             officeDetailScroll = Vector2.zero;
             officeZoom = officeBranch == 0 ? 1.5f : 1.8f;
-            officePan = officeBranch == 0 ? Vector2.zero : -OfficePolar(360, -150 + (officeBranch - 1) * 60);
+            officePan = officeBranch == 0 ? Vector2.zero : officeBranch==3 ? new Vector2(-620,190) : -OfficePolar(360, -150 + (officeBranch - 1) * 60);
+            if(officeBranch==3)officeZoom=1.8f;
             officePanning = false;
         }
         internal void ZoomOfficeChart(float factor, Vector2 anchor, float w, float h)
@@ -74,7 +76,7 @@ namespace VectorGame
             officePan = (anchor - map.center) / OfficeScale(w, h) - world;
             ClampOfficePan();
         }
-        void ClampOfficePan() { officePan.x = Mathf.Clamp(officePan.x, -630, 630); officePan.y = Mathf.Clamp(officePan.y, -420, 420); }
+        void ClampOfficePan() { officePan.x = Mathf.Clamp(officePan.x, -850, 850); officePan.y = Mathf.Clamp(officePan.y, -420, 420); }
         bool OfficeVisible(Rect r, Rect map) => map.Contains(r.min - Vector2.one * 5) && map.Contains(r.max + Vector2.one * 5);
         int OfficeHit(Vector2 point, float w, float h)
         {
@@ -268,7 +270,7 @@ namespace VectorGame
             var shown = new LoadoutItem(item, officeRank);
             string desc = ConstellationContent.IsNew(item.id) ? ConstellationRules(shown) : item.description + "\n\n" + EffectRules(shown) + "\n\n" + item.tradeoff;
             string requirement = selected.parent == null ? "ENTRY NODE · no prerequisite" : "REQUIRES\n" + (game.HasConstellation(selected.parent) ? "✓ " : "○ ") + LoadoutCatalog.Find(selected.parent).name + "\n" + (game.CompletionSeal ? "✓ " : "○ ") + "Completion Seal · defeat the Foreman";
-            string body = ItemStats(item, officeRank) + "\n\nEXAMPLE COMBINATION\n" + OfficeCombinations[ConstellationContent.Branch(item.id)] + "\n\n" + desc + "\n\n" + requirement;
+            string body = ItemStats(item, officeRank) + "\n\nEXAMPLE COMBINATION\n" + (BladeDancerContent.Contains(item.id)?"Windcutter -> Crescent Draw -> Petal Flurry\nThree landed blade actions release the rig slash. Gravity Well gathers; Duelist protects after severs.":OfficeCombinations[ConstellationContent.Branch(item.id)]) + "\n\n" + desc + "\n\n" + requirement;
             var viewport = new Rect(detail.x + 14, detail.y + 204, detail.width - 28, detail.height - 274);
             float bodyHeight = Style(13).CalcHeight(new GUIContent(body), viewport.width - 18) + 12;
             officeDetailScroll = GUI.BeginScrollView(viewport, officeDetailScroll, new Rect(0, 0, viewport.width - 18, bodyHeight));
@@ -283,7 +285,7 @@ namespace VectorGame
             var map = OfficeMap(w, h);
             Box(new Rect(0, 0, w, h), new Color(.008f, .017f, .028f));
             Label(new Rect(28, 23, 780, 32), "THE ASTRAL CHART", 27, white, true);
-            Label(new Rect(29, 59, w - 370, 24), game.PinnedGoal.Length > 0 ? "GOAL: " + game.GoalName + " · " + game.GoalProgress : "DEAD LETTER OFFICE  /  " + game.ConstellationOwned + " OF 36 RECOVERED · Pin a node to track your next unlock.", 12, game.PinnedGoal.Length > 0 ? white : muted);
+            Label(new Rect(29, 59, w - 370, 24), game.PinnedGoal.Length > 0 ? "GOAL: " + game.GoalName + " · " + game.GoalProgress : "DEAD LETTER OFFICE  /  " + game.ConstellationOwned + " OF "+Constellation.Nodes.Length+" RECOVERED · Pin a node to track your next unlock.", 12, game.PinnedGoal.Length > 0 ? white : muted);
             Label(new Rect(w - 338, 26, 310, 30), game.Sparks + " SPARKS", 25, Accent, true, TextAnchor.MiddleRight);
             Label(new Rect(w - 338, 61, 310, 20), game.CompletionSeal ? "COMPLETION SEAL RECOVERED" : "DEEPER NODES REQUIRE THE FOREMAN'S SEAL", 10, muted, true, TextAnchor.MiddleRight);
             DrawOfficeChart(w, h);

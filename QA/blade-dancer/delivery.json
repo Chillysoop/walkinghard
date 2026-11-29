@@ -1,0 +1,12 @@
+{
+  "installed": {
+    "installedAt": "2026-11-28T16:09:51",
+    "commit": "020386f5c0a618f8a35d7ff8e1b01ac433988de1",
+    "assemblySha256": "7dc918fd77b768abbbba7bce0b0ee183223947996317f40296d4398b7d359283",
+    "folder": "C:\\Users\\conne\\Games\\WalkingHard\\Current"
+  },
+  "verifiedAssembly": "7dc918fd77b768abbbba7bce0b0ee183223947996317f40296d4398b7d359283",
+  "shortcutTarget": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "shortcutArguments": "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\conne\\Games\\WalkingHard\\Launcher\\Launch Main.ps1\" -CacheRoot \"C:\\Users\\conne\\Games\\WalkingHard\"",
+  "validationNote": "68/69 final regression jobs passed; seeded reroll survival loss is retained and documented. Native UI/effect reviews passed."
+}

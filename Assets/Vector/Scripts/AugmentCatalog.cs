@@ -9,7 +9,7 @@ namespace VectorGame
     {
         public readonly AugmentId id; public readonly int family; public readonly AbilityId[] abilities;
         public AugmentDefinition(AugmentId id,int family,params AbilityId[] abilities){this.id=id;this.family=family;this.abilities=abilities;}
-        public bool Fits(ItemDefinition host)=>family>=0?host.kind==ItemKind.Weapon&&(family==4||LoadoutCatalog.Family(host.weapon)==family):host.kind==ItemKind.Ability&&(abilities.Contains(host.ability.id)||ConstellationContent.IsNew(host.id)&&(id==AugmentId.Focused&&host.ability.id!=AbilityId.RepulsorGuard||id==AugmentId.Echo&&(host.ability.id==AbilityId.StormLash||host.ability.id==AbilityId.RazorFan||host.ability.id==AbilityId.BreachSalvo)||id==AugmentId.Discharge&&host.ability.id==AbilityId.RepulsorGuard));
+        public bool Fits(ItemDefinition host)=>family>=0?host.kind==ItemKind.Weapon&&(family==4||LoadoutCatalog.Family(host.weapon)==family):host.kind==ItemKind.Ability&&(abilities.Contains(host.ability.id)||ConstellationContent.IsNew(host.id)&&(id==AugmentId.Focused&&host.ability.id!=AbilityId.RepulsorGuard||id==AugmentId.Echo&&(host.ability.id==AbilityId.StormLash||host.ability.id==AbilityId.RazorFan||host.ability.id==AbilityId.BreachSalvo||host.ability.id==AbilityId.CrescentDraw||host.ability.id==AbilityId.PetalFlurry)||id==AugmentId.Discharge&&host.ability.id==AbilityId.RepulsorGuard));
     }
     public static class AugmentCatalog
     {

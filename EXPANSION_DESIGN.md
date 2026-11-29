@@ -252,3 +252,7 @@ For an art-only change, fixed-seed combat outcomes, reach, contact timing, paire
 **Finally, deepen replay.** Deliver alternative endings, further starting options, challenge modifiers, and the rest of the catalog where actual builds reveal useful gaps. Measure repeated-run route variety, viable paired and two-handed builds, useful rewards and first-time comprehension. Avoid padding the pool with stat-only identities to meet the approximate 120-item budget.
 
 The main engineering foundation is replacing hardcoded wave-eight and checkpoint assumptions with explicit run, act, encounter and reward definitions. Save data needs stable identifiers and a versioned format. Existing combat simulation, effect ownership and the quick-run regression fixtures remain useful foundations. This is a substantial expansion; separating a complete first act from the full content target makes it possible to judge the game before multiplying its production cost.
+
+## Implemented Sever offshoot — November 28, 2026
+
+The user selected an extension of Sever for the samurai-inspired archetype. v0.11 adds Windcutter Katana, Crescent Draw, Petal Flurry, Blade Dancer Rig and Thousand Cuts. The offshoot rewards three consecutive landed blade actions, supports paired one-handed and locked two-handed swords, and reuses the existing rarity/fusion/ultimate rules. See DESIGN.md and QA/blade-dancer/verification.md. This authorizes no additional class, chart branch, currency, encounter count or boss change.

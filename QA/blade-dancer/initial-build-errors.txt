@@ -1,0 +1,60 @@
+Assets\Vector\Scripts\ConstellationContent.cs(29,10): error CS1003: Syntax error, ',' expected
+Assets\Vector\Scripts\ConstellationContent.cs(29,11): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(29,44): error CS1001: Identifier expected
+Assets\Vector\Scripts\ConstellationContent.cs(29,45): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(29,45): error CS1519: Invalid token '.' in class, record, struct, or interface member declaration
+Assets\Vector\Scripts\ConstellationContent.cs(37,10): error CS1003: Syntax error, ',' expected
+Assets\Vector\Scripts\ConstellationContent.cs(37,11): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(37,46): error CS1001: Identifier expected
+Assets\Vector\Scripts\ConstellationContent.cs(37,47): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(37,47): error CS1519: Invalid token '.' in class, record, struct, or interface member declaration
+Assets\Vector\Scripts\ConstellationContent.cs(53,10): error CS1003: Syntax error, ',' expected
+Assets\Vector\Scripts\ConstellationContent.cs(53,11): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(53,41): error CS1001: Identifier expected
+Assets\Vector\Scripts\ConstellationContent.cs(53,42): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(53,42): error CS1519: Invalid token '.' in class, record, struct, or interface member declaration
+Assets\Vector\Scripts\ConstellationContent.cs(59,10): error CS1003: Syntax error, ',' expected
+Assets\Vector\Scripts\ConstellationContent.cs(59,11): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(59,46): error CS1001: Identifier expected
+Assets\Vector\Scripts\ConstellationContent.cs(59,47): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(59,47): error CS1519: Invalid token '.' in class, record, struct, or interface member declaration
+Assets\Vector\Scripts\ConstellationContent.cs(29,10): error CS1003: Syntax error, ',' expected
+Assets\Vector\Scripts\ConstellationContent.cs(29,11): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(29,44): error CS1001: Identifier expected
+Assets\Vector\Scripts\ConstellationContent.cs(29,45): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(29,45): error CS1519: Invalid token '.' in class, record, struct, or interface member declaration
+Assets\Vector\Scripts\ConstellationContent.cs(37,10): error CS1003: Syntax error, ',' expected
+Assets\Vector\Scripts\ConstellationContent.cs(37,11): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(37,46): error CS1001: Identifier expected
+Assets\Vector\Scripts\ConstellationContent.cs(37,47): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(37,47): error CS1519: Invalid token '.' in class, record, struct, or interface member declaration
+Assets\Vector\Scripts\ConstellationContent.cs(53,10): error CS1003: Syntax error, ',' expected
+Assets\Vector\Scripts\ConstellationContent.cs(53,11): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(53,41): error CS1001: Identifier expected
+Assets\Vector\Scripts\ConstellationContent.cs(53,42): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(53,42): error CS1519: Invalid token '.' in class, record, struct, or interface member declaration
+Assets\Vector\Scripts\ConstellationContent.cs(59,10): error CS1003: Syntax error, ',' expected
+Assets\Vector\Scripts\ConstellationContent.cs(59,11): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(59,46): error CS1001: Identifier expected
+Assets\Vector\Scripts\ConstellationContent.cs(59,47): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(59,47): error CS1519: Invalid token '.' in class, record, struct, or interface member declaration
+Assets\Vector\Scripts\ConstellationContent.cs(29,10): error CS1003: Syntax error, ',' expected
+Assets\Vector\Scripts\ConstellationContent.cs(29,11): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(29,44): error CS1001: Identifier expected
+Assets\Vector\Scripts\ConstellationContent.cs(29,45): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(29,45): error CS1519: Invalid token '.' in class, record, struct, or interface member declaration
+Assets\Vector\Scripts\ConstellationContent.cs(37,10): error CS1003: Syntax error, ',' expected
+Assets\Vector\Scripts\ConstellationContent.cs(37,11): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(37,46): error CS1001: Identifier expected
+Assets\Vector\Scripts\ConstellationContent.cs(37,47): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(37,47): error CS1519: Invalid token '.' in class, record, struct, or interface member declaration
+Assets\Vector\Scripts\ConstellationContent.cs(53,10): error CS1003: Syntax error, ',' expected
+Assets\Vector\Scripts\ConstellationContent.cs(53,11): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(53,41): error CS1001: Identifier expected
+Assets\Vector\Scripts\ConstellationContent.cs(53,42): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(53,42): error CS1519: Invalid token '.' in class, record, struct, or interface member declaration
+Assets\Vector\Scripts\ConstellationContent.cs(59,10): error CS1003: Syntax error, ',' expected
+Assets\Vector\Scripts\ConstellationContent.cs(59,11): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(59,46): error CS1001: Identifier expected
+Assets\Vector\Scripts\ConstellationContent.cs(59,47): error CS1002: ; expected
+Assets\Vector\Scripts\ConstellationContent.cs(59,47): error CS1519: Invalid token '.' in class, record, struct, or interface member declaration

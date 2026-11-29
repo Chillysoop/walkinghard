@@ -1,4 +1,10 @@
-# Walking Hard 0.10.0 - Three new district encounters
+# Walking Hard 0.11.0 - Blade Dancer
+
+The Sever chart now extends into a samurai-inspired close-combat build: **Windcutter Katana**, **Crescent Draw**, **Petal Flurry**, **Blade Dancer Rig** and **Thousand Cuts**. Chain three landed blade actions for a circular rig slash. Paired swords count as one action; two-handed swords work too. Flurries finish inside their ordered action, with a SLASHING progress bar and total damage labels. The existing rarity, fusion, socket and checkpoint rules apply.
+
+Try **Combat Preview → SAMURAI** immediately, or unlock the five patterns from **Sever → Rivet Sabre → Windcutter Katana**. The preview does not spend Sparks. New unlocks enter future journey pools; an existing saved journey keeps its pool. [Implementation and comparison evidence](QA/blade-dancer/verification.md).
+
+The v0.10 encounter additions remain included:
 
 Start a new Journey for **Freight Crossing**, **Split Procession** and **Broken Convoy**. Crossing escorts and body-throwing freight crews, pulsed shield/repair groups, and screened gunners give the existing builds different combat problems. These replace ordinary encounters within the current 21-fight journey. Combat headings, checkpoint previews and route glyphs identify them. Existing checkpoints retain their saved routes.
 
