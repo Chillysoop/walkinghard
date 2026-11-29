@@ -11,9 +11,11 @@ cargo=reports('work-cargo-02');tap=[c for r in reports('work-tap-02') for c in r
 assert len(deadeye)==80 and all(r['valid'] for r in deadeye)
 assert len(tap)==36 and all(r['valid'] and (r['result']=='Defeated' or r['wave']==14) for r in tap)
 assert len(cargo)==6 and sum(len(r['samples']) for r in cargo)==12000 and sum(len(r['cases']) for r in cargo)==12
-summary={'deadeye':[],'cargo':[],'tap':[],'cargoContinuations':[],'tapContinuations':tap,
+def brief(row):
+    return {k:v for k,v in row.items() if k not in ['items','sources','fights']}
+summary={'deadeye':[],'cargo':[],'tap':[],'cargoContinuations':[],'tapContinuations':[brief(r) for r in tap],
          'reroll':read(root/'reroll-summary.json'),'lineage':read(root/'assembly-lineage.json')}
-summary['serialConfirmation']=[c for r in reports('work-confirm-01') for c in r['cases']]
+summary['serialConfirmation']=[brief(c) for r in reports('work-confirm-01') for c in r['cases']]
 assert len(summary['serialConfirmation'])==20
 assert summary['lineage']['onlyReviewedChanges']
 for rank in [1,3]:
@@ -31,7 +33,7 @@ for report in cargo:
         assert all(b[k]==c[k] for k in ['seed','wallet','gear','gearPrice'])
         if b['affordableCopy']:assert b['copy']==c['copy'] and b['copyPrice']==c['copyPrice']
     assert all(not r['missedAffordable'] for r in samples)
-    summary['cargoContinuations']+=report['cases']
+    summary['cargoContinuations']+=[brief(r) for r in report['cases']]
 for variant in ['baseline','affordable']:
     rows=[s for r in cargo for s in r['samples'] if s['variant']==variant]
     summary['cargo'].append({'variant':variant,'samples':len(rows),
