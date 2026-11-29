@@ -15,10 +15,10 @@ namespace VectorGame
         public bool SluicekeeperActive {get;private set;}
         public bool SluicekeeperSelected {get;private set;}
         Enemy Sluicekeeper=>enemies.FirstOrDefault(e=>e.sluice!=null);
-        public void SelectFloodworksMode(bool boss){if(FloodworksMenuOpen)SluicekeeperSelected=boss;}
+        public void SelectFloodworksMode(bool boss)=>SelectFloodworksMode(boss?1:0);
         public void BeginSluicekeeper(int build=0,int rank=3,int seed=1741)
-        {BeginFloodworks(build,rank,seed);SluicekeeperActive=SluicekeeperSelected=true;hud?.PrepareFloodworksWorkbench();}
-        public void RestartFloodworks(){if(SluicekeeperActive)BeginSluicekeeper(FloodworksBuild);else BeginFloodworks(FloodworksBuild);}
+        {BeginFloodworks(build,rank,seed);SluicekeeperActive=SluicekeeperSelected=true;FloodworksMode=1;hud?.PrepareFloodworksWorkbench();}
+        public void RestartFloodworks(){if(SluicekeeperActive)BeginSluicekeeper(FloodworksBuild);else if(FloodworksMode==3)BeginFloodEvents(FloodworksBuild);else if(DrainageActive)BeginDrainage(FloodworksBuild);else BeginFloodworks(FloodworksBuild);}
         void StartSluicekeeper()
         {
             Vector3 p=HeroPosition+RoadForward*32;var planes=GeometryUtility.CalculateFrustumPlanes(cameraRig);
@@ -60,7 +60,7 @@ namespace VectorGame
         void ReleaseSluiceSurge(Enemy boss)
         {
             var s=boss.sluice;if(s.phase!=2)return;SluicePhase(boss,3);s.surges++;
-            if(EnemyCanAttack(boss)&&InsideSluiceSurge(HeroPosition,s))ReceiveDamage(boss,tuning.enemyDamage*3);
+            if(EnemyCanAttack(boss)&&InsideSluiceSurge(HeroPosition,s))ReceiveDamage(boss,tuning.enemyDamage*(reviewSurgeDamage?5:3));
             var side=Vector3.Cross(Vector3.up,s.aim);
             foreach(var body in enemies.Concat(corpses).Where(e=>e!=boss&&e.rig.Root.gameObject.activeSelf&&InsideSluiceSurge(e.rig.Root.position,s)).OrderBy(e=>(e.rig.Root.position-s.origin).sqrMagnitude).ThenBy(e=>e.id).Take(24))
             {

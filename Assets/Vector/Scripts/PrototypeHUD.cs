@@ -49,6 +49,7 @@ namespace VectorGame
             if(game.State==VectorEncounter.RunState.Revealing){FinaleReveal(w,h);if(game.CombatPreviewActive)CombatPreviewControls(w);return;}
             if(game.State==VectorEncounter.RunState.Drafting)
             {
+                if(game.FloodEventOpen){FloodEventScreen(w,h);return;}
                 if(game.StopOpen){ExpeditionStopScreen(w,h);return;}
                 var eventType=Event.current.type;
                 bool blocked=(iconGuide||detailHovered||waveDetails)&&(Event.current.isMouse||eventType==EventType.ScrollWheel);

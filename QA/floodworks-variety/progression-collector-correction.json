@@ -1,0 +1,8 @@
+{
+  "assemblySha256": "bc83d0511ff4aa9e75cd6407a9c4987ac7e6e212f0d52e44baf8c1e0139973f2",
+  "initialCollectorError": "FileNotFoundError(2, 'No such file or directory')",
+  "exitCode": 0,
+  "assertions": 163,
+  "passed": true,
+  "reason": "The existing progression checker writes checks.txt and a success marker, not report.json. Raw initial collector failure retained."
+}

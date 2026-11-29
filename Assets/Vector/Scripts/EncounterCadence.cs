@@ -17,7 +17,7 @@ namespace VectorGame
         }
         float FormationInterval()
         {
-            if(CurrentFormation!=null)return CurrentFormation.Beat(routeSpawn-1).gap;
+            if(CurrentFormation!=null){float gap=CurrentFormation.Beat(routeSpawn-1).gap;return reviewLockGap&&CurrentFormation==Floodworks.Fights[0]&&gap==3?3.5f:gap;}
             if(!BalanceOverrides.EncounterRhythm||Wave<4||!JourneyActive&&Wave>=8)return 1;
             if(JourneyActive)return DistrictEncounters.Gap(District,waveEntryBeat++);
             // Three shorter gaps and one breath: mean interval remains exactly one.

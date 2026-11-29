@@ -704,4 +704,20 @@ These are initial preview values, not final district balance. Deadeye's alternat
 
 The mixed-kit review exposed a duplicated launch during Singularity: a newly killed enemy could be launched in the live-target pass and then again in the corpse sweep before PhysX integrated either impulse. The corpse sweep now skips identities already in that cascade. A single burst cannot stack another pending impulse or repeat an on-launch effect on the same body. Existing ragdoll joints, body persistence, save format and collision budgets retain their rules; no damage value or velocity cap was changed.
 
-The full alternate district remains future work: its boss, events, rewards and selection against Bell Foundry are not included. The eventual journey remains 21 encounters unless separately approved. Controlled comparisons must precede any follow-up balance changes.
+The full alternate district remains future work: the preview boss and event prototypes are not integrated into its journey roster, rewards or selection against Bell Foundry. The eventual journey remains 21 encounters unless separately approved. Controlled comparisons must precede any follow-up balance changes.
+
+
+### Floodworks variety — v0.13.2
+
+The main-menu preview now has four modes: the unchanged three-fight course, Sluicekeeper, Drainage Run, and Event Previews. All use the four editable Rare kits. Drainage Run is one 36-second arrival phase plus cleanup, at the same middle-district health/pressure scale. Eight-beat cycles approach from concealed horizon lanes (-4, +4, centre), in separated trios followed by a short central pair. One of eight authored arrivals is a gunner, with the existing simultaneous-shooter limit. A heavy and shield bearer provide focus targets. Lanes converge through normal steering; no new targeting exception, collider, invulnerability or on-screen creation is added.
+
+Event Previews starts with 30 temporary salvage and the selected Rare kit. It opens **Recovered Cargo**, then **Pressure Tap**, then the ordinary paused workbench for Drainage Run. No reward is equipped automatically except a production fusion updating an already equipped identity. The player can equip stored items and reorder before clicking Let's Fight. ESC leaves the current event; it never triggers combat.
+
+| Event | Choice and terms | Result |
+| --- | --- | --- |
+| Recovered Cargo | Select a same-rarity owned copy or unfamiliar weapon/gear. Pay the normal copy price (12/18/26/36/99 by rarity). One guaranteed purchase, or pass freely. | Production storage/fusion acquisition. Unknown gear uses ordinary rarity odds and the eligible pool; no extra roll on browsing. If no eligible owned copy exists, offer a Common weapon. |
+| Pressure Tap | One displayed eligible item, ordinary rarity odds. 75% success; 25% failure costs ceil(8% max integrity). No salvage cost. Leave freely. | Success awards the item without injury. Failure costs only the shown integrity and awards nothing. Block the attempt if failure would kill the player. One attempt. |
+
+Both events freeze combat, label the category and rarity, give a short effect description, and preview final fusion stats and any second hand consumed. Matching requires identical identity and rarity; equipped items retain kill history through fusion. The preview does not claim Office discovery, write a checkpoint, grant Sparks or change the normal ultimate gate. Its wallet, items and event state are discarded when leaving practice. These are prototypes, not new reward opportunities in the 21-fight journey.
+
+Two comparison-only switches test Lock Gates' long gaps at 3.5× instead of 3× and Sluicekeeper surge at 5× instead of 3× enemy damage (16 versus 9.6). They are disabled for normal play and cleared when beginning another preview. Neither candidate changes the rifle, item stats, sequence order or existing district events. See [comparison evidence](QA/floodworks-variety/verification.md) before adopting any tuning.
