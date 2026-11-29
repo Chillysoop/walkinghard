@@ -59,7 +59,7 @@ namespace VectorGame
             }
             var displaced=target==null?null:Host(target);
             if(target?.item?.def.kind==ItemKind.Basic&&def?.kind==ItemKind.Ability)displaced=null;
-            return BuildSynergies.Find(game.Deck,def,displaced,item).FirstOrDefault();
+            return BuildSynergies.Describe(game.Deck,def,displaced,item).FirstOrDefault();
         }
         void BuildFitLine(Rect r)
         {

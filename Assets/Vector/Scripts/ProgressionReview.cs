@@ -16,7 +16,7 @@ namespace VectorGame
         }
         [Serializable] sealed class ProgressionSample
         {
-            public BuildDiagnostic[] diagnostics;public string bladeDraft;
+            public BuildDiagnostic[] diagnostics;public string bladeDraft,defenseDraft;public int encounterLimit;
             public string version,policy,drafter,pool,result,loadout,weaponOffers;public int seed,wave,kills,fusions,orderErrors,visibleSpawns;public bool committed;
             public float seconds,health;public bool valid;public string[] errors;
             public WaveReport[] encounters;public DraftOpportunity[] drafts;public RunHistoryData integrity;public ContributionReport[] items;public WeaponJourneyEncounter[] weaponEncounters;
@@ -68,6 +68,7 @@ namespace VectorGame
             legacyDraftPolicy=args.Contains("-legacyDraftPolicy");forcedSeed=true;originalBellThreshold=args.Contains("-originalBellThreshold");originalArrivalPacing=args.Contains("-originalArrivalPacing");originalChampions=args.Contains("-originalChampions");originalEvents=args.Contains("-originalEvents");
             reviewOriginalWeaponOffers=args.Contains("-originalWeaponOffers");reviewCommittedWeapons=args.Contains("-committedWeapons");
             float reviewSeconds=float.Parse(Arg("-progressionSeconds","2100"),System.Globalization.CultureInfo.InvariantCulture);if(!float.IsFinite(reviewSeconds)||reviewSeconds<60||reviewSeconds>2100)throw new ArgumentException("Review seconds must be 60..2100");
+            int encounterLimit=int.Parse(Arg("-progressionEncounters","21"));if(encounterLimit<1||encounterLimit>21)throw new ArgumentException("Encounter limit must be 1..21");
             if(reviewCommittedWeapons&&(legacyDraftPolicy||policies.Any(p=>!new[]{"gun","cutcarry","close"}.Contains(p))))throw new ArgumentException("Committed trials require the projected gun, cutcarry or close policy");
             foreach(int seed in seeds)foreach(string policy in policies)
             {
@@ -77,6 +78,7 @@ namespace VectorGame
                 float seconds=0,start=Time.realtimeSinceStartup;bool timeout=false;int heartbeat=0;
                 while(State!=RunState.Complete&&State!=RunState.Defeated)
                 {
+                    if(State==RunState.Drafting&&Waves.Count>=encounterLimit)break;
                     if(seconds>reviewSeconds||Time.realtimeSinceStartup-start>1200){timeout=true;break;}
                     if(State==RunState.Drafting){if(StopOpen)SimulationExpeditionStop();else SimulationDraft();}
                     else if(State==RunState.Revealing){StepFinaleReveal(RevealDuration);seconds+=RevealDuration;}
@@ -95,6 +97,7 @@ namespace VectorGame
                 var result=new ProgressionSample{version=Application.version,policy=policy,drafter=legacyDraftPolicy?"legacy":"projected",pool=pool,seed=seed,result=timeout?"TimedOut":State.ToString(),wave=Wave,kills=Kills,fusions=Deck.Fusions,health=Health,seconds=seconds,loadout=Deck.Loadout,valid=errors.Count==0,errors=errors.ToArray(),orderErrors=OrderErrors,visibleSpawns=VisibleSpawns,encounters=Waves.ToArray(),drafts=progressionDrafts.ToArray(),integrity=RunHistory,items=ContributionReports()};
                 result.diagnostics=BuildDiagnostics();result.committed=reviewCommittedWeapons;result.weaponOffers=reviewOriginalWeaponOffers?"original":"discovery";result.weaponEncounters=weaponJourneyEncounters.ToArray();result.bosses=ObserveJourneyBosses();result.pacing=JourneyPacing;result.originalBell=originalBellThreshold;result.originalArrivals=originalArrivalPacing;result.originalChampionTypes=originalChampions;result.champions=ObserveChampions();result.originalEventTypes=originalEvents;result.salvage=Salvage;result.events=eventAudits.ToArray();
                 result.bladeDraft=AutomatedLoadoutPolicy.OriginalBlades?"v0.11":"sequence-aware";
+                result.defenseDraft=AutomatedLoadoutPolicy.OriginalDefense?"v0.11.1":"defense-aware";result.encounterLimit=encounterLimit;
                 File.AppendAllText(samples,JsonUtility.ToJson(result)+Environment.NewLine);Debug.Log("PROGRESSION_RESULT "+policy+" seed="+seed+" "+result.result+" wave="+Wave+" valid="+result.valid);
                 if(!result.valid){Application.Quit(4);yield break;}
             }
@@ -114,6 +117,7 @@ namespace VectorGame
         {
             int count=0;var checks=new List<string>();void Require(bool ok,string name){if(!ok)throw new InvalidOperationException("PROGRESSION_CHECK: "+name);count++;checks.Add(name);}
             BladeSequenceChecks.Run(Require);
+            DefensiveDraftChecks.Run(Require);
             var d=new AbilityDeck(1);var pistol=d.Acquire(LoadoutCatalog.Find("pistol"),3);d.Move(pistol,PlaceKind.Weapon,0);
             var lowRifle=AutomatedLoadoutPolicy.Evaluate(d,new RewardOffer(LoadoutCatalog.Find("rifle")),"gun");
             Require(lowRifle.place==PlaceKind.Inventory,"Rare pistol is retained over a Common two-handed rifle");

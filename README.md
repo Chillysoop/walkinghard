@@ -1,5 +1,9 @@
 # Walking Hard 0.11.1 - Blade sequence clarity
 
+Checkpoint comparisons now put short **setup → payoff** hints near the top and name a compatible equipped item. Drain Brand explains how marked foes supply healing; Reclaimer explains its low-health benefit. Hover an exact destination to see the combination after replacement. Reward odds and combat values are unchanged.
+
+The simulation drafter also values defensive crossovers. [Early-run comparisons and verification](QA/defensive-choices/verification.md) include actual equipment, repeat trials and the limits of those results.
+
 With **Blade Dancer Rig** equipped, checkpoints mark the blade chain directly on your five actions. See where it builds, breaks or releases a slash; drag an item over a destination to preview the resulting chain before dropping it. The forecast assumes hits land. Paired swords and locked two-handed attacks count once; ultimates remain separate.
 
 The simulation drafter now recognizes sword builds and attainable rig payoffs. [Matched boss, ordinary-loot and reroll investigations](QA/build-clarity/verification.md) distinguish build assembly from item strength. No combat balance changes are included in this update.

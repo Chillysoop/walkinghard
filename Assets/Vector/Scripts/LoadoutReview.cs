@@ -41,6 +41,7 @@ namespace VectorGame
         void CheckLoadoutProjections()
         {
             BladeSequenceChecks.Run(ReviewCheck);
+            DefensiveDraftChecks.Run(ReviewCheck);
             foreach(var def in LoadoutCatalog.All.Where(x=>x.kind!=ItemKind.Augment))
             {
                 var d=new AbilityDeck(11);var owned=def==LoadoutCatalog.Fists?d.Fists:d.Acquire(def);d.SuggestedPlace(def,out var place,out int index);d.Move(owned,place,index);d.Acquire(def);
@@ -227,6 +228,7 @@ namespace VectorGame
                     yield return CapturePresentation(directory,"11-blade-ready-"+size.x);
                 }
             }
+            if(rendered)yield return ReviewDefensiveHints(directory);
             File.WriteAllText(Path.Combine(directory,rendered?"rendered-checks.txt":"model-checks.txt"),string.Join("\n",tutorialChecks));
             Debug.Log("LOADOUT_REVIEW_SUCCESS: "+tutorialChecks.Count+" assertions; "+(rendered?"native input and visual capture":"model projections"));Application.Quit(0);
         }

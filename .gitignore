@@ -57,3 +57,6 @@ __pycache__/
 /QA/build-reliability/regression/
 /QA/build-reliability/analysis-working.txt
 /QA/build-reliability/guarded/
+
+# Isolated v0.11.2 workers and native profiles; curated evidence stays tracked.
+/QA/defensive-choices/work-*/

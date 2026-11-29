@@ -10,6 +10,7 @@ namespace VectorGame
     {
         // Test-only same-binary baseline, preserving the v0.11 projected policy.
         internal static bool OriginalBlades=Environment.GetCommandLineArgs().Contains("-originalBladeDraft");
+        internal static bool OriginalDefense=Environment.GetCommandLineArgs().Contains("-originalDefenseDraft");
         internal static bool Committed(string style)=>style.StartsWith("committed:",StringComparison.Ordinal);
         static string Preference(string style)=>Committed(style)?style.Substring(10):style;
         internal static bool Allowed(AbilityDeck deck,string style)
@@ -127,6 +128,7 @@ namespace VectorGame
             if(style=="cutcarry")score+=(deck.Weapons.Any(w=>w?.def.weapon==WeaponKind.Sword)?25:0)+(deck.Weapons.Any(w=>w?.def.weapon==WeaponKind.Hammer)?25:0);
             if(style=="close")score+=(gun&&fist?50:0)+(Has("Counterguard")?8:0);
             if(style=="siphon")score+=(Has("DrainBrand")?16:0)+(Has("siphonblade")?12:0)+(Has("reclaimer","harvest")?8:0);
+            if(!OriginalDefense)score+=DefensiveDraftValue.Read(deck).score;
             return score+(committed?components*1000:0);
         }
         static IEnumerable<Choice> Destinations(AbilityDeck deck,ItemDefinition def)

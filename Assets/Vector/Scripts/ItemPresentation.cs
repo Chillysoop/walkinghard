@@ -43,7 +43,7 @@ namespace VectorGame
             string previous=hoveredOffer==null?game.LastPassiveFeedback(shown):"";if(previous.Length>0)body=previous+"\n\n"+body;
             string rules=EffectRules(shown);if(rules.Length>0)body+="\n"+rules;
             if(offensive)body+="\n\n"+SynergyText(shown.def);
-            if(!shown.HasAugment(AugmentId.Discharge))foreach(var fit in BuildSynergies.Find(game.Deck,shown.def,incomingItem:shown).Take(3))body+="\nWith "+fit.partner.def.name+": "+fit.text;
+            if(!shown.HasAugment(AugmentId.Discharge))foreach(var fit in BuildSynergies.Describe(game.Deck,shown.def,incomingItem:shown).Take(3))body+="\nWith "+fit.partner.def.name+": "+fit.text;
             body+="\n\nRARITY EFFECTS\n"+shown.def.upgrade;if(shown.Augmentable)body+="\n\n"+AugmentCatalog.Values(shown,DisplayShare(shown));
             if(offensive)body+="\n\nKills: "+game.ActionKills(item)+" (follows this item)";if(shown.def.tags.Contains("siphon"))body+="\nHealing: "+game.ContributionFor(shown).healing.ToString("0.#")+" HP";
             if(shown.def.kind==ItemKind.Augment)body=ModuleDetails(shown);

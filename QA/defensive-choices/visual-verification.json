@@ -1,0 +1,21 @@
+{
+  "assemblySha256": "f35be0f6a7362071ab38554165259a4930a3f5d4ca611450c8470faa8b623551",
+  "nativeReview": {
+    "exitCode": 0,
+    "wallSeconds": 20.428084400016814
+  },
+  "presentationReview": {
+    "exitCode": 0,
+    "wallSeconds": 13.516037599998526
+  },
+  "captures": [
+    "13-defense-compare-Counterguard-1280.png",
+    "13-defense-compare-Counterguard-2560.png",
+    "13-defense-compare-DrainBrand-1280.png",
+    "13-defense-compare-DrainBrand-2560.png",
+    "13-defense-compare-reclaimer-1920.png"
+  ],
+  "assertions": 2541,
+  "presentationDefinitions": 101,
+  "visualInspection": "Drain Brand, Reclaimer and Counterguard comparisons at 720p, 1080p and ultrawide; legacy rarity mismatch and combat captures; no clipped hint or overlapping drop target observed."
+}

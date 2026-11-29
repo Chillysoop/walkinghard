@@ -114,7 +114,14 @@ namespace VectorGame
             if(viewport.height<25)return;
             string body=pair?"NOW  "+ComparisonStats(p.before)+(p.beforeSecond==null?"":"\nOTHER HAND  "+ComparisonStats(p.beforeSecond))+"\nAFTER  "+ComparisonStats(p.after)+"\n\nAFTER EFFECT\n"+ComparisonEffects(p.after)+"\n\nCURRENT EFFECT\n"+ComparisonEffects(p.before)+(p.beforeSecond==null?"":"\n\nOTHER HAND EFFECT\n"+ComparisonEffects(p.beforeSecond)):ComparisonStats(shown)+"\n\n"+ComparisonEffects(shown);
             string previous=p.offer==null&&p.source!=null?game.LastPassiveFeedback(DisplayItem(p.source)):"";if(previous.Length>0)body=previous+"\n\n"+body;
-            if(p.Def.kind!=ItemKind.Augment){var fits=BuildSynergies.Find(game.Deck,p.Def,incomingItem:p.after).Take(2);foreach(var fit in fits)body+="\n\nWITH "+fit.partner.def.name.ToUpperInvariant()+"\n"+fit.text;body+="\n\nRARITY SCALING\n"+p.Def.upgrade;}
+            if(p.Def.kind!=ItemKind.Augment)
+            {
+                var context=p.explicitTarget&&p.projection?.valid==true?p.projection.after:game.Deck;
+                var fits=BuildSynergies.Describe(context,p.Def,incomingItem:shown).GroupBy(f=>f.text).Select(g=>g.First()).Take(2);
+                string hints=string.Join("\n",fits.Select(f=>"WITH "+f.partner.def.name.ToUpperInvariant()+"\n"+f.text));
+                if(hints.Length>0)body=hints+"\n\n"+body;
+                body+="\n\nRARITY SCALING\n"+p.Def.upgrade;
+            }
             body=BladeDropForecast()+body;
             float bodyHeight=Style(12).CalcHeight(new GUIContent(body),viewport.width-19)+8;
             comparisonScroll=GUI.BeginScrollView(viewport,comparisonScroll,new Rect(0,0,viewport.width-19,bodyHeight));
