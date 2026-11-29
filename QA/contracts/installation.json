@@ -1,0 +1,12 @@
+{
+  "version": "0.12.0",
+  "sourceCommit": "799fe23cf6c8823a3b001cde676decf5855c8d61",
+  "assemblySha256": "642e3d94a8db5c2f36419f6e065e403eae6fa06323d01f4e1b75f8d09ff059af",
+  "installedAt": "2026-11-28T18:43:03-08:00",
+  "installDirectory": "C:/Users/conne/Games/WalkingHard/Current",
+  "shortcut": "C:/Users/conne/OneDrive/Desktop/Walking Hard.lnk",
+  "shortcutUsesUpdater": true,
+  "stagedPlayerRemoved": true,
+  "pullRequest": "https://github.com/Chillysoop/walkinghard/pull/60",
+  "mainMerged": false
+}
