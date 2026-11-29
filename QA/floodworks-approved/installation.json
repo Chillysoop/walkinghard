@@ -1,0 +1,13 @@
+{
+  "version": "0.14.2",
+  "sourceCommit": "87c34829900867534913ba2ceb8c39ccb12ff884",
+  "installedAt": "2026-11-29T12:34:10",
+  "player": "C:\\Users\\conne\\Games\\WalkingHard\\Current\\WalkingHard.exe",
+  "assemblySha256": "c1cfea40caaf770b4eaf0905008408db99ec2b3af8402a7a28ea921f647831e3",
+  "shortcut": "C:\\Users\\conne\\OneDrive\\Desktop\\Walking Hard.lnk",
+  "shortcutTarget": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "shortcutArguments": "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\conne\\Games\\WalkingHard\\Launcher\\Launch Main.ps1\" -CacheRoot \"C:\\Users\\conne\\Games\\WalkingHard\"",
+  "stagedPlayerRemoved": true,
+  "pullRequest": "https://github.com/Chillysoop/walkinghard/pull/66",
+  "scope": "Approved affordable Cargo fallback and Force Push Deadeye practice preset. Existing saved offers/loadouts preserved; Tap stays 8%, rifle stays 42."
+}
