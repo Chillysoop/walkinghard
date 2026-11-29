@@ -8,7 +8,7 @@ namespace VectorGame
         public bool CinderworksActive {get;private set;}
         public bool CombatPreviewStyle {get;private set;}=true;
         public int CombatPreviewPreset {get;private set;}
-        public static readonly string[] CombatPreviewNames={"FISTS","DUAL BLADES","GREATSWORD","HAMMER","CLOSE QUARTERS","RIFLE","PURSUER","FOREMAN","SAMURAI"};
+        public static readonly string[] CombatPreviewNames={"FISTS","DUAL BLADES","GREATSWORD","HAMMER","CLOSE QUARTERS","RIFLE","PURSUER","FOREMAN","SAMURAI","HUMAN PINBALL"};
         bool startingCombatPreview,savedPreviewStyle;
         float savedPreviewSpeed;
         int savedPreviewSeed;
@@ -30,10 +30,10 @@ namespace VectorGame
                 new[]{"GravityWell","SteelJab","MassDriver"},new[]{"GravityWell","ReapingCut","ForcePush"},
                 new[]{"GravityWell","ReapingCut","MassDriver"},new[]{"ConductiveBrand","Breaker","MassDriver"},
                 new[]{"Counterguard","Breaker","ForcePush"},new[]{"VectorTether","ConductiveBrand","SuppressiveVolley"},
-                new[]{"GravityWell","ReapingCut","MassDriver"},new[]{"ConductiveBrand","Breaker","MassDriver"},new[]{"GravityWell","CrescentDraw","PetalFlurry"}};
-            string[] right={"fists","sword","greatsword","hammer","fists","rifle","greatsword","hammer","windkatana"};
-            string[] left={"fists","sword","","","scattergun","","","","windkatana"};
-            string[] ultimates={"singularity","cyclone","cyclone","tempest","singularity","redline","singularity","tempest","thousandcuts"};
+                new[]{"GravityWell","ReapingCut","MassDriver"},new[]{"ConductiveBrand","Breaker","MassDriver"},new[]{"GravityWell","CrescentDraw","PetalFlurry"},new[]{"GravityWell","MassDriver","Breaker"}};
+            string[] right={"fists","sword","greatsword","hammer","fists","rifle","greatsword","hammer","windkatana","hammer"};
+            string[] left={"fists","sword","","","scattergun","","","","windkatana",""};
+            string[] ultimates={"singularity","cyclone","cyclone","tempest","singularity","redline","singularity","tempest","thousandcuts","freighttrain"};
             int p=CombatPreviewPreset;
             if(right[p]!="fists")Equip(right[p],PlaceKind.Weapon,0);
             if(left[p]!=""&&left[p]!="fists")Equip(left[p],PlaceKind.Weapon,1);
@@ -42,13 +42,13 @@ namespace VectorGame
             MoveItem(Deck.Slots[2],PlaceKind.Sequence,0);
             MoveItem(Deck.Basics[0],PlaceKind.Sequence,1);
             MoveItem(Deck.Basics[1],PlaceKind.Sequence,2);
-            Equip(p==8?"bladedancer":p==3?"relay":"amplifier",PlaceKind.Rig);
-            Equip("plate",PlaceKind.Armor);Equip("treads",PlaceKind.Boots);Equip("surveyor",PlaceKind.Helmet);
+            Equip(p==9?"ricochetcore":p==8?"bladedancer":p==3?"relay":"amplifier",PlaceKind.Rig);
+            Equip("plate",PlaceKind.Armor);Equip(p==9?"counterweight":"treads",PlaceKind.Boots);Equip(p==9?"impactlens":"surveyor",PlaceKind.Helmet);
             Equip(ultimates[p],PlaceKind.Ultimate);
             OpeningPicks=2;Wave=p==6?8:6;Health=MaxHealth;
             SelectedRoute=p==3||p==4?EncounterRoute.VolatileBreach:EncounterRoute.ShieldLine;routedWave=Wave;
             BeginWave();UltimateAutomatic=false;UltimateRemaining=0;
-            if(p<6||p==8)
+            if(p<6||p>=8)
             {
                 // A visible practice formation, followed by the ordinary wave's covered entries.
                 for(int i=0;i<9;i++)

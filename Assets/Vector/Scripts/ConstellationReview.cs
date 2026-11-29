@@ -22,7 +22,7 @@ namespace VectorGame
             void Require(bool ok,string text){if(!ok){report.failure=text;Write();throw new InvalidOperationException("CONSTELLATION: "+text);}report.assertions++;report.checks.Add(text);}
             IEnumerator Shot(string name){if(!render)yield break;yield return new WaitForEndOfFrame();var shot=ScreenCapture.CaptureScreenshotAsTexture();File.WriteAllBytes(Path.Combine(output,name+".png"),shot.EncodeToPNG());Destroy(shot);}
             if(render){Screen.SetResolution(1920,1080,false);for(int i=0;i<12;i++)yield return null;}
-            Require(Constellation.Nodes.Length==41&&Constellation.Nodes.Sum(n=>n.cost)==262,"41 real item unlocks, 262 Sparks total");Require(ConstellationContent.All.Length==35&&LoadoutCatalog.All.Count()==84,"35 constellation additions plus two control weapons, 84 non-module identities");
+            Require(Constellation.Nodes.Length==42&&Constellation.Nodes.Sum(n=>n.cost)==268,"42 real item unlocks, 268 Sparks total");Require(ConstellationContent.All.Length==36&&LoadoutCatalog.All.Count()==85,"36 constellation additions plus two control weapons, 85 non-module identities");
             foreach(var n in Constellation.Nodes){Require(LoadoutCatalog.All.Count(d=>d.id==n.item)==1,"one catalog definition / "+n.item);Require(n.parent==null||Array.FindIndex(Constellation.Nodes,p=>p.item==n.parent)<Array.IndexOf(Constellation.Nodes,n),"acyclic parent precedes child / "+n.item);}
             foreach(var d in ConstellationContent.All){Require(ItemArtwork.Has(d.id)&&ConstellationContent.Short(d.id).Length>0&&d.description.Length>0&&d.tradeoff.Length>0,"art, summary, effect and tradeoff / "+d.id);if(d.kind==ItemKind.Ability||d.kind==ItemKind.Weapon)Require(AugmentCatalog.All.Any(a=>a.module.Fits(d)),"supported augment host / "+d.id);}
             // Schema-1 profile remains valid; no new combat stats or legacy item gates.
@@ -30,7 +30,7 @@ namespace VectorGame
             Require(Sparks==19&&ConstellationOwned==6&&RescuedWorkers==3&&JourneyVictories==1,"schema-1 ownership, wallet, workers and victories retained");
             office=new OfficeProfile();SaveOffice(office);OpenOffice();yield return Shot("office-fresh");
             Require(!BuyConstellation("pileknuckles")&&!BuyConstellation("missing"),"unaffordable and unknown purchases rejected");
-            var funded=CopyOffice();funded.sparks=262;SaveOffice(funded);Require(!BuyConstellation("VectorSling"),"child cannot bypass parent or seal");
+            var funded=CopyOffice();funded.sparks=268;SaveOffice(funded);Require(!BuyConstellation("VectorSling"),"child cannot bypass parent or seal");
             hud.CheckAstralChart(Require);yield return Shot("astral-affordable");
             StartChapter();var frozen=chapterRun.unlocks.ToArray();Require(!ChapterRewardAllowed(LoadoutCatalog.Find("pileknuckles"))&&ChapterRewardAllowed(LoadoutCatalog.Find("sword")),"fresh pool retains legacy content and gates new identities");Require(SaveCheckpoint(),"save pre-purchase journey");OpenOffice();
             Require(hud.HandleOfficePointer(EventType.MouseDown,hud.OfficeBranchButton(1,1280,720).center,1280,720)&&hud.OfficeBranch==1,"branch click selects Impact without purchase");int wallet=Sparks;
@@ -38,9 +38,9 @@ namespace VectorGame
             Require(hud.HandleOfficePointer(EventType.MouseDown,hud.OfficeNodeButton(6,1280,720).center,1280,720)&&Sparks==wallet-4&&HasConstellation("pileknuckles"),"explicit purchase spends four Sparks exactly once");Require(!BuyConstellation("pileknuckles")&&!BuyConstellation("VectorSling"),"duplicate and pre-seal child purchases blocked");yield return Shot("office-purchased");
             Require(ResumeExpedition()&&!ChapterRewardAllowed(LoadoutCatalog.Find("pileknuckles"))&&chapterRun.unlocks.SequenceEqual(frozen),"resume preserves frozen reward pool after purchase");OpenOffice();funded=CopyOffice();funded.seal=true;SaveOffice(funded);
             foreach(var n in Constellation.Nodes.Where(n=>!HasConstellation(n.item))){int before=Sparks;Require(BuyConstellation(n.item)&&Sparks==before-n.cost&&!BuyConstellation(n.item),"single atomic purchase / "+n.item);}
-            Require(Sparks==0&&ConstellationOwned==41,"all branches cost exactly 262 Sparks");LoadOffice();Require(ConstellationOwned==41&&Sparks==0,"expanded profile survives disk reload");StartChapter();Require(ConstellationContent.All.All(ChapterRewardAllowed),"new journey snapshots all purchased identities");
+            Require(Sparks==0&&ConstellationOwned==42,"all branches cost exactly 268 Sparks");LoadOffice();Require(ConstellationOwned==42&&Sparks==0,"expanded profile survives disk reload");StartChapter();Require(ConstellationContent.All.All(ChapterRewardAllowed),"new journey snapshots all purchased identities");
             var seen=new HashSet<string>();foreach(int seed in Enumerable.Range(1,400))foreach(var kind in new[]{DraftKind.Ability,DraftKind.Weapon,DraftKind.Equipment,DraftKind.Ultimate,DraftKind.Mixed}){var deck=new AbilityDeck(seed){RewardFilter=ChapterRewardAllowed};deck.Open(kind,false);foreach(var offer in deck.Offers)seen.Add(offer.def.id);}
-            Require(Constellation.Nodes.All(n=>seen.Contains(n.item)),"all 41 unlocks actually appear through production reward pools");
+            Require(Constellation.Nodes.All(n=>seen.Contains(n.item)),"all 42 unlocks actually appear through production reward pools");
             bool attackChoice=true,uniqueChoices=true,linkedSupport=true,freshGated=true;var discoveries=new HashSet<string>();
             foreach(int seed in Enumerable.Range(1,240))
             {
@@ -56,7 +56,7 @@ namespace VectorGame
             Require(ConstellationContent.Abilities.All(d=>discoveries.Contains(d.id)),"all expanded abilities remain discoverable beside the attack safeguard");
             Require(linkedSupport&&freshGated,"expanded mixed support has an equipped interaction; fresh pools never leak locked patterns");
             foreach(var d in ConstellationContent.All){var deck=new AbilityDeck(9);var item=deck.Acquire(d,2);deck.SuggestedPlace(d,out var place,out int index);Require(deck.Move(item,place,index),"normal equip destination / "+d.id);deck.Acquire(d,2);deck.Acquire(d,2);Require(item.rank==3&&deck.Items.Contains(item),"same-rarity fusion / "+d.id);}
-            CheckBranchBalance(Require);CheckBladeDancer(Require);
+            CheckBranchBalance(Require);CheckBladeDancer(Require);CheckHumanPinball(Require);
             // Tests invoke the live effect methods, with controlled target arrangements.
             foreach(int rank in new[]{1,3,5})
             {

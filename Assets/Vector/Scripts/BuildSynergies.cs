@@ -44,6 +44,7 @@ namespace VectorGame
         {
             key="chain";
             if(BladeDancerContent.Blade(source)&&consumer.id=="bladedancer"){key="sever";return "Three consecutive blade actions release a circular slash.";}
+            if(Launch(source)&&consumer.id==HumanPinballContent.Id){key="collision";return "Launch a body -> impact redirects it toward another foe.";}
             if(Launch(source)&&Is(consumer,"impactlens","counterweight")){key="collision";return consumer.id=="impactlens"?"Body collisions gain a focused hit.":"Launching grants a small barrier.";}
             if(Mark(source)&&Is(consumer,"switchboard","stormcapacitor")){key="mark";return "Discharging these marks triggers the gear payoff.";}
             if(Sever(source)&&Is(consumer,"spurtreads")){key="stagger";return "Severing interrupts nearby survivors.";}

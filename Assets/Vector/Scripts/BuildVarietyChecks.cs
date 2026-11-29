@@ -8,7 +8,7 @@ namespace VectorGame
         static void Check(bool value,string rule){if(!value)throw new InvalidOperationException("Build variety: "+rule);}
         public static void Run()
         {
-            Check(LoadoutCatalog.All.Count()==84&&LoadoutCatalog.All.Select(d=>d.id).Distinct().Count()==84,"84 unique identities");
+            Check(LoadoutCatalog.All.Count()==85&&LoadoutCatalog.All.Select(d=>d.id).Distinct().Count()==85,"85 unique identities");
             Check(AugmentCatalog.All.Length==17,"17 modules");
             Check(Enumerable.Range(1,7).SelectMany(VectorEncounter.RewardsAfter).Count(d=>d!=DraftKind.Augment)+2==13,"13 item choices");
             Check(Enumerable.Range(1,7).SelectMany(VectorEncounter.RewardsAfter).Count(d=>d==DraftKind.Augment)==2,"2 augment choices");

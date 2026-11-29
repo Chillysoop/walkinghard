@@ -36,7 +36,14 @@ namespace VectorGame
             void L(float x,float y,float u,float v,Color color,float t=3)=>Line(new Vector2(x,y),new Vector2(u,v),color,t);
             void Ring(float x,float y,float radius,Color color){for(int i=0;i<12;i++){float a=i*Mathf.PI/6,b=(i+1)*Mathf.PI/6;L(x+Mathf.Cos(a)*radius,y+Mathf.Sin(a)*radius,x+Mathf.Cos(b)*radius,y+Mathf.Sin(b)*radius,color,2);}}
             // Item silhouette occupies the left/center; the branch mechanism forms its right edge.
-            if(BladeDancerContent.Contains(item.id))
+            if(item.id==HumanPinballContent.Id)
+            {
+                Ring(24,68,9,light);Ring(50,27,9,light);Ring(71,65,9,light);
+                L(28,58,42,35,light,4);L(56,35,66,53,light,4);
+                L(57,49,66,53,light,4);L(66,53,69,44,light,4);
+                L(16,35,25,44,c,2);L(36,15,30,23,c,2);
+            }
+            else if(BladeDancerContent.Contains(item.id))
             {
                 if(item.id=="windkatana"){L(22,80,54,38,light,5);L(54,38,64,18,light,4);L(18,60,38,72,c,4);L(21,78,28,69,c,5);}
                 else if(item.id=="bladedancer"){RectLine(new Rect(28,30,40,38),light,3);for(int j=0;j<3;j++){float a=j*Mathf.PI*2/3;L(48+Mathf.Cos(a)*20,48+Mathf.Sin(a)*20,48+Mathf.Cos(a+.7f)*34,48+Mathf.Sin(a+.7f)*34,light,4);}Ring(48,48,35,c);}

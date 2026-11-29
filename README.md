@@ -1,4 +1,10 @@
-# Walking Hard 0.11.1 - Blade sequence clarity
+# Walking Hard 0.11.3 - Human Pinball
+
+**Ricochet Core** turns a body impact into one aimed rebound per action. The redirected body can earn bonus damage on its next contact; it retains the original collision budget and flight lifetime. A white trajectory streak and **REBOUND** cue show the redirect.
+
+Try **Combat Preview → HUMAN PINBALL** immediately. For normal journeys, unlock **Impact → Impact Lens → Ricochet Core** for 6 Sparks after earning the Completion Seal. New unlocks enter future journeys; existing saved journeys keep their reward pools. The preview spends no Sparks.
+
+[Comparison results and verification](QA/human-pinball/verification.md) cover matching-rarity alternatives, full physics, fast simulation, save migration and native UI. Existing item balance values are unchanged.
 
 Checkpoint comparisons now put short **setup → payoff** hints near the top and name a compatible equipped item. Drain Brand explains how marked foes supply healing; Reclaimer explains its low-health benefit. Hover an exact destination to see the combination after replacement. Reward odds and combat values are unchanged.
 

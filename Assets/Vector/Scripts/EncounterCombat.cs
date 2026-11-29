@@ -209,8 +209,10 @@ namespace VectorGame
                     if(Deck.Pinball)damage+=Deck.Rig.def.effect.Power(Deck.Rig.rank);
                     Vector3 direction=target.physics.Center-flight.body.physics.Center;direction.y=0;direction.Normalize();
                     currentCredit=new KillCredit{item=chain.credit?.item,weapon=chain.credit?.weapon,action=chain.credit?.action??0,hop=flight.hop+1};
-                    OnCollision(target,contact.point,damage);Hurt(target,damage,Vector3.zero,Deck.Pinball?1:.4f,hitOrigin:flight.body.physics.Center);if(target.deathAge>=0)CollisionKills++;
+                    OnCollision(target,contact.point,damage);Hurt(target,damage,Vector3.zero,Deck.Pinball?1:.4f,hitOrigin:flight.body.physics.Center);
+                    ResolveReboundBonus(flight,target);if(target.deathAge>=0)CollisionKills++;
                     if(flight.hop<2&&chain.remaining>0)Launch(target,chain,flight.hop+1,flight.energy*.64f,direction);
+                    TryRebound(flight,target);
                     ImpactPause(.04f);
                     DetonateCarrier(flight);
                 }

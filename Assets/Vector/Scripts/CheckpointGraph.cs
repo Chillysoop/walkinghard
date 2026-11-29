@@ -88,7 +88,7 @@ namespace VectorGame
             return id;
         }
         object Ref(int id){if(id== -1)return null;if(id<0||id>=values.Length)throw new InvalidOperationException("Invalid checkpoint reference");return values[id];}
-        public void Decode(SavedGraph data,bool legacyCrews=false,bool legacyForeman=false,bool legacyEvents=false,bool legacySpecialists=false,bool legacyProgression=false,bool legacyDiscovery=false,bool legacyBosses=false,bool legacyChampions=false,bool legacyDistrictEvents=false,bool legacyControlWeapons=false,bool legacySalvoTiming=false,bool legacyFormations=false)
+        public void Decode(SavedGraph data,bool legacyCrews=false,bool legacyForeman=false,bool legacyEvents=false,bool legacySpecialists=false,bool legacyProgression=false,bool legacyDiscovery=false,bool legacyBosses=false,bool legacyChampions=false,bool legacyDistrictEvents=false,bool legacyControlWeapons=false,bool legacySalvoTiming=false,bool legacyFormations=false,bool legacyRebounds=false)
         {
             if(data==null||data.objects==null||data.roots==null||data.objects.Count>256000||data.roots.Select(x=>x.name).Distinct().Count()!=data.roots.Count||roots.Keys.Except(data.roots.Select(x=>x.name)).Any(name=>!legacyProgression||name!="RunHistory"))throw new InvalidOperationException("Invalid checkpoint graph");
             graph=data;values=new object[data.objects.Count];
@@ -113,7 +113,7 @@ namespace VectorGame
                 var n=data.objects[i];var t=types[n.type];if(filled[i]||Atomic(t)||t==typeof(ItemDefinition)||t==typeof(CheckpointRandom)||Container(t))return;
                 filled[i]=true;
                 var fields=Fields(t);
-                bool Optional(FieldInfo f)=>legacyEvents&&t==typeof(ExpeditionStop)&&new[]{"price","repair","rescued"}.Contains(f.Name)||t.FullName=="VectorGame.VectorEncounter+Enemy"&&(legacySpecialists&&f.Name=="specialist"||legacyForeman&&f.Name=="foreman"||legacyCrews&&new[]{"crew","crewClock","crewCooldown","crewVfx","crewNotice","crewGuard","crewGuardUntil","freightLeft","crewTarget","crewUses","freightSource","crewAim","crewOrigin","freightPrevious","freightHitHero","freightHits"}.Contains(f.Name));
+                bool Optional(FieldInfo f)=>legacyRebounds&&t.FullName=="VectorGame.VectorEncounter+Flight"&&new[]{"reboundOwner","reboundDamage","reboundAtAge"}.Contains(f.Name)||legacyEvents&&t==typeof(ExpeditionStop)&&new[]{"price","repair","rescued"}.Contains(f.Name)||t.FullName=="VectorGame.VectorEncounter+Enemy"&&(legacySpecialists&&f.Name=="specialist"||legacyForeman&&f.Name=="foreman"||legacyCrews&&new[]{"crew","crewClock","crewCooldown","crewVfx","crewNotice","crewGuard","crewGuardUntil","freightLeft","crewTarget","crewUses","freightSource","crewAim","crewOrigin","freightPrevious","freightHitHero","freightHits"}.Contains(f.Name));
                 if(n.fields.Any(x=>!fields.Any(f=>f.Name==x.name))||n.fields.Select(x=>x.name).Distinct().Count()!=n.fields.Count)throw new InvalidOperationException("Checkpoint version differs");
                 foreach(var f in fields)
                 {

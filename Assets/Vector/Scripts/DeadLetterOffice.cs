@@ -34,6 +34,7 @@ namespace VectorGame
         internal static Vector2 OfficePosition(int index)
         {
             var id = Constellation.Nodes[index].item;
+            if(id==HumanPinballContent.Id)return new Vector2(-680,-180);
             int branch = ConstellationContent.Branch(id);
             int i = Array.IndexOf(ConstellationContent.BranchItems[branch], id);
             if (branch == 0) return OfficePolar(i % 2 == 0 ? 120 : 225, -120 + i / 2 * 120);

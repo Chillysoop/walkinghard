@@ -1,0 +1,55 @@
+{
+  "assemblySha256": "629a9365b841b1cc479b99721f3d28addec8f839595ded0942c3a3bfcca72f5a",
+  "mode": "confirm",
+  "encounters": 54,
+  "groups": [
+    {
+      "mode": "Full",
+      "kit": "conductive",
+      "rank": 1,
+      "pairs": 9,
+      "alternative": "relay",
+      "healthDelta": 1.303,
+      "killsDelta": -0.333,
+      "collisionsDelta": 5,
+      "waitDelta": -1.433,
+      "secondsDelta": 0.0,
+      "coreClears": 9,
+      "alternativeClears": 9,
+      "rebounds": 135,
+      "bonusContacts": 75
+    },
+    {
+      "mode": "Full",
+      "kit": "hammer",
+      "rank": 1,
+      "pairs": 9,
+      "alternative": "faultline",
+      "healthDelta": -8.781,
+      "killsDelta": -1,
+      "collisionsDelta": 8.333,
+      "waitDelta": -1.633,
+      "secondsDelta": 0.0,
+      "coreClears": 9,
+      "alternativeClears": 9,
+      "rebounds": 150,
+      "bonusContacts": 87
+    },
+    {
+      "mode": "Full",
+      "kit": "sever",
+      "rank": 1,
+      "pairs": 9,
+      "alternative": "magnet",
+      "healthDelta": -9.729,
+      "killsDelta": 0.667,
+      "collisionsDelta": -18,
+      "waitDelta": 0.35,
+      "secondsDelta": 0.0,
+      "coreClears": 9,
+      "alternativeClears": 9,
+      "rebounds": 75,
+      "bonusContacts": 36
+    }
+  ]
+}

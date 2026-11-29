@@ -118,6 +118,7 @@ namespace VectorGame
         {
             public Enemy body;public float age,trail;public Vector3 previous;
             public Cascade chain;public int hop;public float energy=1;
+            public LoadoutItem reboundOwner;public float reboundDamage,reboundAtAge;
         }
         sealed class Cascade {public KillCredit credit;public int remaining=6;public readonly HashSet<int> hit=new HashSet<int>();}
         struct Contact {public int source,target;public float speed;public Vector3 point;}
@@ -191,6 +192,7 @@ namespace VectorGame
             if(Array.IndexOf(args,"-mechanicReview")>=0)StartRequestedMechanicReview();
             if(Array.IndexOf(args,"-combatPreview")>=0)BeginCombatPreview();
             if(Array.IndexOf(args,"-bladeBalance")>=0)StartCoroutine(ReviewBladeBalance());
+            if(Array.IndexOf(args,"-pinballReview")>=0)StartCoroutine(ReviewHumanPinball());
             if(Array.IndexOf(args,"-constellationReview")>=0)StartCoroutine(ReviewConstellation());
             if(Array.IndexOf(args,"-combatFeelReview")>=0)StartCoroutine(ReviewCombatFeel());
             if(Array.IndexOf(args,"-combatPreviewCheck")>=0)StartCoroutine(CheckCombatPreview());
