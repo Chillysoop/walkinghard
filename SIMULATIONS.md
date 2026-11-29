@@ -224,3 +224,9 @@ Use `-OriginalBodyScan` for repeated native position queries in the same binary 
 ## v0.11.1 blade sequence comparisons
 
 Run `python -X utf8 QA/build-clarity/run-comparisons.py --out <fresh directory>` against an immutable staging player. This runs 72 equal-rarity Full PhysX boss cases, eight ordinary-loot journeys comparing current and v0.11 projected drafters, and the original/smart reroll diagnostic. Add `--checks-only` for the detached forecast and policy checks. Four hidden workers use isolated profiles. Results retain defeats and timeouts. `-originalBladeDraft` changes only the automated evaluator; it does not alter rewards or combat. `-qaSmartReroll` keeps the reroll fixture and seed but chooses/equips legal offers with the projected Pinball policy. Inspect actual offered IDs and loadouts before interpreting a policy label.
+
+## Build reliability research
+
+`python -X utf8 QA/build-reliability/run.py --out <fresh directory>` audits three reward-support variants through the real draft schedule and replays the included synthetic checkpoint-five fixture in Full PhysX. Add `--guarded-only` for the guarded reward comparison and sustain alternatives, or `--pilot` for offer invariants and one unchanged replay. The runner uses four hidden workers and isolated profiles. The native entry point requires both `-progressionReview` and `-buildReliabilityReview`; ordinary gameplay and simulation drafts do not use the experimental offer rule.
+
+Draft-only audits are not combat runs or survival estimates. Full-health checkpoint controls diagnose carried attrition; they are not new tuning. The sustain comparison normalizes ultimate countdowns and includes Common/Rare Drain Brand and order controls. Exact matrices, initial failures, assembly hashes and limitations are in [the research report](QA/build-reliability/verification.md). No reward or combat changes were accepted from this experiment.

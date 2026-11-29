@@ -1,0 +1,17 @@
+{
+  "purpose": "Opt-in research only; no installation or production balance change",
+  "verifiedAt": "2026-11-29T01:00:24.082834+00:00",
+  "baseCommit": "db0a3ad75fe94089179edbd64715b6573e3e1859",
+  "installedUnchanged": true,
+  "installedCommit": "d7fd7cc51cc456e393d454c30d646efeece9ca86",
+  "installedAssemblySha256": "432125d9c46e44ddff35ccadb81d5c492715fcf19438317398c60e03a99e34ef",
+  "finalResearchAssemblySha256": "a1dd74d1a53865c8b6d6e047d5982c592d3a662ebb0a7aa424fb2ccf42c42d9a",
+  "baselineDraftsIdenticalAcrossResearchAssemblies": 128,
+  "draftOnlySamples": 704,
+  "combatCheckpointReplays": 27,
+  "corePassed": 14,
+  "coreTotal": 15,
+  "progressionAssertions": 151,
+  "knownFailure": "reroll-1741 survival: defeated during encounter three; mechanics assertions pass",
+  "stagingDisposition": "Temporary research player remains in Build/Windows: automatic approval review blocked cleanup (blocked by policy). Installed game unchanged."
+}

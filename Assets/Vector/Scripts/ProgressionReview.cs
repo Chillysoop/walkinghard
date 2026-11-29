@@ -55,6 +55,7 @@ namespace VectorGame
             if(string.IsNullOrEmpty(saveDirectoryOverride))throw new InvalidOperationException("Progression review requires an isolated profile");
             string output=Path.GetFullPath(Arg("-reviewOutput","ProgressionReview"));Directory.CreateDirectory(output);
             QualitySettings.vSyncCount=0;Application.targetFrameRate=-1;for(int i=0;i<4;i++)yield return null;
+            if(args.Contains("-buildReliabilityReview")){yield return ReviewBuildReliability(output);Application.Quit(0);yield break;}
             if(args.Contains("-progressionGoalsReview")){yield return ReviewProgressionGoals(output,!args.Contains("-nographics"));Application.Quit(0);yield break;}
             if(args.Contains("-lootPoolAudit")){yield return AuditLootPools(output);Application.Quit(0);yield break;}
             if(args.Contains("-weaponDiscoveryChecks")){yield return CheckWeaponDiscovery(output,!args.Contains("-nographics"));Application.Quit(0);yield break;}

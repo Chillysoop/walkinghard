@@ -5,9 +5,9 @@ namespace VectorGame
 {
     internal static class BladeSequenceChecks
     {
-        internal static AbilityDeck Fixture(string weapon="windkatana")
+        internal static AbilityDeck Fixture(string weapon="windkatana",int seed=1741)
         {
-            var d=new AbilityDeck(1741);
+            var d=new AbilityDeck(seed);
             d.Move(d.Acquire(LoadoutCatalog.Find(weapon)),PlaceKind.Weapon,0);
             if(!d.TwoHanded)d.Move(d.Acquire(LoadoutCatalog.Find(weapon)),PlaceKind.Weapon,1);
             d.Move(d.Acquire(LoadoutCatalog.Find("bladedancer")),PlaceKind.Rig);
